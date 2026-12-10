@@ -215,7 +215,7 @@ const PA = {
   },
   greeting() { const h = new Date().getHours(); return h < 12 ? 'g-morning' : h < 17 ? 'g-afternoon' : 'g-evening'; },
   // if the visitor's first click comes after they have scrolled well past the runway, skip the welcome
-  welcome() { Sound.ready().then(() => { if (scrollY < innerHeight * 2) this.say([this.greeting(), 'w-who', 'w-runway', 'w-flights', 'w-thanks']); }); },
+  welcome() { Sound.ready().then(() => { if (scrollY < innerHeight * 2) this.say([this.greeting(), 'w-who']); }); },
   section(id) {
     if (!Sound.on || !Sound.unlocked || this.speaking || this.heard.has(id)) return;
     if (!['departures', 'route', 'passport', 'baggage'].includes(id)) return;
