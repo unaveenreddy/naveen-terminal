@@ -222,11 +222,14 @@ const PA = {
     this.heard.add(id);
     this.say([`s-${id}`]);
   },
-  // boarding call for one flight, when a visitor rests on its row; cuts in over any other call
+  // a soft ding when a visitor rests on a flight row (no spoken call)
   flight(id) {
-    if (!Sound.on || !Sound.unlocked || this.now === `f-${id}`) return;
+    if (!Sound.on || !Sound.unlocked) return;
+    const t = performance.now();
+    if (this.lastFlight === id && t - this.lastDing < 1500) return;
+    this.lastFlight = id; this.lastDing = t;
     this.heard.add('departures');
-    this.say([`f-${id}`], true);
+    Sound.ding();
   }
 };
 
