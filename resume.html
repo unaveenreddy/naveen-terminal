@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Passport · Naveen Terminal</title>
+  <meta name="description" content="Passport of Naveen Ummireddygari: experience, education and skills of a Product Designer (IIT Guwahati M.Des, Mechanical Engineering B.Tech)."/>
+  <meta property="og:title" content="Naveen Ummireddygari · Passport"/>
+  <meta property="og:description" content="Product Designer focused on 0-to-1 AI workflows, multi-platform design systems, and enterprise SaaS."/>
+  <meta property="og:type" content="profile"/>
+  <meta property="og:image" content="https://unaveen.com/assets/og.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="canonical" href="https://unaveen.com/resume.html"/>
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .hud-nav a.nav-play { color: #ff9be9; }
+    .hud-nav a.nav-play:hover { background: #ff4fd8; color: #000; }
+    .hud-menu { display: none; border: 1px solid var(--line); color: var(--ink); padding: 8px 12px; border-radius: 4px; }
+    .mnav { position: fixed; inset: 0; z-index: 290; background: rgba(7,8,11,.97); display: flex; flex-direction: column; justify-content: center; gap: 4px; padding: 90px var(--pad) 40px; opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-12px); transition: opacity .3s, transform .4s var(--ease), visibility .3s; }
+    .mnav.open { opacity: 1; visibility: visible; pointer-events: auto; transform: none; }
+    .mnav a { font: 900 var(--fs-32) var(--f-sign); text-transform: uppercase; padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .mnav a:hover { color: var(--yellow); }
+    .cursor i { display: none; }
+    .cursor span { left: 16px; top: 14px; }
+    @media (max-width: 1100px) { .hud-menu { display: inline-block; } }
+
+    .rs-wrap { max-width: 1120px; margin: 0 auto; padding: clamp(96px, 13vh, 132px) var(--pad) 80px; }
+
+    /* Passport Hero Card */
+    .rs-hero { display: grid; grid-template-columns: 1.65fr minmax(260px, .8fr); background: var(--bg2); border: 1px solid var(--line); border-left: 3px solid var(--yellow); border-radius: 12px; overflow: hidden; margin-bottom: 44px; }
+    .rs-hero-main { padding: 30px 34px; display: flex; flex-direction: column; gap: 20px; }
+    .rs-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; padding-bottom: 14px; border-bottom: 1px solid var(--line); color: var(--yellow); }
+    .rs-status { display: inline-flex; align-items: center; gap: 8px; color: var(--green); }
+    .rs-status i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: blink 1.4s steps(2) infinite; }
+    .rs-name { font: 900 clamp(2.6rem, 5.4vw, 4.6rem)/.92 var(--f-sign); text-transform: uppercase; letter-spacing: -.01em; color: var(--ink); }
+    .rs-role { font: 700 var(--fs-14) var(--f-mono); color: var(--yellow); letter-spacing: .12em; text-transform: uppercase; margin-top: 8px; }
+    .rs-contacts { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--mute); font-size: var(--fs-12); }
+    .rs-contacts a:hover { color: var(--yellow); }
+    .rs-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+
+    .rs-stub { background: var(--panel); border-left: 1px dashed rgba(255,255,255,.16); padding: 30px 28px; display: flex; flex-direction: column; gap: 16px; }
+    .rs-stub-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--line); color: var(--mute); }
+    .rs-stub-grid { display: grid; gap: 14px; }
+    .rs-stub-grid dt { color: var(--dim); font-size: var(--fs-12); margin-bottom: 3px; }
+    .rs-stub-grid dd { color: var(--ink); font-size: var(--fs-14); font-weight: 500; line-height: 1.4; text-transform: none; letter-spacing: 0; font-family: var(--f-body); }
+    .rs-stub-grid dd.y { color: var(--yellow); font-weight: 600; }
+    .rs-stub-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; color: var(--dim); font-size: var(--fs-12); }
+
+    /* Passport Sections */
+    .rs-sec { margin-top: 48px; }
+    .rs-sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 2px solid var(--yellow); margin-bottom: 22px; }
+    .rs-sec-head h2 { font-size: clamp(1.9rem, 3.2vw, 2.8rem); line-height: 1; color: var(--ink); }
+    .rs-sec-head .mono { color: var(--yellow); }
+
+    .rs-summary { background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 22px 26px; font-size: var(--fs-20); line-height: 1.6; color: var(--ink); }
+
+    .rs-list { display: grid; gap: 18px; }
+    .rs-card { background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 22px 26px; transition: border-color .25s; }
+    .rs-card:hover { border-color: rgba(255,196,0,.35); }
+    .rs-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; margin-bottom: 12px; }
+    .rs-org { font: 900 clamp(1.4rem, 2.2vw, 1.9rem)/1.05 var(--f-sign); text-transform: uppercase; color: var(--ink); letter-spacing: .01em; }
+    .rs-pos { color: var(--yellow); font: 600 var(--fs-12) var(--f-mono); letter-spacing: .08em; text-transform: uppercase; margin-top: 4px; }
+    .rs-date { display: inline-flex; align-items: center; gap: 8px; color: var(--mute); font-size: var(--fs-12); white-space: nowrap; }
+    .rs-live { color: var(--green); border: 1px solid rgba(34,224,122,.4); padding: 2px 7px; border-radius: 3px; font-size: var(--fs-12); }
+
+    .rs-bullets { list-style: none; display: grid; gap: 9px; }
+    .rs-bullets li { position: relative; padding-left: 18px; color: #d1d5df; font-size: var(--fs-16); line-height: 1.58; }
+    .rs-bullets li::before { content: '›'; position: absolute; left: 0; top: 0; color: var(--yellow); font-weight: 700; }
+
+    .rs-proj-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; color: var(--yellow); font-size: var(--fs-12); }
+    .rs-proj-link:hover { text-decoration: underline; }
+
+    .rs-skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .rs-skill { background: var(--bg2); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; }
+    .rs-skill h3 { color: var(--yellow); font-size: var(--fs-12); margin-bottom: 8px; }
+    .rs-skill p { color: #d1d5df; font-size: var(--fs-14); line-height: 1.6; }
+
+    .rs-edu-note { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--mute); font-size: var(--fs-14); }
+    .rs-edu-note strong { color: var(--yellow); font-weight: 600; }
+
+    .footer-contact { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 5vh; }
+
+    @media (max-width: 960px) {
+      .rs-hero { grid-template-columns: 1fr; }
+      .rs-stub { border-left: 0; border-top: 1px dashed rgba(255,255,255,.16); }
+      .rs-stub-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .rs-hero-main, .rs-stub, .rs-card, .rs-summary, .rs-skill { padding: 18px; }
+      .rs-summary { font-size: var(--fs-16); }
+      .rs-bullets li { font-size: var(--fs-14); }
+      .rs-skills, .rs-stub-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Clean single-page light print layout */
+    @media print {
+      @page { size: A4; margin: 11mm 13mm; }
+      body { background: #fff !important; color: #111 !important; font: 400 9pt/1.38 'Inter', Arial, sans-serif !important; }
+      .hud, .mnav, .cursor, .scanlines, .rs-actions, .rs-stub, .rs-proj-link, .footer, .rs-top { display: none !important; }
+      .rs-wrap { max-width: 100%; padding: 0 !important; margin: 0 !important; }
+      .rs-hero { display: block; background: #fff !important; border: 0 !important; border-bottom: 1.5pt solid #1d4ed8 !important; border-radius: 0 !important; margin-bottom: 10pt !important; padding-bottom: 6pt !important; }
+      .rs-hero-main { padding: 0 !important; gap: 4pt !important; }
+      .rs-name { font-family: 'Inter', Arial, sans-serif !important; font-size: 18pt !important; color: #0f172a !important; text-transform: none !important; }
+      .rs-role { color: #2563eb !important; font-family: 'Inter', Arial, sans-serif !important; font-size: 10pt !important; text-transform: none !important; letter-spacing: 0 !important; margin-top: 1pt !important; }
+      .rs-contacts { color: #374151 !important; font-family: 'Inter', Arial, sans-serif !important; font-size: 8.5pt !important; text-transform: none !important; letter-spacing: 0 !important; }
+      .rs-sec { margin-top: 9pt !important; }
+      .rs-sec-head { border-bottom: .8pt solid #d1d5db !important; margin-bottom: 5pt !important; padding-bottom: 2pt !important; }
+      .rs-sec-head h2 { font-family: 'Inter', Arial, sans-serif !important; font-size: 9pt !important; color: #2563eb !important; letter-spacing: .05em !important; }
+      .rs-sec-head .mono { display: none !important; }
+      .rs-summary, .rs-card, .rs-skill { background: #fff !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; }
+      .rs-summary { font-size: 8.8pt !important; color: #1f2937 !important; line-height: 1.4 !important; }
+      .rs-list { gap: 6pt !important; }
+      .rs-card-head { margin-bottom: 2pt !important; }
+      .rs-org { font-family: 'Inter', Arial, sans-serif !important; font-size: 9.5pt !important; color: #111827 !important; text-transform: none !important; }
+      .rs-pos { font-family: 'Inter', Arial, sans-serif !important; font-size: 8.5pt !important; color: #374151 !important; text-transform: none !important; letter-spacing: 0 !important; margin-top: 0 !important; }
+      .rs-date, .rs-live { color: #4b5563 !important; border: 0 !important; padding: 0 !important; font-family: 'Inter', Arial, sans-serif !important; font-size: 8pt !important; text-transform: none !important; }
+      .rs-bullets { gap: 2pt !important; padding-left: 11pt !important; list-style: disc !important; }
+      .rs-bullets li { padding-left: 0 !important; font-size: 8.4pt !important; color: #1f2937 !important; line-height: 1.35 !important; }
+      .rs-bullets li::before { content: none !important; }
+      .rs-skills { grid-template-columns: 1fr !important; gap: 3pt !important; }
+      .rs-skill { display: flex; gap: 4pt; }
+      .rs-skill h3 { font-family: 'Inter', Arial, sans-serif !important; font-size: 8.4pt !important; color: #111827 !important; text-transform: none !important; letter-spacing: 0 !important; margin: 0 !important; white-space: nowrap; }
+      .rs-skill h3::after { content: ':'; }
+      .rs-skill p { font-size: 8.4pt !important; color: #1f2937 !important; line-height: 1.35 !important; }
+      .rs-edu-note { border: 0 !important; margin-top: 2pt !important; padding-top: 0 !important; font-size: 8.4pt !important; color: #1f2937 !important; }
+      .rs-edu-note strong { color: #111827 !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor" aria-hidden="true"><i></i><span id="cursorLabel"></span></div>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="hud">
+  <a class="hud-logo" href="index.html"><i></i>NAVEEN TERMINAL</a>
+  <nav class="hud-nav" aria-label="Primary">
+    <a href="index.html">Terminal</a>
+    <a href="resume.html" class="on" aria-current="page">Passport</a>
+    <a href="lounge.html" class="nav-play">Lounge</a>
+    <a href="#contact">Reach out</a>
+  </nav>
+  <button class="hud-menu mono" id="menuBtn" aria-expanded="false" aria-controls="mnav">Menu</button>
+  <div class="hud-right"><span class="mono hud-clock" id="clock">--:--:-- IST</span></div>
+</header>
+
+<nav class="mnav" id="mnav" aria-label="Mobile">
+  <a href="index.html">Terminal</a>
+  <a href="resume.html">Passport</a>
+  <a href="lounge.html">Lounge</a>
+  <a href="#contact">Reach out</a>
+</nav>
+
+<main id="main" class="rs-wrap">
+
+  <!-- ============ PASSPORT HEADER ============ -->
+  <section class="rs-hero" aria-label="Passport header">
+    <div class="rs-hero-main">
+      <div class="rs-top mono">
+        <span>PASSPORT · NAVEEN TERMINAL</span>
+        <span class="rs-status"><i></i>CLEARED · AVAILABLE FOR ROLES</span>
+      </div>
+      <div>
+        <h1 class="rs-name">Naveen Ummireddygari</h1>
+        <p class="rs-role">Product Designer</p>
+      </div>
+      <div class="rs-contacts mono">
+        <a href="tel:+918309776211">+91 8309776211</a>
+        <a href="mailto:naveenummireddygari@gmail.com">naveenummireddygari@gmail.com</a>
+        <a href="https://unaveen.com" target="_blank" rel="noopener">unaveen.com</a>
+        <a href="https://linkedin.com/in/naveen-ummireddygari" target="_blank" rel="noopener">linkedin.com/in/naveen-ummireddygari</a>
+      </div>
+      <div class="rs-actions">
+        <a class="btn btn-yellow" href="Naveen-Ummireddygari-Resume.pdf" download="Naveen-Ummireddygari-Resume.pdf" data-cursor="PDF">Download PDF ↓</a>
+        <button type="button" class="btn btn-ghost" onclick="window.print()">Print passport</button>
+      </div>
+    </div>
+    <aside class="rs-stub mono" aria-label="Passport credentials">
+      <div class="rs-stub-head">
+        <span>NAVEEN AIR</span>
+        <span>IND · BLR</span>
+      </div>
+      <dl class="rs-stub-grid">
+        <div><dt>DOCUMENT NO</dt><dd>NT2026DES</dd></div>
+        <div><dt>HOME BASE</dt><dd>Bengaluru, India</dd></div>
+        <div><dt>DEGREE</dt><dd>M.Des, IIT Guwahati</dd></div>
+        <div><dt>BOARDING</dt><dd class="y">Open to Product Design &amp; Design Engineering</dd></div>
+      </dl>
+      <div class="rs-stub-foot">
+        <span>GATE 99</span>
+        <span>VERIFIED</span>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ============ 01 SUMMARY ============ -->
+  <section class="rs-sec" aria-labelledby="h-summary">
+    <div class="rs-sec-head">
+      <h2 id="h-summary">Summary</h2>
+      <span class="mono">01 · PROFILE BRIEF</span>
+    </div>
+    <p class="rs-summary">Product Designer (M.Des, IIT Guwahati) focused on 0-to-1 AI workflows, multi-platform design systems, and enterprise SaaS. Combines 3+ years of streamlining design and operations with end-to-end product design across digital credentials, carbon analytics, product launches, and AI interfaces.</p>
+  </section>
+
+  <!-- ============ 02 EXPERIENCE ============ -->
+  <section class="rs-sec" aria-labelledby="h-exp">
+    <div class="rs-sec-head">
+      <h2 id="h-exp">Experience</h2>
+      <span class="mono">02 · FLIGHT LOG</span>
+    </div>
+    <div class="rs-list">
+
+      <article class="rs-card">
+        <div class="rs-card-head">
+          <div>
+            <h3 class="rs-org">VeriTrustX</h3>
+            <p class="rs-pos">Product Designer (Contract)</p>
+          </div>
+          <span class="rs-date mono"><span class="rs-live">CURRENT</span> Sep 2026 - Present</span>
+        </div>
+        <ul class="rs-bullets">
+          <li>Designed the Wallet MVP across mobile and desktop web for verified digital credentials, structuring document storage, OTP issuer verification, and a QR/verifier-code consent flow with DID trust checks, timed access (1 to 30 days), and live revocation.</li>
+          <li>Designed the Trusted Issuer Portal MVP for universities and credentialing bodies, covering portal setup, a 4-step accreditation wizard (organization verification, DID key creation, credential-type application, approval tracking), and 12 modules across issuance, review queues, schemas, and user/role administration.</li>
+          <li>Built both MVPs as interactive HTML/CSS/JS prototypes on tokenized design systems (light/dark semantic tokens for Wallet; Check Design System for portals); demonstrated at the C-DAC / MeitY Blockchain India Challenge (Top 2) and advancing toward pilot deployment and Play Store / App Store release.</li>
+        </ul>
+      </article>
+
+      <article class="rs-card">
+        <div class="rs-card-head">
+          <div>
+            <h3 class="rs-org">Admesh</h3>
+            <p class="rs-pos">Product Designer (Full-Time)</p>
+          </div>
+          <span class="rs-date mono">Jan 2026 - May 2026</span>
+        </div>
+        <ul class="rs-bullets">
+          <li>Built a foundation design system across all product verticals with semantic design tokens, light/dark themes, buttons, cards, forms, badges, tables, and navigation; engineering independently adopted and implemented the system across the existing SaaS platform.</li>
+          <li>Led 0-to-1 design of Admesh's first native ad formats (4 formats: product cards, wave cards, inline links, tail ads) and brand agent cards for LLMs and chat interfaces, using user research to keep ad placements natural inside chat.</li>
+        </ul>
+      </article>
+
+      <article class="rs-card">
+        <div class="rs-card-head">
+          <div>
+            <h3 class="rs-org">Zero Carbon One</h3>
+            <p class="rs-pos">Product Designer (Contract)</p>
+          </div>
+          <span class="rs-date mono">Oct 2025 - Dec 2025</span>
+        </div>
+        <ul class="rs-bullets">
+          <li>Cut floor-manager reporting workload by 75% in pilot testing by working as Sole Product Designer with the Founder/PM and Engineering over an 8-week sprint to replace an 8-step manual process with a Scope 1-3 natural-language analytics canvas.</li>
+          <li>Enabled on-time report sharing and removed manager and leadership dependency on floor staff by interviewing analysts and plant heads to design onboarding, multi-plant comparisons, follow-up querying, scheduled agents, and BEE/GRI compliance sheets.</li>
+        </ul>
+      </article>
+
+      <article class="rs-card">
+        <div class="rs-card-head">
+          <div>
+            <h3 class="rs-org">Melorra</h3>
+            <p class="rs-pos">3D Designer &amp; Process Automation Designer (Full-Time)</p>
+          </div>
+          <span class="rs-date mono">Oct 2019 - May 2023</span>
+        </div>
+        <ul class="rs-bullets">
+          <li>Automated 15 manual workflows into Orbit, a collection-launch platform with file-linked 3D review comments and metadata tracking, cutting error and rework rates by 60% and removing file storage clutter.</li>
+          <li>Standardized production 3D CAD models (Rhino 3D) and third-angle projection drafting across 12,000+ jewellery products from design review to final manufacturing handoff.</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ 03 SELECTED PROJECTS ============ -->
+  <section class="rs-sec" aria-labelledby="h-proj">
+    <div class="rs-sec-head">
+      <h2 id="h-proj">Selected Projects</h2>
+      <span class="mono">03 · CASE STUDIES</span>
+    </div>
+    <div class="rs-list">
+
+      <article class="rs-card">
+        <div class="rs-card-head">
+          <div>
+            <h3 class="rs-org">Design-to-Code (Anthrobyte AI)</h3>
+            <p class="rs-pos">Product Designer (Client Project)</p>
+          </div>
+          <span class="rs-date mono">2024</span>
+        </div>
+        <ul class="rs-bullets">
+          <li>Built 88 modular HTML/CSS components and an interactive prototype for AI pricing intelligence using coding agents, handing off production-ready front-end files to the dev team with minimal front-end engineering involvement.</li>
+        </ul>
+        <a class="rs-proj-link mono" href="case-studies/design-to-code.html">Open case study ↗</a>
+      </article>
+
+      <article class="rs-card">
+        <div class="rs-card-head">
+          <div>
+            <h3 class="rs-org">FlytBase</h3>
+            <p class="rs-pos">Product Design Case Study (Drone Autonomy)</p>
+          </div>
+          <span class="rs-date mono">2024</span>
+        </div>
+        <ul class="rs-bullets">
+          <li>Designed BVLOS drone-in-a-box mission control dashboards, dock telemetry views, weather geofencing, and live video feeds for remote security patrols, inspections, and emergency response.</li>
+        </ul>
+        <a class="rs-proj-link mono" href="case-studies/flytbase.html">Open case study ↗</a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ============ 04 SKILLS ============ -->
+  <section class="rs-sec" aria-labelledby="h-skills">
+    <div class="rs-sec-head">
+      <h2 id="h-skills">Skills</h2>
+      <span class="mono">04 · EQUIPMENT &amp; SYSTEMS</span>
+    </div>
+    <div class="rs-skills">
+      <div class="rs-skill">
+        <h3 class="mono">Design &amp; Systems</h3>
+        <p>Product Design, Design Systems, Design Tokens, Component Libraries, Interaction Design, User Flows, Responsive Web &amp; Mobile Design, Dashboard &amp; Data Visualization</p>
+      </div>
+      <div class="rs-skill">
+        <h3 class="mono">Research &amp; Methods</h3>
+        <p>User Research, Stakeholder Interviews, Pilot Testing, Interactive Prototyping, Conversational AI UX, Consent &amp; Verification Flows</p>
+      </div>
+      <div class="rs-skill">
+        <h3 class="mono">Code &amp; Tools</h3>
+        <p>Figma, HTML5, CSS3, JavaScript, AI Coding Agents (Front-End Handoff), Rhino 3D, Third-Angle CAD Drafting, Workflow Automation</p>
+      </div>
+      <div class="rs-skill">
+        <h3 class="mono">Domains</h3>
+        <p>Digital Credentials &amp; Trust Tech (DIDs), AI &amp; LLM Interfaces, Enterprise SaaS, Carbon Analytics, Drone Autonomy</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05 EDUCATION ============ -->
+  <section class="rs-sec" aria-labelledby="h-edu">
+    <div class="rs-sec-head">
+      <h2 id="h-edu">Education</h2>
+      <span class="mono">05 · TRAINING &amp; CLEARANCE</span>
+    </div>
+    <div class="rs-list">
+
+      <article class="rs-card">
+        <div class="rs-card-head">
+          <div>
+            <h3 class="rs-org">Indian Institute of Technology (IIT), Guwahati</h3>
+            <p class="rs-pos">Master of Design (M.Des), Product Design</p>
+          </div>
+          <span class="rs-date mono">Jul 2023 - Jun 2025</span>
+        </div>
+      </article>
+
+      <article class="rs-card">
+        <div class="rs-card-head">
+          <div>
+            <h3 class="rs-org">Sree Vidyanikethan Engineering College, Tirupati</h3>
+            <p class="rs-pos">B.Tech, Mechanical Engineering</p>
+          </div>
+          <span class="rs-date mono">Aug 2015 - May 2019</span>
+        </div>
+        <p class="rs-edu-note"><strong>Honor:</strong> Cleared national virtual round of BAJA SAE India 2019; presented ATV specs and raced at IIT Ropar finals.</p>
+      </article>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" id="contact">
+  <p class="footer-big">Thank you for flying <em>Naveen Air</em>.</p>
+  <div class="footer-contact">
+    <a class="btn btn-yellow" href="Naveen-Ummireddygari-Resume.pdf" download="Naveen-Ummireddygari-Resume.pdf">Download PDF ↓</a>
+    <a class="btn btn-ghost" href="mailto:naveenummireddygari@gmail.com">Email me ↗</a>
+    <a class="btn btn-ghost" href="https://linkedin.com/in/naveen-ummireddygari" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn btn-ghost" href="https://wa.me/918309776211" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn btn-ghost" href="lounge.html">Lounge ↗</a>
+  </div>
+  <div class="footer-row mono">
+    <span>NAVEEN TERMINAL · 2026</span>
+    <span>M.DES IIT GUWAHATI · MECHANICAL B.TECH</span>
+    <a href="index.html">← Back to Terminal</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, c = document) => c.querySelector(s);
+  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  const tick = () => { $('#clock').textContent = `${fmt.format(new Date())} IST`; };
+  tick(); setInterval(tick, 1000);
+
+  const btn = $('#menuBtn'), nav = $('#mnav');
+  if (btn && nav) {
+    const set = o => { nav.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); btn.textContent = o ? 'Close' : 'Menu'; };
+    btn.addEventListener('click', () => set(!nav.classList.contains('open')));
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
+    addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+  }
+
+  if (matchMedia('(pointer: fine)').matches) {
+    const cur = $('#cursor'), lab = $('#cursorLabel');
+    addEventListener('pointermove', e => { cur.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`; });
+    document.addEventListener('pointerover', e => {
+      const l = e.target.closest('[data-cursor]');
+      cur.classList.toggle('label', !!l); if (l) lab.textContent = l.dataset.cursor;
+    });
+  }
+})();
+</script>
+</body>
+</html>

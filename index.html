@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Naveen Terminal · Naveen Ummireddygari, Product Designer</title>
+  <meta name="description" content="Naveen Ummireddygari, Product Designer &amp; Design Engineer. IIT Guwahati M.Des, Mechanical B.Tech. An airport-terminal portfolio."/>
+  <meta property="og:title" content="Naveen Ummireddygari · Product Designer &amp; Design Engineer"/>
+  <meta property="og:description" content="I bridge the gap between technology and the users who rely on it."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:url" content="https://unaveen.com/"/>
+  <meta property="og:image" content="https://unaveen.com/assets/og.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css?v=20261210i"/>
+  <link rel="stylesheet" href="scenes.css?v=20261210i"/>
+  <link rel="stylesheet" href="contact.css?v=2"/>
+</head>
+<body class="is-booting">
+
+<!-- ============ BOOT: boarding pass scan ============ -->
+<div id="boot" role="dialog" aria-modal="true" aria-labelledby="bootTitle" aria-describedby="bootHint">
+  <div class="boot-grid" aria-hidden="true"></div>
+  <div class="boot-meta mono"><span id="bootTitle">NAVEEN TERMINAL · SECURITY CHECK</span><span><b id="bootPct">000</b>%</span></div>
+
+  <div class="boot-pass" id="bootPass">
+    <div class="bp-half bp-left">
+      <div class="bp-top mono"><span>NAVEEN AIR</span><span>BOARDING PASS</span></div>
+      <div class="bp-route">
+        <div><b>BLR</b><small>Bengaluru</small></div>
+        <div class="bp-plane"><i></i><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><i></i></div>
+        <div><b>YOU</b><small>Anywhere</small></div>
+      </div>
+      <div class="bp-grid mono">
+        <div><small>Passenger</small><b>VISITOR</b></div>
+        <div><small>Flight</small><b>NV-2026</b></div>
+        <div><small>Gate</small><b>99</b></div>
+        <div><small>Seat</small><b>01A</b></div>
+      </div>
+    </div>
+    <div class="bp-half bp-right">
+      <div class="bp-barcode" id="bootBarcode"></div>
+      <div class="bp-status mono" id="bootStatus">SCANNING PASS…</div>
+    </div>
+    <i class="bp-laser" aria-hidden="true"></i>
+  </div>
+
+  <div class="boot-choice" id="bootChoice">
+    <button class="btn btn-yellow" data-board="sound">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+      Board with sound
+    </button>
+    <button class="btn btn-ghost" data-board="silent">Board silently</button>
+    <p class="boot-hint mono" id="bootHint">Press Esc to skip · your choice is remembered</p>
+  </div>
+</div>
+
+<!-- ============ GLOBAL CHROME ============ -->
+<div class="cursor" id="cursor" aria-hidden="true"><i></i><span id="cursorLabel"></span></div>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="hud">
+  <a class="hud-logo" href="#top"><i></i>NAVEEN TERMINAL</a>
+  <nav class="hud-nav" aria-label="Primary">
+    <a href="#top" class="on">Terminal</a>
+    <a href="resume.html">Passport</a>
+    <a href="lounge.html" class="nav-play">Lounge</a>
+    <a href="#contact">Reach out</a>
+  </nav>
+  <button class="hud-menu mono" id="menuBtn" aria-expanded="false" aria-controls="mnav">Menu</button>
+  <div class="hud-right">
+    <span class="mono hud-clock" id="clock">--:--:-- IST</span>
+    <button class="hud-sound mono" id="soundBtn" aria-pressed="false" aria-label="Terminal sound and announcements"><svg class="snd-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path class="snd-wave" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="snd-mute" d="m16 9 5 6M21 9l-5 6"/></svg><span class="eq"><i></i><i></i><i></i></span><span id="soundLbl">SOUND OFF</span></button>
+  </div>
+</header>
+
+<nav class="mnav" id="mnav" aria-label="Mobile">
+  <a href="#top">Terminal</a><a href="resume.html">Passport</a><a href="lounge.html">Lounge</a><a href="#contact">Reach out</a>
+</nav>
+
+<aside class="altimeter mono" aria-hidden="true">
+  <small>ALT FT</small><b id="alt">00000</b>
+  <div class="alt-tape"><i id="altTape"></i></div>
+  <small>KTS</small><b id="kts">000</b>
+</aside>
+
+<main>
+
+<!-- ============ 01 RUNWAY (hero, scroll to take off) ============ -->
+<section id="top" class="runway">
+  <div class="runway-pin">
+    <canvas id="runwayGL" aria-hidden="true"></canvas>
+    <canvas id="runwayCanvas" aria-hidden="true"></canvas>
+    <div class="runway-ui">
+      <div class="rw-top mono">
+        <span>RWY 09L · BENGALURU (BLR)</span>
+        <span class="live"><i></i>AVAILABLE FOR ROLES</span>
+      </div>
+      <div class="rw-title" id="rwTitle">
+        <p class="mono rw-kicker"><b>NOW DEPARTING</b> PRODUCT DESIGNER &amp; DESIGN ENGINEER</p>
+        <h1 aria-label="Naveen Ummireddygari">
+          <span class="flapword" data-text="NAVEEN"></span>
+          <span class="flapword" data-text="UMMIREDDYGARI"></span>
+        </h1>
+        <p class="rw-tag">I bridge the gap between <em>technology</em><br>and the <em>users</em> who rely on it.</p>
+        <a class="btn btn-yellow rw-skip" href="#departures">Skip to work ↓</a>
+      </div>
+      <div class="rw-bottom mono">
+        <span>SCROLL TO TAKE OFF</span>
+        <div class="throttle"><i id="throttle"></i></div>
+        <span id="phase">READY</span>
+      </div>
+    </div>
+    <div class="callout" id="callout" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ============ 02 DEPARTURES BOARD ============ -->
+<section id="departures" class="board-sec">
+  <div class="board-head">
+    <h2 class="board-title"><span class="flapword" data-text="DEPARTURES"></span></h2>
+    <div class="board-meta mono">
+      <span>CASE STUDIES · 6 FLIGHTS</span>
+      <span>LOCAL TIME <b id="boardClock">--:--</b></span>
+    </div>
+  </div>
+  <div class="board" id="board" role="list">
+    <div class="board-row board-th mono" aria-hidden="true">
+      <span>YEAR</span><span>FLIGHT</span><span>DESTINATION</span><span>OPERATOR</span><span>GATE</span><span>REMARKS</span>
+    </div>
+  </div>
+  <p class="board-hint mono" id="boardHint">Click a flight to board</p>
+  <div class="passenger-card" aria-label="Passenger details">
+    <div class="px-main">
+      <div class="px-head mono">
+        <span>PASSENGER DETAILS · MANIFEST 01A</span>
+        <span class="px-seat">SEAT 01A · BLR</span>
+      </div>
+      <div class="px-grid mono">
+        <div><small>PASSENGER</small><b>NAVEEN UMMIREDDYGARI</b></div>
+        <div><small>CLASS / ROLE</small><b>PRODUCT DESIGNER &amp; DESIGN ENGINEER</b></div>
+        <div><small>HOME BASE</small><b>BLR · BENGALURU, IN</b></div>
+        <div><small>CREDENTIALS</small><b>M.DES IIT GUWAHATI · B.TECH MECH</b></div>
+      </div>
+      <div class="px-brief">
+        <p>I design enterprise AI products, analytics platforms, design systems, and prototypes built directly in HTML, CSS, and JavaScript.</p>
+        <p>Cleared for full-time product design and design engineering roles.</p>
+      </div>
+      <div class="about-cta">
+        <a class="btn btn-yellow" href="mailto:naveenummireddygari@gmail.com">Contact passenger ↗</a>
+        <a class="btn btn-ghost" href="resume.html" target="_blank">Passport ↗</a>
+      </div>
+    </div>
+    <aside class="px-stub mono" aria-label="Flight summary">
+      <div class="px-stub-top">
+        <span>NAVEEN AIR</span>
+        <span class="px-status"><i></i>CLEARED</span>
+      </div>
+      <dl class="px-meta">
+        <div><dt>FOCUS</dt><dd>Enterprise AI · Design Systems · Code</dd></div>
+        <div><dt>OPERATORS</dt><dd>Adani · Admesh · Anthrobyte · Melorra</dd></div>
+        <div><dt>FLIGHTS</dt><dd>6 Main Case Studies · 3 Lab Builds</dd></div>
+        <div><dt>BOARDING</dt><dd class="y">Available · Full-Time Roles</dd></div>
+      </dl>
+      <div class="px-stub-foot">
+        <span>GATE 99</span>
+        <span>NV-2026</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 03 FLIGHT PATH — dot-matrix tracker + boarding stubs ============ -->
+<section id="route" class="route">
+  <div class="route-pin">
+    <div class="route-head">
+      <span class="mono">FLIGHT HISTORY · 2015 → NOW</span>
+      <h2>Flight <em>path</em></h2>
+    </div>
+    <div class="route-stage">
+      <svg class="route-map" id="routeMap" viewBox="0 0 640 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+      <div class="route-hud mono">
+        <span id="rLeg">ORIGIN</span>
+        <span id="rCoord">13.63°N · 79.42°E</span>
+        <span id="rDist">0000 KM FLOWN</span>
+      </div>
+    </div>
+    <div class="stubs" id="stubs"></div>
+  </div>
+</section>
+
+<!-- ============ 06 PASSPORT CONTROL ============ -->
+<section id="passport" class="passport">
+  <div class="pp-pin">
+    <div class="pp-head">
+      <span class="mono">PASSPORT CONTROL · IMMIGRATION</span>
+      <h2>Identity <em>check</em></h2>
+    </div>
+    <div class="book-wrap">
+      <div class="book" id="book">
+        <!-- right base page: visa page B -->
+        <div class="pp-page pp-right visa-page">
+          <div class="pp-guil" aria-hidden="true"></div>
+          <div class="pp-page-head mono"><span>VISAS</span><span>05</span></div>
+          <div class="stamp st-rect s3"><small>IMMIGRATION · TIR</small><b>SVEC TIRUPATI</b><span>B.TECH MECHANICAL</span><em>JUN 2015 → APR 2019</em><i class="arr">↗ DEPARTED</i></div>
+          <div class="stamp st-pill s4"><small>IIT ROPAR · TRACK</small><b>BAJA SAE</b><span>ATV CHASSIS · RACED</span><em>2019</em></div>
+          <div class="stamp st-entry s5"><small>NAVEEN TERMINAL</small><b>ARRIVED</b><em id="ppToday">—</em><span>GATE 99 · ADMITTED</span></div>
+        </div>
+
+        <!-- turnable leaf: data page (front) / visa page A (back) -->
+        <div class="leaf" id="ppLeaf">
+          <div class="pp-face leaf-front pp-data">
+            <div class="pp-guil" aria-hidden="true"></div>
+            <div class="pd-top"><span class="mono">REPUBLIC OF DESIGN</span><span class="pd-hi">पासपोर्ट · PASSPORT</span></div>
+            <div class="pd-row mono">
+              <div><dt>Type</dt><dd>P</dd></div><div><dt>Country code</dt><dd>IND</dd></div><div><dt>Passport no.</dt><dd>NT2026DES</dd></div>
+            </div>
+            <div class="pd-body">
+              <div class="pd-photo"><img src="assets/about/photo-1.webp" alt="Naveen Ummireddygari"/></div>
+              <dl class="pd-fields">
+                <div><dt>Surname</dt><dd>UMMIREDDYGARI</dd></div>
+                <div><dt>Given name(s)</dt><dd>NAVEEN</dd></div>
+                <div class="half"><dt>Nationality</dt><dd>INDIAN</dd></div>
+                <div class="half"><dt>Base</dt><dd>BENGALURU</dd></div>
+                <div><dt>Profession</dt><dd>PRODUCT DESIGNER &amp; DESIGN ENGINEER</dd></div>
+                <div class="half"><dt>Place of issue</dt><dd>IIT GUWAHATI</dd></div>
+                <div class="half"><dt>Date of issue</dt><dd>2025</dd></div>
+                <div><dt>Date of expiry</dt><dd class="y">OPEN · AVAILABLE FOR ROLES</dd></div>
+              </dl>
+              <div class="pd-ghost"><img src="assets/about/photo-1.webp" alt=""/></div>
+              <div class="pd-sign"><dt>Holder's signature</dt><span>Naveen U.</span></div>
+            </div>
+            <div class="mrz" id="mrz"></div>
+          </div>
+          <div class="pp-face leaf-back visa-page">
+            <div class="pp-guil" aria-hidden="true"></div>
+            <div class="pp-page-head mono"><span>04</span><span>VISAS</span></div>
+            <div class="stamp st-round s1"><small>GAU · ADMITTED</small><b>IIT GUWAHATI</b><span>MASTER OF DESIGN</span><em>JUL 2023 - 2025</em></div>
+            <div class="stamp st-rect s2"><small>EMPLOYMENT VISA · BLR</small><b>MELORRA</b><span>COLLECTION LAUNCH TOOL</span><em>2019 → 2023</em><i class="arr">↘ ENTRY</i></div>
+          </div>
+        </div>
+
+        <!-- cover: front / inside cover -->
+        <div class="leaf pp-cover" id="ppCover">
+          <div class="pp-face pp-front">
+            <span class="pf-top">REPUBLIC OF DESIGN</span>
+            <div class="emblem" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle cx="50" cy="50" r="30"/><path d="M50 6v88M6 50h88M19 19l62 62M81 19 19 81"/><path d="M50 30l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" class="fill"/></svg></div>
+            <span class="pf-hi">पासपोर्ट</span>
+            <b>PASSPORT</b>
+            <i class="chip" aria-hidden="true"></i>
+          </div>
+          <div class="pp-face pp-back pp-inside">
+            <div class="pp-guil" aria-hidden="true"></div>
+            <p class="pi-req">The President of Naveen Terminal requests and requires, in the name of good design, all those whom it may concern to allow the bearer to pass freely, to ask <em>why</em> before touching a pixel, and to afford the bearer every assistance, especially coffee.</p>
+            <p class="pi-foot mono">This passport contains 36 pages · Naveen Terminal · Bengaluru</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 BAGGAGE CLAIM — reclaim belt ============ -->
+<section id="baggage" class="baggage">
+  <div class="bag-pin">
+    <div class="bag-head">
+      <span class="mono">BAGGAGE CLAIM · BELT 04</span>
+      <h2>What I <em>packed</em></h2>
+      <p class="mono bag-sub">3 bags · 15 skills · nothing left behind</p>
+    </div>
+    <div class="belt-sign mono"><i></i>BELT 04 · FLIGHTS NV-101 TO NV-303 · NOW ARRIVING</div>
+    <div class="belt-zone">
+      <div class="bag-track" id="bagTrack"></div>
+      <div class="belt"><div class="belt-slats" id="beltSlats"></div></div>
+      <div class="curtain c-left" aria-hidden="true"></div>
+      <div class="curtain c-right" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer" id="contact">
+  <div class="footer-plane" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+  </div>
+  <p class="footer-big">Thank you for flying <em>Naveen Air</em>.</p>
+  <form class="rx" id="rxForm" novalidate aria-labelledby="rxTitle">
+    <div class="rx-main">
+      <div class="rx-body">
+        <div class="rx-head"><b id="rxTitle">SEND A MESSAGE</b><span>IT GOES STRAIGHT TO MY INBOX</span></div>
+        <div class="rx-grid">
+          <div class="rx-field">
+            <div class="rx-label"><label for="rx-name">NAME</label></div>
+            <input id="rx-name" name="name" type="text" autocomplete="name" placeholder="Your full name" aria-describedby="rx-name-err" required/>
+            <span class="rx-err" id="rx-name-err" aria-live="polite"></span>
+          </div>
+          <div class="rx-field">
+            <div class="rx-label"><label for="rx-phone">PHONE NUMBER</label></div>
+            <input id="rx-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" aria-describedby="rx-phone-err" required/>
+            <span class="rx-err" id="rx-phone-err" aria-live="polite"></span>
+          </div>
+          <div class="rx-field wide">
+            <div class="rx-label"><label for="rx-message">MESSAGE</label><span class="rx-count" aria-hidden="true"></span></div>
+            <textarea id="rx-message" name="message" rows="4" placeholder="A role, a project, or just hello" aria-describedby="rx-message-err" required></textarea>
+            <span class="rx-err" id="rx-message-err" aria-live="polite"></span>
+          </div>
+        </div>
+        <label class="rx-trap" aria-hidden="true">Leave this empty <input type="checkbox" name="botcheck" tabindex="-1"/></label>
+        <div class="rx-foot">
+          <button class="btn btn-yellow rx-send" type="submit"><span>Send message</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></button>
+          <span class="rx-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="rx-done" tabindex="-1" role="status">
+        <span class="mono">MESSAGE DELIVERED</span>
+        <h3>Thank you.</h3>
+        <p>Your message is in my inbox. I'll get back to you on the number you shared.</p>
+        <button class="rx-again" type="button">Send another message</button>
+      </div>
+    </div>
+    <aside class="rx-stub" aria-hidden="true">
+      <div class="rx-stub-top"><b data-rx="no">NV-000</b><span data-rx="date"></span></div>
+      <div class="rx-row"><span>TO</span><b>NAVEEN U.</b></div>
+      <div class="rx-row"><span>FROM</span><b class="empty" data-rx="name">YOUR NAME</b></div>
+      <div class="rx-row"><span>CONTACT</span><b class="empty" data-rx="phone">YOUR NUMBER</b></div>
+      <div class="rx-row"><span>GATE</span><b>INBOX</b></div>
+      <div class="rx-bar"></div>
+      <div class="rx-stamp">DELIVERED<small>NAVEEN TERMINAL</small></div>
+    </aside>
+  </form>
+  <div class="footer-contact">
+    <a class="btn btn-ghost" href="mailto:naveenummireddygari@gmail.com">Email me ↗</a>
+    <a class="btn btn-ghost" href="https://linkedin.com/in/naveen-ummireddygari" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn btn-ghost" href="https://wa.me/918309776211" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="btn btn-ghost" href="resume.html" target="_blank">Passport</a>
+    <a class="btn btn-ghost" href="lounge.html">Lounge ↗</a>
+  </div>
+  <div class="footer-row mono">
+    <span>NAVEEN TERMINAL · 2026</span>
+    <span>M.DES IIT GUWAHATI · MECHANICAL B.TECH</span>
+    <a href="#top" data-instant>Back to top ↑</a>
+  </div>
+</footer>
+
+<!-- ============ OVERLAYS ============ -->
+<div class="wipe" id="wipe" aria-hidden="true">
+  <div class="wipe-in">
+    <span class="mono">NOW BOARDING</span>
+    <h3 id="wipeTitle"></h3>
+    <span class="mono" id="wipeMeta"></span>
+  </div>
+</div>
+
+
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="main.js?v=20261210i"></script>
+<script defer src="contact.js?v=2"></script>
+</body>
+</html>

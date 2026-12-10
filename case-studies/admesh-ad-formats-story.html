@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>AdMesh Ad Formats · Case Study · Naveen Ummireddygari</title>
+<meta name="description" content="Designing sponsored recommendations for AI chat interfaces without breaking user trust. Product design case study for AdMesh AI."/>
+<link rel="icon" type="image/png" href="../favicon.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#1B1B22; --body:#4A4A55; --mute:#8A8A96; --line:#E8E8EE; --bg:#FFFFFF; --soft:#F7F7F9;
+  --purple:#6338F5; --purple-ink:#5128DB; --purple-tint:#F2EFFF; --purple-line:#DCD3FF;
+  --green:#1E8A4C; --green-tint:#EEF8E8; --green-line:#CDEBC0; --signal:#B7EE54;
+  --coral:#CC4433; --coral-tint:#FDF1EE; --coral-line:#F6D3CC;
+  --amber:#A86A12; --amber-tint:#FFF6E3; --amber-line:#F3DFB0;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#ECECF1;-webkit-font-smoothing:antialiased}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);font-optical-sizing:auto}
+a{color:inherit}
+b,strong{font-weight:600;color:var(--ink)}
+
+/* ---------- slide frame: 1440 x 900 artboard that scales with the screen ---------- */
+.slide{position:relative;width:min(100vw,1440px);margin:0 auto;background:var(--bg);
+  container-type:inline-size;overflow:hidden;padding:5.6cqw 8.4cqw}
+.slide.s-cover{min-height:min(62.5vw,900px);padding-top:6.6cqw;padding-bottom:6.6cqw}
+.slide.alt{background:var(--soft)}
+.slide{--f-label:.92cqw;--f-lead:1.5cqw;--f-state:3.7cqw;--f-title:3cqw;--f-ctitle:1.6cqw;--f-body:1.2cqw;--f-small:1.04cqw;--gap:1.7cqw}
+.slide:not(.s-cover):not(.s-brief):not(.s-insights):not(.s-research){display:flex;flex-direction:column;justify-content:center}
+.s-research{align-content:center}
+.title{max-width:72cqw}.state{max-width:70cqw}
+
+.label{font-size:var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.lead{font-size:var(--f-lead);line-height:1.5;color:var(--body);max-width:54cqw}
+.state{font-size:var(--f-state);line-height:1.14;letter-spacing:-.02em;font-weight:400;max-width:62cqw}
+.title{font-size:var(--f-title);line-height:1.18;letter-spacing:-.015em;font-weight:400;max-width:66cqw}
+.hl{color:var(--purple)} .hl-g{color:var(--green)} .hl-r{color:var(--coral)}
+p.body,.body p{font-size:var(--f-body);line-height:1.6;color:var(--body)}
+.small{font-size:var(--f-small);line-height:1.55;color:var(--body)}
+.stack>*+*{margin-top:var(--gap)}
+
+.card{border-radius:1.25cqw;padding:2cqw 2.1cqw;background:var(--soft)}
+.card h3{font-size:var(--f-ctitle);font-weight:500;line-height:1.3;margin-bottom:.8cqw;letter-spacing:-.005em}
+.card p{font-size:var(--f-body);line-height:1.6;color:var(--body)}
+.card.r{background:var(--coral-tint)} .card.r h3{color:var(--coral)}
+.card.g{background:var(--green-tint)} .card.g h3{color:var(--green)}
+.card.p{background:var(--purple-tint)} .card.p h3{color:var(--purple-ink)}
+.card.a{background:var(--amber-tint)} .card.a h3{color:var(--amber)}
+.card.o{background:#fff;border:1px solid var(--line)}
+.tag{display:inline-block;font-size:var(--f-small);border-radius:99px;padding:.25cqw .8cqw;background:#fff;color:var(--body);border:1px solid var(--line);white-space:nowrap}
+
+/* motif: dotted path with capsules, after the reference */
+.motif{position:absolute;pointer-events:none}
+.motif path.dot{fill:none;stroke:#B9B9C4;stroke-width:1.4;stroke-dasharray:1 6;stroke-linecap:round}
+.motif .cap{stroke-linecap:round;fill:none}
+
+/* ---------- 1 cover ---------- */
+.s-cover{display:grid;grid-template-columns:1.05fr .95fr;gap:5cqw;align-items:center}
+.s-cover h1{font-size:4.3cqw;line-height:1.08;letter-spacing:-.025em;font-weight:400}
+.s-cover .lead{margin-top:2cqw;max-width:40cqw}
+.meta{display:grid;grid-template-columns:repeat(4,auto);gap:3.2cqw;margin-top:4.4cqw;justify-content:start}
+.meta dt{font-size:var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:.5cqw}
+.meta dd{font-size:var(--f-body);color:var(--ink)}
+.brand{display:inline-flex;align-items:center;gap:.8cqw;font-size:var(--f-body);font-weight:500;margin-bottom:3.2cqw}
+.logo{width:2.4cqw;height:2.4cqw;border-radius:.6cqw;background:var(--purple);display:grid;place-items:center;color:#fff;font-weight:600;font-size:1.3cqw}
+
+/* chat mock */
+.chat{background:#fff;border:1px solid var(--line);border-radius:1.6cqw;box-shadow:0 2.4cqw 5cqw -2cqw rgba(60,40,140,.18);padding:1.8cqw;font-size:.97cqw;line-height:1.5}
+.chat .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:1.2cqw;border-bottom:1px solid var(--line);margin-bottom:1.4cqw}
+.chat .top b{font-size:1cqw}
+.chat .top span{font-size:.8cqw;color:var(--mute)}
+.bubble{margin-left:auto;max-width:78%;background:var(--purple);color:#fff;padding:.8cqw 1.1cqw;border-radius:1cqw 1cqw .3cqw 1cqw;width:fit-content}
+.answer{margin-top:1.4cqw;color:var(--body)}
+.answer ul{margin:.6cqw 0 0 1.2cqw}
+.utility{display:flex;gap:1cqw;align-items:center;margin-top:1.1cqw;font-size:.78cqw;color:var(--mute)}
+.utility .rule{flex:1;border-top:1px dashed var(--purple-line)}
+.utility .q{color:var(--purple-ink)}
+.ad{margin-top:1.2cqw;border:1px solid var(--line);border-radius:1cqw;padding:1.1cqw 1.2cqw;background:#fff}
+.ad .row{display:flex;justify-content:space-between;align-items:center}
+.ad .sp{font-size:.76cqw;color:var(--mute);background:var(--soft);border-radius:.4cqw;padding:.15cqw .5cqw}
+.ad .why{font-size:.78cqw;color:var(--purple-ink)}
+.ad .name{display:flex;gap:.9cqw;align-items:center;margin-top:.9cqw}
+.hs{width:2.5cqw;height:2.5cqw;border-radius:.6cqw;background:#FF7A59;display:grid;place-items:center;color:#fff;font-weight:600;font-size:1.1cqw;flex:none}
+.ad .name b{display:block;font-size:1cqw}
+.ad .name span{font-size:.82cqw;color:var(--green)}
+.ad .cta{margin-left:auto;background:#2A1170;color:#fff;border-radius:99px;padding:.45cqw 1cqw;font-size:.8cqw;white-space:nowrap}
+.chips{display:flex;gap:.5cqw;margin-top:.9cqw;flex-wrap:wrap}
+.chips span{font-size:.76cqw;border:1px solid var(--line);border-radius:99px;padding:.2cqw .7cqw;color:var(--body)}
+.chips .on{background:var(--purple);border-color:var(--purple);color:#fff}
+
+/* ---------- 2 brief ---------- */
+.s-brief{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center}
+.s-brief .quote{font-size:2.15cqw;line-height:1.38;letter-spacing:-.01em;max-width:68cqw;margin-top:1.6cqw;color:var(--ink)}
+.s-brief .quote .soft{color:var(--mute)}
+.flow{display:flex;align-items:center;gap:1cqw;margin-top:3.6cqw}
+.flow .st{border:1px solid var(--purple-line);background:var(--purple-tint);color:var(--purple-ink);border-radius:99px;padding:.7cqw 1.4cqw;font-size:var(--f-body)}
+.flow .ar{width:2.4cqw;border-top:1.5px dashed #B9B9C4;position:relative}
+.flow .ar:after{content:"";position:absolute;right:-1px;top:-.4cqw;border:.38cqw solid transparent;border-left-color:#B9B9C4;border-right:0}
+.task{margin-top:3.6cqw;max-width:62cqw;text-align:left;display:grid;grid-template-columns:auto 1fr;gap:2cqw;align-items:start;border-top:1px solid var(--line);padding-top:2.4cqw}
+.task .label{padding-top:.3cqw}
+
+/* ---------- 3 problem ---------- */
+.s-problem .state{margin-top:1.4cqw}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw;margin-top:3.6cqw}
+.two .card{padding:2.4cqw 2.6cqw;min-height:17cqw}
+.role-list{display:flex;flex-wrap:wrap;gap:.6cqw;margin-top:1.4cqw}
+
+/* ---------- 4 process ---------- */
+.phases{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:2.4cqw;margin-top:5cqw}
+.phases:before{content:"";position:absolute;left:1.2cqw;right:1.2cqw;top:1.15cqw;border-top:1.5px dashed #C9C9D3}
+.ph{position:relative}
+.ph .pill{display:block;height:2.3cqw;width:6.5cqw;border-radius:99px;margin-bottom:2cqw}
+.ph h3{font-size:var(--f-ctitle);font-weight:500;margin-bottom:.8cqw}
+.ph p{font-size:var(--f-body);line-height:1.6;color:var(--body)}
+.ph .in{margin-top:1.4cqw;display:flex;flex-direction:column;gap:.5cqw;align-items:flex-start}
+
+/* ---------- 5 research ---------- */
+.s-research{display:grid;grid-template-columns:1fr 1fr;gap:3.4cqw;align-content:start}
+.s-research .head{grid-column:1/-1}
+.compare{display:grid;grid-template-columns:1fr auto 1fr;gap:1.2cqw;align-items:center}
+.pane{border-radius:1.1cqw;padding:1.5cqw;min-height:20cqw;display:flex;flex-direction:column;gap:.7cqw}
+.pane .label{margin-bottom:.4cqw}
+.pane.s{background:var(--amber-tint);border:1px solid var(--amber-line)}
+.pane.a{background:var(--purple-tint);border:1px solid var(--purple-line)}
+.bar{height:.75cqw;border-radius:99px;background:#E4E4EA}
+.bar.y{background:#EFB54A}.bar.y2{background:#F5CF7E}
+.rail{border:1px dashed var(--amber);border-radius:.6cqw;padding:.6cqw;font-size:.8cqw;color:var(--amber);text-align:center;margin-top:.4cqw}
+.qoffer{margin-top:auto;background:var(--purple);color:#fff;border-radius:99px;padding:.55cqw 1cqw;font-size:.82cqw;text-align:center}
+.cap{font-size:.82cqw;color:var(--mute)}
+.vs{font-size:var(--f-small);color:var(--mute)}
+.finds{display:flex;flex-direction:column;gap:1.1cqw}
+.finds .card{padding:1.5cqw 1.8cqw}
+.finds .card h3{display:flex;justify-content:space-between;gap:1cqw;align-items:baseline}
+.finds .card h3 .tag{font-size:.8cqw}
+
+/* ---------- 6 constraints ---------- */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.3cqw;margin-top:3cqw}
+.grid2 .card{padding:1.8cqw 2.1cqw}
+.wave{margin-top:1.3cqw;border-radius:1.25cqw;background:var(--soft);padding:1.4cqw 2.1cqw;display:grid;grid-template-columns:auto 1fr;gap:2.4cqw;align-items:center}
+.wave svg{width:100%;height:5.6cqw}
+
+/* ---------- 7 assumptions ---------- */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:1.6cqw;margin-top:3.4cqw}
+.col{border-radius:1.25cqw;padding:2.4cqw 2.6cqw}
+.col.p{background:var(--purple-tint)} .col.g{background:var(--green-tint)}
+.col .label{margin-bottom:1.6cqw}
+.col.p .label{color:var(--purple-ink)} .col.g .label{color:var(--green)}
+.item+.item{margin-top:1.5cqw;padding-top:1.5cqw;border-top:1px solid rgba(0,0,0,.06)}
+.item h3{font-size:var(--f-ctitle);font-weight:500;margin-bottom:.35cqw;font-size:1.25cqw}
+.item p{font-size:var(--f-body);line-height:1.55;color:var(--body)}
+
+/* ---------- 8 ecosystem ---------- */
+.steps4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1cqw;margin-top:2.8cqw}
+.steps4 .card{padding:1.5cqw 1.6cqw}
+.steps4 .card h3{font-size:1.2cqw}
+.steps4 .card p{font-size:var(--f-small)}
+.dias{display:grid;grid-template-columns:1fr 1fr;gap:1.1cqw;margin-top:1.1cqw}
+.dia{border-radius:1.25cqw;padding:1.5cqw 1.8cqw;background:var(--soft)}
+.dia.g{background:var(--green-tint)}
+.dia svg{width:100%;height:15cqw;display:block;margin:.6cqw 0}
+.dia svg text{font-family:'DM Sans',sans-serif}
+
+/* ---------- 9 audit ---------- */
+table.audit{width:100%;border-collapse:separate;border-spacing:0;margin-top:3.2cqw;font-size:var(--f-body)}
+.audit th{font-weight:500;text-align:left;color:var(--purple-ink);font-size:var(--f-small);padding:1.1cqw 1.4cqw;background:var(--purple-tint)}
+.audit th:first-child{border-radius:1cqw 0 0 1cqw}.audit th:last-child{border-radius:0 1cqw 1cqw 0}
+.audit td{padding:1.5cqw 1.4cqw;color:var(--body);border-bottom:1px solid var(--line)}
+.audit td:first-child{color:var(--ink);font-weight:500}
+.audit td:last-child{color:var(--purple-ink);font-weight:500}
+.audit td.bad{color:var(--coral)}
+.audit tr:last-child td{border-bottom:0}
+.foot{margin-top:2cqw;font-size:var(--f-small);color:var(--mute)}
+
+/* ---------- 10 insights ---------- */
+.s-insights{display:grid;grid-template-columns:.8fr 1.6fr;gap:4cqw;align-items:center}
+.s-insights h2{font-size:3.6cqw;line-height:1.1;letter-spacing:-.02em;font-weight:400}
+.ins{display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw}
+.ins .card{background:#fff;border:1px solid var(--line);padding:1.8cqw 1.9cqw;display:flex;flex-direction:column}
+.ins .card h3{color:var(--ink)}
+.ins .rule{margin-top:auto;padding-top:1.2cqw;font-size:var(--f-small);line-height:1.5;color:var(--purple-ink)}
+.ins .rule b{color:var(--purple-ink)}
+.ins .sig{font-size:.8cqw;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.8cqw;color:var(--mute)}
+
+
+/* ---------- search ad problems ---------- */
+.probs{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2cqw;margin-top:3.2cqw}
+.probs .card{display:flex;flex-direction:column;padding:2cqw 1.9cqw}
+.probs .num{font-size:3.1cqw;line-height:1;letter-spacing:-.03em;margin-bottom:1.2cqw}
+.probs .card.r .num{color:var(--coral)}.probs .card.a .num{color:var(--amber)}.probs .card.p .num{color:var(--purple)}.probs .card.g .num{color:var(--green)}
+.probs .card h3{color:var(--ink)}
+.probs .src{margin-top:auto;padding-top:1.2cqw;font-size:.85cqw;color:var(--mute)}
+.mean{margin-top:1.6cqw;border-radius:1.25cqw;border:1px solid var(--purple-line);background:#fff;padding:1.6cqw 2.1cqw;display:grid;grid-template-columns:auto 1fr;gap:2.4cqw;align-items:center}
+.mean .label{color:var(--purple-ink)}
+
+
+/* ---------- search results page mock ---------- */
+.serp-wrap{display:grid;grid-template-columns:1.02fr 1fr;gap:3.2cqw;margin-top:3cqw;align-items:start}
+.serp{position:relative;background:#fff;border:1px solid var(--line);border-radius:1.25cqw;box-shadow:0 1.6cqw 4cqw -2cqw rgba(30,30,60,.16);padding:1.6cqw 2cqw 1.8cqw;font-family:Arial,Helvetica,sans-serif}
+.serp .q{display:flex;align-items:center;gap:.8cqw;border:1px solid #DFE1E5;border-radius:99px;padding:.7cqw 1.2cqw;font-size:1cqw;color:#202124;box-shadow:0 1px 4px rgba(32,33,36,.12)}
+.serp .q i{width:1cqw;height:1cqw;border:2px solid #9AA0A6;border-radius:50%;flex:none}
+.serp .tabs{display:flex;gap:1.6cqw;font-size:.8cqw;color:#5F6368;margin:1cqw 0 0 .4cqw;padding-bottom:.7cqw;border-bottom:1px solid #EBEBEB}
+.serp .tabs b{color:#1A0DAB;font-weight:400;border-bottom:2px solid #1A0DAB;padding-bottom:.6cqw}
+.res{position:relative;margin-top:1.15cqw}
+.res .sp{font-size:.78cqw;font-weight:700;color:#202124}
+.res .site{display:flex;align-items:center;gap:.6cqw;font-size:.82cqw;color:#202124;margin-top:.2cqw}
+.res .fav{width:1.3cqw;height:1.3cqw;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:.7cqw;font-weight:700}
+.res .site small{display:block;color:#4D5156;font-size:.72cqw}
+.res h4{font-size:1.18cqw;color:#1A0DAB;font-weight:400;margin-top:.25cqw;line-height:1.3}
+.res p{font-size:.86cqw;color:#4D5156;line-height:1.45;margin-top:.15cqw}
+.res .links{display:flex;gap:1.2cqw;font-size:.82cqw;color:#1A0DAB;margin-top:.3cqw}
+.res.org{opacity:.55}
+.pin{position:absolute;width:1.75cqw;height:1.75cqw;border-radius:50%;background:var(--coral);color:#fff;font:600 .9cqw/1.75cqw 'DM Sans',sans-serif;text-align:center;box-shadow:0 0 0 .35cqw rgba(204,68,51,.18)}
+.ops{display:flex;flex-direction:column;gap:1cqw}
+.op{display:grid;grid-template-columns:auto 1fr;gap:1.1cqw;align-items:start;padding-bottom:1cqw;border-bottom:1px solid var(--line)}
+.op:last-child{border-bottom:0;padding-bottom:0}
+.op .pin{position:static;flex:none}
+.op h3{font-size:1.22cqw;font-weight:500;line-height:1.35}
+.op p{font-size:var(--f-small);line-height:1.5;color:var(--body);margin-top:.2cqw}
+.op .opp{color:var(--green);margin-top:.45cqw}
+.op .opp b{color:var(--green)}
+.journey{margin-top:2.6cqw;display:grid;grid-template-columns:auto 1fr;gap:1.1cqw 2cqw;align-items:center}
+.journey .label{white-space:nowrap}
+.jrow{display:flex;align-items:center;gap:.7cqw;flex-wrap:wrap}
+.jrow span{font-size:var(--f-small);border-radius:99px;padding:.45cqw 1cqw;white-space:nowrap}
+.jrow.old span{background:var(--coral-tint);color:var(--coral);border:1px solid var(--coral-line)}
+.jrow.new span{background:var(--green-tint);color:var(--green);border:1px solid var(--green-line)}
+.jrow em{font-style:normal;color:#B9B9C4;font-size:var(--f-small)}
+
+/* ---------- small screens: let each slide grow instead of shrinking type ---------- */
+@media (max-width:760px){
+  .slide{aspect-ratio:auto;padding:64px 22px 72px;
+    --f-label:11px;--f-lead:17px;--f-state:31px;--f-title:26px;--f-ctitle:18px;--f-body:15px;--f-small:13.5px;--gap:16px}
+  .lead,.state,.title{max-width:none}
+  .s-cover,.s-research,.s-insights,.two,.grid2,.cols,.dias,.ins,.phases,.steps4{grid-template-columns:1fr}
+  .s-cover h1{font-size:36px}.s-cover .lead{max-width:none;margin-top:16px}
+  .meta{grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+  .brand{margin-bottom:24px}.logo{width:30px;height:30px;border-radius:8px;font-size:16px}
+  .chat{font-size:13.5px;padding:18px;border-radius:18px}
+  .chat .top b{font-size:14px}.chat .top span,.utility,.ad .sp,.ad .why,.chips span,.ad .cta{font-size:11.5px}
+  .ad .name b{font-size:14px}.ad .name span{font-size:12px}.hs{width:34px;height:34px;font-size:16px;border-radius:8px}
+  .bubble,.ad,.answer,.utility,.chips,.ad .name{margin-top:12px}.ad{padding:14px;border-radius:14px}.bubble{padding:10px 14px;border-radius:14px 14px 4px 14px}
+  .utility{gap:10px}.chips{gap:6px}.chips span{padding:3px 9px}.ad .cta{padding:6px 12px}
+  .card,.col,.dia{border-radius:16px;padding:22px}
+  .card h3{margin-bottom:8px}.item h3{font-size:17px;margin-bottom:4px}.item+.item{margin-top:16px;padding-top:16px}.col .label{margin-bottom:18px}
+  .two,.grid2,.cols,.steps4,.ins{gap:12px;margin-top:28px}.dias{gap:12px;margin-top:12px}.two .card{min-height:0}
+  .tag{padding:3px 10px}.role-list{gap:6px;margin-top:14px}
+  .s-brief{text-align:left;align-items:flex-start}.s-brief .quote{font-size:21px;max-width:none;margin-top:14px}
+  .flow{flex-direction:column;align-items:flex-start;gap:8px;margin-top:28px}.flow .st{padding:8px 14px}.flow .ar{width:0;height:14px;border-top:0;border-left:1.5px dashed #B9B9C4;margin-left:20px}.flow .ar:after{display:none}
+  .task{grid-template-columns:1fr;gap:10px;margin-top:28px;padding-top:20px;max-width:none}
+  .phases{margin-top:32px;gap:28px}.phases:before{display:none}.ph .pill{height:22px;width:64px;margin-bottom:14px}.ph h3{margin-bottom:6px}.ph .in{margin-top:12px;gap:6px}
+  .s-research{gap:24px}.compare{grid-template-columns:1fr;gap:10px}.vs{text-align:center}.pane{min-height:0;padding:16px;border-radius:14px;gap:8px}
+  .bar{height:9px}.rail,.qoffer,.cap{font-size:12px}.rail{padding:8px}.qoffer{padding:8px 12px}
+  .finds{gap:12px}.finds .card{padding:18px}.finds .card h3 .tag{font-size:11.5px}
+  .wave{grid-template-columns:1fr;gap:12px;padding:18px;border-radius:16px;margin-top:12px}.wave svg{height:56px}
+  .steps4 .card h3{font-size:17px}.dia{overflow-x:auto}.dia svg{width:460px;height:177px;margin:8px 0}
+  .audit-wrap{overflow-x:auto;margin:0 -22px;padding:0 22px}
+  table.audit{min-width:640px;margin-top:28px}.audit th{padding:12px 14px}.audit td{padding:14px}.audit th:first-child{border-radius:10px 0 0 10px}.audit th:last-child{border-radius:0 10px 10px 0}
+  .foot{margin-top:16px}
+  .s-insights .small{max-width:none!important}.s-insights{gap:24px}.s-insights h2{font-size:32px}.ins .card{padding:20px}.ins .sig{font-size:11px;margin-bottom:8px}.ins .rule{padding-top:14px}
+ .probs{grid-template-columns:1fr;gap:12px;margin-top:28px}.probs .card{padding:22px}.probs .num{font-size:38px;margin-bottom:12px}.probs .src{font-size:12px;padding-top:12px}.mean{grid-template-columns:1fr;gap:8px;padding:20px;border-radius:16px;margin-top:12px}
+ .serp-wrap{grid-template-columns:1fr;gap:28px;margin-top:28px}.serp{padding:16px;border-radius:16px}
+  .serp .q{font-size:13px;padding:9px 14px;gap:8px}.serp .q i{width:12px;height:12px}.serp .tabs{font-size:11.5px;gap:16px;margin-top:10px;padding-bottom:8px}.serp .tabs b{padding-bottom:7px}
+  .res{margin-top:14px}.res .sp{font-size:11px}.res .site{font-size:11.5px;gap:7px}.res .fav{width:18px;height:18px;font-size:9px}.res .site small{font-size:10px}.res h4{font-size:15.5px}.res p,.res .links{font-size:12px}.res .links{gap:12px}
+  .pin{width:22px;height:22px;font-size:11.5px;line-height:22px}.res .pin+.pin{top:auto!important;bottom:0}
+  .ops{gap:14px}.op{gap:12px;padding-bottom:14px}.op h3{font-size:16px}
+  .journey{grid-template-columns:1fr;gap:10px;margin-top:28px}.jrow{gap:6px}.jrow span{padding:5px 11px}
+  .motif{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+
+<!-- COVER -->
+<section class="slide s-cover" aria-label="Cover">
+  <div>
+    <div class="brand"><span class="logo" aria-hidden="true">A</span>AdMesh AI</div>
+    <p class="label">AI native ad formats</p>
+    <h1 style="margin-top:1.4cqw">Designing ads for AI chats <span class="hl">without breaking user trust.</span></h1>
+    <p class="lead">A host-adaptive family of ad formats, two-layer SDK design tokens and a live format lab, built for sponsored recommendations inside AI assistants.</p>
+    <dl class="meta">
+      <div><dt>Role</dt><dd>Product Designer</dd></div>
+      <div><dt>Timeline</dt><dd>12 weeks, 2026</dd></div>
+      <div><dt>Company</dt><dd>AdMesh AI</dd></div>
+      <div><dt>Surfaces</dt><dd>ChatGPT, Gemini, custom LLM apps</dd></div>
+    </dl>
+  </div>
+  <div class="chat" aria-label="Example of a sponsored recommendation inside an AI chat answer">
+    <div class="top"><b>AI assistant</b><span>with AdMesh</span></div>
+    <div class="bubble">I need a CRM for my 15-person startup. What should I pick?</div>
+    <div class="answer">For a 15-person team, prioritise fast onboarding and clean deal pipelines, and avoid enterprise lock-in before you import contacts.
+      <ul><li><b>Pipedrive</b> for visual deal stages</li><li><b>Attio</b> for a flexible data model</li></ul></div>
+    <div class="utility"><span>Copy</span><span>Sources (3)</span><span class="rule"></span><span>Sponsored below</span></div>
+    <div class="ad">
+      <div class="row"><span class="sp">Sponsored · hubspot.com</span><span class="why">Why this ad?</span></div>
+      <div class="name"><span class="hs" aria-hidden="true">H</span><div><b>HubSpot Starter Customer Platform</b><span>Free tier available, 50% off for startups</span></div><span class="cta">Try free ↗</span></div>
+      <div class="chips"><span>Fit: under 10 seats</span><span class="on">Fit: 10 to 50 seats</span><span>SOC 2 Type II</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BRIEF -->
+<section class="slide s-brief alt" aria-label="The brief">
+  <svg class="motif" style="left:-2cqw;top:4cqw;width:22cqw;height:16cqw" viewBox="0 0 220 160" aria-hidden="true">
+    <path class="dot" d="M10 140 C 60 140, 80 40, 160 30 S 210 70, 215 20"/>
+    <path class="cap" d="M28 138 L70 126" stroke="#B7EE54" stroke-width="11" opacity=".9"/>
+    <path class="cap" d="M128 36 L150 31" stroke="#6338F5" stroke-width="11" opacity=".85"/>
+    <circle cx="190" cy="52" r="6" fill="#6338F5" opacity=".5"/>
+  </svg>
+  <svg class="motif" style="right:-1cqw;bottom:3cqw;width:20cqw;height:14cqw" viewBox="0 0 200 140" aria-hidden="true">
+    <path class="dot" d="M5 20 C 70 10, 90 120, 195 110"/>
+    <path class="cap" d="M120 108 L170 113" stroke="#6338F5" stroke-width="11" opacity=".85"/>
+    <circle cx="46" cy="22" r="6" fill="#1E8A4C" opacity=".55"/>
+  </svg>
+  <p class="label">The brief I was given</p>
+  <p class="quote">Advertisers launch campaigns on AdMesh by defining their products and objectives. AdMesh matches them to relevant conversations and delivers them to partner AI platforms, <span class="hl">where sponsored recommendations appear naturally inside the conversation.</span></p>
+  <div class="flow" aria-label="How AdMesh works">
+    <span class="st">Advertisers create campaigns</span><span class="ar"></span>
+    <span class="st">AdMesh understands intent</span><span class="ar"></span>
+    <span class="st">AI platforms deliver native ads</span><span class="ar"></span>
+    <span class="st">Users discover through conversation</span>
+  </div>
+  <div class="task">
+    <p class="label">My task</p>
+    <p class="body" style="font-size:var(--f-lead);line-height:1.5">Research and design a suite of <b>AI-native ad formats</b> for AdMesh, with interaction patterns that scale across host apps and <b>balance user experience, transparency and monetisation</b> while keeping the conversation flowing.</p>
+  </div>
+</section>
+
+<!-- PROBLEM AND ROLE -->
+<section class="slide s-problem" aria-label="The problem and my role">
+  <p class="label">The problem</p>
+  <p class="lead" style="margin-top:1.4cqw">Search pages have a sidebar and ten blue links where ads can sit apart from results. A chat interface has neither.</p>
+  <h2 class="state">Search users expect ad links at the top. AI users trust <span class="hl">one synthesized answer.</span></h2>
+  <div class="two">
+    <div class="card r">
+      <p class="label" style="color:var(--coral);margin-bottom:1cqw">The challenge</p>
+      <h3 style="color:var(--ink)">Earn money from conversations without hurting the answer's objectivity.</h3>
+      <p>Dropping a banner or a promotional link inside a streaming answer <b>reads like deception</b>, and users start to distrust everything the assistant says after it.</p>
+    </div>
+    <div class="card g">
+      <p class="label" style="color:var(--green);margin-bottom:1cqw">My role</p>
+      <h3 style="color:var(--ink)">Product Designer, owning the format strategy through to interactive SDK specs.</h3>
+      <div class="role-list"><span class="tag">Audit of 9 AI platforms</span><span class="tag">180-variation evaluation rubric</span><span class="tag">12 formats explored</span><span class="tag">Two-layer SDK tokens</span><span class="tag">Interactive Format Lab</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="slide alt" aria-label="Design process">
+  <p class="label">Design process</p>
+  <h2 class="title" style="margin-top:1.4cqw">Twelve weeks, moving from <span class="hl">research to a working format system.</span></h2>
+  <div class="phases">
+    <div class="ph">
+      <span class="pill" style="background:#F5CF7E"></span>
+      <h3>Research</h3><p>Explored AI advertising trends, how people use assistants, and new conversational monetisation models.</p>
+      <div class="in"><span class="tag">Secondary research</span><span class="tag">Competitive audit</span></div>
+    </div>
+    <div class="ph">
+      <span class="pill" style="background:#F6B3A8"></span>
+      <h3>Analyse</h3><p>Benchmarked existing AI ad experiences, found where trust breaks, and set the constraints every format must meet.</p>
+      <div class="in"><span class="tag">Constraints</span><span class="tag">UX insights</span></div>
+    </div>
+    <div class="ph">
+      <span class="pill" style="background:#C9BCFF"></span>
+      <h3>Define</h3><p>Turned insights into design rules, mapped the whitespace and narrowed 12 concepts down to the formats worth building.</p>
+      <div class="in"><span class="tag">Assumptions and goals</span><span class="tag">Whitespace matrix</span></div>
+    </div>
+    <div class="ph">
+      <span class="pill" style="background:#B7EE54"></span>
+      <h3>Design</h3><p>Designed the format family, the SDK token layers and an interactive lab to test every format across hosts and themes.</p>
+      <div class="in"><span class="tag">Format system</span><span class="tag">Format Lab</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH AD PROBLEMS -->
+<section class="slide" aria-label="Problems with search engine ads">
+  <p class="label">Secondary research</p>
+  <h2 class="title" style="margin-top:1.4cqw">Search ads were already <span class="hl-r">losing people's attention and trust</span> before AI answers arrived.</h2>
+  <div class="probs">
+    <div class="card r">
+      <p class="num">1.3%</p>
+      <h3>People can't tell ads from results</h3>
+      <p>Of 1,000 users, only 1.3% marked every ad and organic area correctly. Those who couldn't tell them apart clicked ads about twice as often.</p>
+      <p class="src">Lewandowski, JISTaP 2017</p>
+    </div>
+    <div class="card a">
+      <p class="num">Skipped</p>
+      <h3>People learn to ignore anything ad-like</h3>
+      <p>Eyetracking shows banner blindness persists. Once part of a page looks promotional, users stop scanning that whole section.</p>
+      <p class="src">Nielsen Norman Group eyetracking</p>
+    </div>
+    <div class="card p">
+      <p class="num">29.5%</p>
+      <h3>Many block ads outright</h3>
+      <p>Nearly a third of internet users run an ad blocker at least some of the time, about 1.77 billion people.</p>
+      <p class="src">GWI, Q2 2025</p>
+    </div>
+    <div class="card g">
+      <p class="num">&minus;68%</p>
+      <h3>AI answers take the click away</h3>
+      <p>On queries with AI Overviews, paid CTR fell from 19.7% to 6.3%. Across Google, 58.5% of US searches already ended without a click.</p>
+      <p class="src">Seer Interactive 2025, SparkToro and Datos 2024</p>
+    </div>
+  </div>
+  <div class="mean">
+    <p class="label">What this meant for AdMesh</p>
+    <p class="body" style="font-size:var(--f-lead);line-height:1.45;color:var(--ink)">Moving search ads into chat would repeat every one of these problems. Chat ads had to be <b>labelled beyond doubt</b>, <b>look like they belong</b> without hiding, and <b>earn attention by answering the question</b> the user just asked.</p>
+  </div>
+</section>
+
+<!-- SEARCH ADS: WHAT USERS CAN'T SEE -->
+<section class="slide alt" aria-label="What a search ad can't tell users">
+  <p class="label">Opportunity</p>
+  <h2 class="title" style="margin-top:1.4cqw">In a search ad, users only learn about the brand <span class="hl-r">after they click away to its website.</span></h2>
+  <div class="serp-wrap">
+    <div class="serp" aria-label="Illustration of a search results page with sponsored ads">
+      <div class="q"><i></i>best crm for a 15 person startup</div>
+      <div class="tabs"><b>All</b><span>Images</span><span>Shopping</span><span>News</span><span>More</span></div>
+      <div class="res">
+        <p class="sp">Sponsored</p>
+        <div class="site"><span class="fav" style="background:#FF7A59">H</span><div>HubSpot<small>https://www.hubspot.com › crm</small></div></div>
+        <h4>Free CRM Software | Grow Better With HubSpot</h4>
+        <p>Get started free. Manage contacts, deals and email in one place. Trusted by 200,000+ businesses.</p>
+        <div class="links"><span>Pricing</span><span>Free CRM</span><span>Start trial</span></div>
+        <span class="pin" style="right:-.6cqw;top:2.6cqw">1</span>
+        <span class="pin" style="right:-.6cqw;top:6.1cqw">2</span>
+      </div>
+      <div class="res">
+        <p class="sp">Sponsored</p>
+        <div class="site"><span class="fav" style="background:#1A1A1A">P</span><div>Pipedrive<small>https://www.pipedrive.com</small></div></div>
+        <h4>The CRM Built for Small Teams | Try Pipedrive Free</h4>
+        <p>Visual pipeline, easy setup. Start your 14-day free trial today, no card required.</p>
+        <span class="pin" style="right:-.6cqw;top:3.4cqw">3</span>
+      </div>
+      <div class="res">
+        <p class="sp">Sponsored</p>
+        <div class="site"><span class="fav" style="background:#E42527">Z</span><div>Zoho<small>https://www.zoho.com › crm</small></div></div>
+        <h4>Zoho CRM | Award-Winning CRM Software</h4>
+        <p>Sell smarter with AI. Plans for every business size. Sign up now.</p>
+        <span class="pin" style="right:-.6cqw;top:3.4cqw">4</span>
+      </div>
+      <div class="res org">
+        <div class="site"><span class="fav" style="background:#9AA0A6">F</span><div>Forbes<small>https://www.forbes.com › advisor</small></div></div>
+        <h4>Best CRM Software Of 2026</h4>
+      </div>
+      <span class="pin" style="left:-.7cqw;top:4.4cqw">5</span>
+    </div>
+    <div class="ops">
+      <div class="op"><span class="pin">1</span><div><h3>A few lines of text is all a brand gets</h3><p>Headlines are capped at 30 characters and descriptions at 90, so the ad can only make a claim, not explain it.</p><p class="small opp"><b>Opportunity:</b> a card with the real offer, price and key specs.</p></div></div>
+      <div class="op"><span class="pin">2</span><div><h3>Offers and pricing sit behind the click</h3><p>Free tiers, discounts and plan limits only appear on the landing page, after pop-ups, cookie banners and sign-up forms.</p><p class="small opp"><b>Opportunity:</b> show the offer inside the answer.</p></div></div>
+      <div class="op"><span class="pin">3</span><div><h3>No way to check if it fits</h3><p>The user said "15 people" but the ad can't confirm whether that plan covers 15 seats.</p><p class="small opp"><b>Opportunity:</b> fit chips matched to the user's team size and budget.</p></div></div>
+      <div class="op"><span class="pin">4</span><div><h3>Questions mean leaving the page</h3><p>Asking the brand anything needs a site visit, a sales chat or a contact form, and each ad is read on its own.</p><p class="small opp"><b>Opportunity:</b> ask the brand and compare options without leaving the chat.</p></div></div>
+      <div class="op"><span class="pin">5</span><div><h3>Same ad for everyone</h3><p>Ads match the keyword, not the need, so every searcher sees the same three pitches.</p><p class="small opp"><b>Opportunity:</b> match the live prompt, with no tracking.</p></div></div>
+    </div>
+  </div>
+  <div class="journey" aria-label="User journey today and with AdMesh">
+    <p class="label">Today</p>
+    <div class="jrow old"><span>Search</span><em>&rarr;</em><span>Scan sponsored links</span><em>&rarr;</em><span>Click an ad</span><em>&rarr;</em><span>Pop-ups and forms</span><em>&rarr;</em><span>Hunt for pricing</span><em>&rarr;</em><span>Back to compare</span></div>
+    <p class="label">With AdMesh</p>
+    <div class="jrow new"><span>Ask</span><em>&rarr;</em><span>See offer, price and fit in the answer</span><em>&rarr;</em><span>Ask the brand or compare</span><em>&rarr;</em><span>Act</span></div>
+  </div>
+</section>
+
+<!-- SECONDARY RESEARCH -->
+<section class="slide s-research" aria-label="Secondary research">
+  <div class="head">
+    <p class="label">Search vs chat</p>
+    <h2 class="title" style="margin-top:1.4cqw">Why search ad mechanics <span class="hl">break inside conversational interfaces.</span></h2>
+  </div>
+  <div>
+    <div class="compare">
+      <div class="pane s">
+        <p class="label" style="color:var(--amber)">Search page</p>
+        <div class="bar y" style="width:90%"></div><div class="bar y2" style="width:62%"></div>
+        <div class="bar" style="width:80%"></div><div class="bar" style="width:70%"></div><div class="bar" style="width:76%"></div>
+        <div class="rail">Sidebar ad rail</div>
+        <p class="cap" style="margin-top:auto">Ten links, paid results expected</p>
+      </div>
+      <span class="vs">vs</span>
+      <div class="pane a">
+        <p class="label" style="color:var(--purple-ink)">AI answer</p>
+        <div class="bar" style="width:95%"></div><div class="bar" style="width:85%"></div><div class="bar" style="width:90%"></div><div class="bar" style="width:60%"></div>
+        <div style="border-top:1px dashed var(--purple);margin:.6cqw 0"></div>
+        <div class="qoffer">Sponsored offer, below the answer</div>
+        <p class="cap">One answer, no room for noise</p>
+      </div>
+    </div>
+    <p class="small" style="margin-top:1.6cqw">Search layouts keep ads apart in rails. A chat answer is a single block of text, so any ad has to sit after it, clearly separated.</p>
+  </div>
+  <div class="finds">
+    <div class="card o"><h3>Prompts carry far more intent <span class="tag">3× higher intent</span></h3><p class="small">Search runs on two or three word queries. Chat prompts reveal team size, budget and current tools in one message.</p></div>
+    <div class="card o"><h3>Paying for views stops making sense <span class="tag">$50 CPA to $5 target</span></h3><p class="small">Banner pricing charges for being loaded, at around 1% CTR and a $50 effective CPA. In chat, advertisers pay only when a relevant recommendation is seen and used.</p></div>
+    <div class="card o"><h3>Links inside answers backfire <span class="tag">+73% CTR in chat</span></h3><p class="small">Perplexity paused early inline ad tests after user backlash, while native conversational modules in Copilot drove 73% higher CTR than search links.</p></div>
+  </div>
+</section>
+
+<!-- CONSTRAINTS -->
+<section class="slide alt" aria-label="Design constraints">
+  <p class="label">Design constraints</p>
+  <h2 class="title" style="margin-top:1.4cqw">Four boundaries <span class="hl">every ad surface has to respect.</span></h2>
+  <div class="grid2">
+    <div class="card r"><h3>Trust is fragile</h3><p>One unlabelled persuasive sentence inside an AI answer makes users doubt every organic answer that follows.</p></div>
+    <div class="card p"><h3>The ad is a guest in someone else's UI</h3><p>Formats render inside ChatGPT, Gemini and custom apps. Styling must adapt to each host, while disclosure stays locked.</p></div>
+    <div class="card g"><h3>It cannot slow the answer down</h3><p>Matching and mounting must finish within 75ms after the answer streams, with a 200ms hard cutoff and no layout shift.</p></div>
+    <div class="card a"><h3>Privacy ends with the session</h3><p>Targeting reads only the live prompt. No cross-session profiles, no cookies and no identity shared with brands.</p></div>
+  </div>
+  <div class="wave">
+    <div><p class="label">Timing window</p><p class="small" style="margin-top:.4cqw">The match settles inside the answer's rhythm</p></div>
+    <svg viewBox="0 0 800 80" preserveAspectRatio="none" aria-label="Diagram: the ad match must settle inside a short window right after the answer finishes streaming">
+      <rect x="330" y="6" width="150" height="68" rx="10" fill="#EEF8E8" stroke="#CDEBC0" stroke-dasharray="4 4"/>
+      <text x="405" y="24" text-anchor="middle" font-size="13" fill="#1E8A4C">under 75ms</text>
+      <path d="M0 50 C 100 10, 200 10, 300 50 S 500 90, 600 50 S 750 20, 800 40" fill="none" stroke="#6338F5" stroke-width="2.2"/>
+      <path d="M0 40 C 120 70, 220 70, 330 45 S 520 20, 640 48 S 760 60, 800 45" fill="none" stroke="#5FBF7A" stroke-width="2.2"/>
+      <circle cx="405" cy="47" r="5" fill="#1E8A4C"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ASSUMPTIONS AND GOALS -->
+<section class="slide" aria-label="Assumptions and goals">
+  <p class="label">Assumptions and goals</p>
+  <h2 class="title" style="margin-top:1.4cqw">Grounding the system in <span class="hl-g">measurable trust goals</span> and honest assumptions.</h2>
+  <div class="cols">
+    <div class="col p">
+      <p class="label">What we assumed</p>
+      <div class="item"><h3>The answer comes first</h3><p>People rely on AI replies as neutral summaries, so ads must live outside the answer text.</p></div>
+      <div class="item"><h3>Hosts own the look, the SDK owns trust</h3><p>Host apps set colours and corners. AdMesh locks the label size and contrast.</p></div>
+      <div class="item"><h3>Prompt intent beats tracking</h3><p>The live question already states team size, budget and use case, without any user history.</p></div>
+      <div class="item"><h3>No match means no box</h3><p>If nothing fits, or fetching takes over 200ms, the slot collapses to zero height.</p></div>
+    </div>
+    <div class="col g">
+      <p class="label">What we aimed for</p>
+      <div class="item"><h3>Copied answers stay clean</h3><p>Every ad sits below Copy and Sources, so no sponsored text leaks into a copied answer.</p></div>
+      <div class="item"><h3>Disclosure is always clear</h3><p>An explicit Sponsored label plus a "Why this ad?" panel that explains the match.</p></div>
+      <div class="item"><h3>Questions get answered in the ad</h3><p>Pricing and fit doubts resolve inline, without a second chat box.</p></div>
+      <div class="item"><h3>Calm frequency, safe topics</h3><p>At most one ad every three turns, three per session, and none on sensitive topics.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSYSTEM -->
+<section class="slide alt" aria-label="How AdMesh works">
+  <p class="label">About AdMesh</p>
+  <h2 class="title" style="margin-top:1.4cqw">How AdMesh turns live intent into <span class="hl">verified, host-native recommendations.</span></h2>
+  <div class="steps4">
+    <div class="card o"><h3>Advertisers set guardrails</h3><p>Structured specs, pricing, bids and factual rules.</p></div>
+    <div class="card o"><h3>Intent and fit filter</h3><p>Checks the commercial match and blocks sensitive prompts.</p></div>
+    <div class="card o"><h3>Separated delivery</h3><p>Adapts to the host's theme and mounts below the answer.</p></div>
+    <div class="card g"><h3>In-chat action</h3><p>Users compare specs, check fit or claim offers in place.</p></div>
+  </div>
+  <div class="dias">
+    <div class="dia">
+      <p class="label">Brand agent hub</p>
+      <svg viewBox="0 0 520 200" aria-label="Diagram: the brand agent combines brand story, product specs, message guard and bids">
+        <circle cx="260" cy="100" r="78" fill="#F2EFFF"/><circle cx="260" cy="100" r="44" fill="#fff" stroke="#DCD3FF"/>
+        <rect x="236" y="76" width="48" height="48" rx="12" fill="#6338F5"/><text x="260" y="109" text-anchor="middle" font-size="24" font-weight="600" fill="#fff">A</text>
+        <g stroke="#B9B9C4" stroke-dasharray="2 5" stroke-linecap="round"><path d="M130 52 L222 86"/><path d="M130 150 L222 116"/><path d="M390 52 L298 86"/><path d="M390 150 L298 116"/></g>
+        <g font-size="13" fill="#1B1B22">
+          <rect x="40" y="36" width="104" height="32" rx="16" fill="#fff" stroke="#E8E8EE"/><text x="92" y="57" text-anchor="middle">Brand story</text>
+          <rect x="34" y="134" width="114" height="32" rx="16" fill="#fff" stroke="#E8E8EE"/><text x="91" y="155" text-anchor="middle">Product specs</text>
+          <rect x="374" y="36" width="116" height="32" rx="16" fill="#EEF8E8" stroke="#CDEBC0"/><text x="432" y="57" text-anchor="middle" fill="#1E8A4C">Message guard</text>
+          <rect x="374" y="134" width="116" height="32" rx="16" fill="#EEF8E8" stroke="#CDEBC0"/><text x="432" y="155" text-anchor="middle" fill="#1E8A4C">CPX and CPC bids</text>
+        </g>
+      </svg>
+      <p class="small">Verified specs, factual limits and fair bids in one engine.</p>
+    </div>
+    <div class="dia g">
+      <p class="label" style="color:var(--green)">Real-time signals</p>
+      <svg viewBox="0 0 520 200" aria-label="Diagram: intent, context, topic and entities merge into one match">
+        <g fill="none" stroke-width="1.8" stroke-dasharray="3 5" stroke-linecap="round">
+          <path d="M80 50 C 80 120, 250 110, 260 160" stroke="#6338F5"/><path d="M200 50 C 200 110, 255 120, 260 160" stroke="#6338F5"/>
+          <path d="M320 50 C 320 110, 265 120, 260 160" stroke="#3FA866"/><path d="M440 50 C 440 120, 270 110, 260 160" stroke="#3FA866"/>
+        </g>
+        <g font-size="13" fill="#1B1B22">
+          <rect x="40" y="22" width="80" height="30" rx="15" fill="#fff" stroke="#DCD3FF"/><text x="80" y="42" text-anchor="middle" fill="#5128DB">Intent</text>
+          <rect x="158" y="22" width="84" height="30" rx="15" fill="#fff" stroke="#DCD3FF"/><text x="200" y="42" text-anchor="middle" fill="#5128DB">Context</text>
+          <rect x="282" y="22" width="76" height="30" rx="15" fill="#fff" stroke="#CDEBC0"/><text x="320" y="42" text-anchor="middle" fill="#1E8A4C">Topic</text>
+          <rect x="398" y="22" width="84" height="30" rx="15" fill="#fff" stroke="#CDEBC0"/><text x="440" y="42" text-anchor="middle" fill="#1E8A4C">Entities</text>
+        </g>
+        <circle cx="260" cy="166" r="22" fill="#fff" stroke="#6338F5" stroke-width="2"/><path d="M260 154 L264 162 L272 166 L264 170 L260 178 L256 170 L248 166 L256 162 Z" fill="#6338F5"/>
+      </svg>
+      <p class="small">Four signals from the live prompt merge into one match, with no stored cookies.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPETITIVE AUDIT -->
+<section class="slide" aria-label="Competitive audit">
+  <p class="label">Competitive audit</p>
+  <h2 class="title" style="margin-top:1.4cqw">Auditing <span class="hl">9 AI platforms</span> to see where ad formats build or break trust.</h2>
+  <div class="audit-wrap">
+  <table class="audit">
+    <thead><tr><th>Format</th><th>ChatGPT</th><th>Google AI</th><th>Perplexity</th><th>Thrad and Kontext</th><th>What AdMesh does</th></tr></thead>
+    <tbody>
+      <tr><td>Card after the answer</td><td>Active</td><td>Active</td><td>Halted*</td><td>Card or interstitial</td><td>Same placement, kept separate</td></tr>
+      <tr><td>Links inside the answer</td><td>Avoided</td><td>Tooltip</td><td>Trial</td><td>Native text</td><td class="bad">Not used, trust scored 1 to 3 of 10</td></tr>
+      <tr><td>Follow-up chips</td><td>Organic</td><td>People also ask</td><td>Sponsored</td><td>Prompt chip</td><td>Labelled chip the user chooses to open</td></tr>
+      <tr><td>Product carousel</td><td>Shopping</td><td>Product listing rail</td><td>Halted*</td><td>Inline card</td><td>Two-product strip, no duplicate brands</td></tr>
+      <tr><td>Comparison and fit</td><td>Text only</td><td>Form extension</td><td>None</td><td>Poll only</td><td>Comparison row and fit picker, an open gap</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="foot">* Perplexity halted early ad tests after user backlash. Copilot and Claude show how thin the line is between helpful attribution and perceived bias.</p>
+</section>
+
+<!-- UX INSIGHTS -->
+<section class="slide s-insights alt" aria-label="UX insights">
+  <div>
+    <p class="label">Combined insights</p>
+    <h2 style="margin-top:1.4cqw">What the research <span class="hl">told us</span></h2>
+    <p class="small" style="margin-top:1.6cqw;max-width:24cqw">Each insight became a hard rule in the SDK, so no host or advertiser can design around it.</p>
+  </div>
+  <div class="ins">
+    <div class="card"><p class="sig" style="color:var(--coral)">Trust 1 to 3 of 10</p><h3>Mixing ads into the answer destroys credibility</h3><p class="rule"><b>Rule:</b> never place promotional copy inside the answer. Mount ads below Copy and Sources.</p></div>
+    <div class="card"><p class="sig" style="color:var(--green)">Trust 10 of 10</p><h3>A label alone doesn't explain "why me?"</h3><p class="rule"><b>Rule:</b> pair the Sponsored label with a panel showing the matched intent, plus a one-tap mute.</p></div>
+    <div class="card"><p class="sig">No history used</p><h3>Chat prompts feel deeply personal</h3><p class="rule"><b>Rule:</b> target only the live prompt, and block crisis and health topics completely.</p></div>
+    <div class="card"><p class="sig">Under 75ms, 1 in 3 turns</p><h3>Slow or frequent ads make people leave</h3><p class="rule"><b>Rule:</b> fetch in under 75ms, cap at one ad per three turns, keep label contrast at 4.5:1 or higher.</p></div>
+  </div>
+</section>
+
+</main>
+</body>
+</html>

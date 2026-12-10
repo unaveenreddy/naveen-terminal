@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Lounge · Naveen Terminal</title>
+  <meta name="description" content="One more case study and three side projects by Naveen Ummireddygari: a kanban app and two sound toys you can play in the browser."/>
+  <meta property="og:title" content="Lounge · Naveen Ummireddygari"/>
+  <meta property="og:description" content="A quieter room off the terminal: one more case study, a kanban app and two sound toys."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="https://unaveen.com/assets/og.png"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="playground.css?v=2"/>
+  <link rel="stylesheet" href="lounge.css?v=4"/>
+  <link rel="stylesheet" href="contact.css?v=2"/>
+</head>
+<body class="lg">
+
+<div class="cursor" id="cursor" aria-hidden="true"><i></i><span id="cursorLabel"></span></div>
+<div class="scanlines" aria-hidden="true"></div>
+
+<header class="hud">
+  <a class="hud-logo" href="index.html"><i></i>NAVEEN TERMINAL</a>
+  <nav class="hud-nav" aria-label="Primary">
+    <a href="index.html">Terminal</a>
+    <a href="resume.html">Passport</a>
+    <a href="lounge.html" class="nav-play on" aria-current="page">Lounge</a>
+    <a href="#contact">Reach out</a>
+  </nav>
+  <button class="hud-menu mono" id="menuBtn" aria-expanded="false" aria-controls="mnav">Menu</button>
+  <div class="hud-right"><span class="mono hud-clock" id="clock">--:--:-- IST</span></div>
+</header>
+
+<nav class="mnav" id="mnav" aria-label="Mobile">
+  <a href="index.html">Terminal</a><a href="resume.html">Passport</a><a href="lounge.html">Lounge</a><a href="#contact">Reach out</a>
+</nav>
+
+<main id="main">
+  <!-- entrance: one warm neon sign under pendant lamps -->
+  <section class="lg-hero">
+    <div class="lg-lamps" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="lg-hero-in">
+      <p class="mono lg-kicker"><b>GATE L</b> AIRSIDE LOUNGE · LEVEL 2</p>
+      <div class="lg-sign">
+        <h1 aria-label="Lounge">L<span class="flk">o</span>unge</h1>
+        <small>MEMBERS AND GUESTS</small>
+      </div>
+      <p class="lg-lede">A quieter room off the main concourse. One more case study, and three things I built for fun: <em>a kanban app</em> and <em>two instruments you can play</em> right in the browser.</p>
+      <div class="lg-stats mono">
+        <div><span>STATUS</span><b class="on">OPEN</b></div>
+        <div><span>ON THE BOARD</span><b id="lgCount">4 PICKS</b></div>
+        <div><span>ENTRY</span><b>COMPLIMENTARY</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- lounge board: every project readable at a glance, one click to open -->
+  <section class="lg-board" id="board" aria-labelledby="lgBoardTitle">
+    <div class="lg-board-head">
+      <div><span class="mono">LOUNGE BOARD</span><h2 id="lgBoardTitle">What's in the lounge</h2></div>
+      <p>Open any of them. The side projects run in your browser, nothing to install.</p>
+    </div>
+    <div class="lg-grid" id="lgGrid"></div>
+  </section>
+</main>
+
+<footer class="footer" id="contact">
+  <p class="footer-big">Hope you enjoyed <em>the lounge</em>.</p>
+  <form class="rx" id="rxForm" novalidate aria-labelledby="rxTitle">
+    <div class="rx-main">
+      <div class="rx-body">
+        <div class="rx-head"><b id="rxTitle">SEND A MESSAGE</b><span>IT GOES STRAIGHT TO MY INBOX</span></div>
+        <div class="rx-grid">
+          <div class="rx-field">
+            <div class="rx-label"><label for="rx-name">NAME</label></div>
+            <input id="rx-name" name="name" type="text" autocomplete="name" placeholder="Your full name" aria-describedby="rx-name-err" required/>
+            <span class="rx-err" id="rx-name-err" aria-live="polite"></span>
+          </div>
+          <div class="rx-field">
+            <div class="rx-label"><label for="rx-phone">PHONE NUMBER</label></div>
+            <input id="rx-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91 98765 43210" aria-describedby="rx-phone-err" required/>
+            <span class="rx-err" id="rx-phone-err" aria-live="polite"></span>
+          </div>
+          <div class="rx-field wide">
+            <div class="rx-label"><label for="rx-message">MESSAGE</label><span class="rx-count" aria-hidden="true"></span></div>
+            <textarea id="rx-message" name="message" rows="4" placeholder="A role, a project, or just hello" aria-describedby="rx-message-err" required></textarea>
+            <span class="rx-err" id="rx-message-err" aria-live="polite"></span>
+          </div>
+        </div>
+        <label class="rx-trap" aria-hidden="true">Leave this empty <input type="checkbox" name="botcheck" tabindex="-1"/></label>
+        <div class="rx-foot">
+          <button class="btn btn-yellow rx-send" type="submit"><span>Send message</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></button>
+          <span class="rx-status" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="rx-done" tabindex="-1" role="status">
+        <span class="mono">MESSAGE DELIVERED</span>
+        <h3>Thank you.</h3>
+        <p>Your message is in my inbox. I'll get back to you on the number you shared.</p>
+        <button class="rx-again" type="button">Send another message</button>
+      </div>
+    </div>
+    <aside class="rx-stub" aria-hidden="true">
+      <div class="rx-stub-top"><b data-rx="no">NV-000</b><span data-rx="date"></span></div>
+      <div class="rx-row"><span>TO</span><b>NAVEEN U.</b></div>
+      <div class="rx-row"><span>FROM</span><b class="empty" data-rx="name">YOUR NAME</b></div>
+      <div class="rx-row"><span>CONTACT</span><b class="empty" data-rx="phone">YOUR NUMBER</b></div>
+      <div class="rx-row"><span>GATE</span><b>INBOX</b></div>
+      <div class="rx-bar"></div>
+      <div class="rx-stamp">DELIVERED<small>NAVEEN TERMINAL</small></div>
+    </aside>
+  </form>
+  <div class="footer-contact">
+    <a class="btn btn-ghost" href="index.html">Back to the terminal ↗</a>
+    <a class="btn btn-ghost" href="mailto:naveenummireddygari@gmail.com">Email me</a>
+    <a class="btn btn-ghost" href="https://linkedin.com/in/naveen-ummireddygari" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <div class="footer-row mono">
+    <span>NAVEEN TERMINAL · LOUNGE · 2026</span>
+    <span>OPEN SEATING · COMPLIMENTARY</span>
+    <a href="#main">Back to top ↑</a>
+  </div>
+</footer>
+
+<!-- lounge pass printer -->
+<div class="rc" id="rc" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="rcTitle">
+  <div class="rc-backdrop" id="rcBackdrop"></div>
+  <div class="rc-printer">
+    <div class="rc-slot" aria-hidden="true"><i></i></div>
+    <div class="rc-paper" id="rcPaper">
+      <div class="rc-head mono">NAVEEN AIRSIDE LOUNGE · BLR T1<br/><span id="rcNo">PASS #0000</span> · <span id="rcDate"></span></div>
+      <div class="rc-img"><img id="rcImg" alt=""/></div>
+      <p class="rc-cat mono" id="rcCat"></p>
+      <h3 id="rcTitle"></h3>
+      <p class="rc-desc" id="rcDesc"></p>
+      <div class="rc-lines mono" id="rcLines"></div>
+      <div class="rc-total mono"><span>ACCESS</span><span>FREE</span></div>
+      <p class="rc-paid mono">COMPLIMENTARY SEATING · STAY AS LONG AS YOU LIKE</p>
+      <svg class="rc-bar" id="rcBar" viewBox="0 0 300 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <p class="rc-thanks mono">THANK YOU · ENJOY THE LOUNGE</p>
+    </div>
+    <div class="rc-acts"><a class="rc-open mono" id="rcOpen" href="#" hidden>Open project ↗</a><button class="rc-x mono" id="rcX" type="button">Close ✕</button></div>
+  </div>
+</div>
+
+<div class="wipe" id="wipe" aria-hidden="true">
+  <div class="wipe-in"><span class="mono">NOW BOARDING</span><h3 id="wipeTitle"></h3><span class="mono" id="wipeMeta"></span></div>
+</div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script defer src="playground.js?v=3"></script>
+<script defer src="contact.js?v=2"></script>
+</body>
+</html>
