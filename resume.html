@@ -88,6 +88,9 @@
     .rs-skill h3 { color: var(--yellow); font-size: var(--fs-12); margin-bottom: 8px; }
     .rs-skill p { color: #d1d5df; font-size: var(--fs-14); line-height: 1.6; }
 
+    .rs-subrole { color: var(--yellow); font: 600 var(--fs-12) var(--f-mono); letter-spacing: .08em; text-transform: uppercase; margin: 14px 0 8px; }
+    .rs-subrole { display: flex; justify-content: space-between; gap: 12px; }
+    .rs-subdate { color: var(--mute); text-transform: none; letter-spacing: 0; font-weight: 400; }
     .rs-edu-note { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--mute); font-size: var(--fs-14); }
     .rs-edu-note strong { color: var(--yellow); font-weight: 600; }
 
@@ -107,43 +110,53 @@
 
     /* Clean single-page light print layout */
     @media print {
-      body { background: #fff !important; color: #111 !important; font: 400 9pt/1.38 'Inter', Arial, sans-serif !important; }
+      body { background: #fff !important; color: #111 !important; font: 400 9pt/1.38 'Lato', Arial, Helvetica, sans-serif !important; }
       .hud, .mnav, .cursor, .scanlines, .rs-actions, .rs-stub, .rs-proj-link, .footer, .rs-top { display: none !important; }
       .rs-wrap { max-width: 100%; padding: 0 !important; margin: 0 !important; }
       .rs-hero { display: block; background: #fff !important; border: 0 !important; border-bottom: 1.5pt solid #1d4ed8 !important; border-radius: 0 !important; margin-bottom: 10pt !important; padding-bottom: 6pt !important; }
       .rs-hero-main { padding: 0 !important; gap: 4pt !important; }
-      .rs-name { font-family: 'Inter', Arial, sans-serif !important; font-size: 18pt !important; color: #0f172a !important; text-transform: none !important; }
-      .rs-role { color: #2563eb !important; font-family: 'Inter', Arial, sans-serif !important; font-size: 10pt !important; text-transform: none !important; letter-spacing: 0 !important; margin-top: 1pt !important; }
-      .rs-contacts { color: #374151 !important; font-family: 'Inter', Arial, sans-serif !important; font-size: 8.5pt !important; text-transform: none !important; letter-spacing: 0 !important; }
+      .rs-name { font-family: 'Lato', Arial, Helvetica, sans-serif !important; font-weight: 700 !important; font-size: 18pt !important; color: #0f172a !important; text-transform: none !important; }
+      .rs-role { color: #2563eb !important; font-family: 'Lato', Arial, Helvetica, sans-serif !important; font-size: 10pt !important; text-transform: none !important; letter-spacing: 0 !important; margin-top: 1pt !important; }
+      .rs-contacts { color: #374151 !important; font-family: 'Lato', Arial, Helvetica, sans-serif !important; font-size: 8.5pt !important; text-transform: none !important; letter-spacing: 0 !important; }
       .rs-sec { margin-top: 9pt !important; }
       .rs-sec-head { border-bottom: .8pt solid #d1d5db !important; margin-bottom: 5pt !important; padding-bottom: 2pt !important; }
-      .rs-sec-head h2 { font-family: 'Inter', Arial, sans-serif !important; font-size: 9pt !important; color: #2563eb !important; letter-spacing: .05em !important; }
+      .rs-sec-head h2 { font-family: 'Lato', Arial, Helvetica, sans-serif !important; font-weight: 700 !important; font-size: 9pt !important; color: #2563eb !important; letter-spacing: .05em !important; }
       .rs-sec-head .mono { display: none !important; }
       .rs-summary, .rs-card, .rs-skill { background: #fff !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; }
       .rs-summary { font-size: 8.8pt !important; color: #1f2937 !important; line-height: 1.4 !important; }
-      .rs-list { gap: 6pt !important; }
+      .rs-list { gap: 5pt !important; }
       .rs-card-head { margin-bottom: 2pt !important; }
-      .rs-org { font-family: 'Inter', Arial, sans-serif !important; font-size: 9.5pt !important; color: #111827 !important; text-transform: none !important; }
-      .rs-pos { font-family: 'Inter', Arial, sans-serif !important; font-size: 8.5pt !important; color: #374151 !important; text-transform: none !important; letter-spacing: 0 !important; margin-top: 0 !important; }
-      .rs-date, .rs-live { color: #4b5563 !important; border: 0 !important; padding: 0 !important; font-family: 'Inter', Arial, sans-serif !important; font-size: 8pt !important; text-transform: none !important; }
+      .rs-org { font-family: 'Lato', Arial, Helvetica, sans-serif !important; font-weight: 700 !important; font-size: 9.5pt !important; color: #111827 !important; text-transform: none !important; }
+      .rs-pos { font-family: 'Lato', Arial, Helvetica, sans-serif !important; font-size: 8.5pt !important; color: #374151 !important; text-transform: none !important; letter-spacing: 0 !important; margin-top: 0 !important; }
+      .rs-date, .rs-live { color: #4b5563 !important; border: 0 !important; padding: 0 !important; font-family: 'Lato', Arial, Helvetica, sans-serif !important; font-size: 8pt !important; text-transform: none !important; }
       .rs-bullets { gap: 2pt !important; padding-left: 11pt !important; list-style: disc !important; }
       .rs-bullets li { padding-left: 0 !important; font-size: 8.4pt !important; color: #1f2937 !important; line-height: 1.35 !important; }
-      .rs-bullets li::before { content: none !important; }
+      .rs-bullets { list-style: none !important; padding-left: 10pt !important; }
+      .rs-bullets li { position: relative; }
+      .rs-bullets li::before { content: '\2022' !important; position: absolute !important; left: -9pt !important; top: 0 !important; color: #111827 !important; }
       .rs-skills { grid-template-columns: 1fr !important; gap: 3pt !important; }
       .rs-skill { display: flex; gap: 4pt; }
-      .rs-skill h3 { font-family: 'Inter', Arial, sans-serif !important; font-size: 8.4pt !important; color: #111827 !important; text-transform: none !important; letter-spacing: 0 !important; margin: 0 !important; white-space: nowrap; }
+      .rs-skill h3 { font-family: 'Lato', Arial, Helvetica, sans-serif !important; font-size: 8.4pt !important; color: #111827 !important; text-transform: none !important; letter-spacing: 0 !important; margin: 0 !important; white-space: nowrap; }
       .rs-skill h3::after { content: ':'; }
       .rs-skill p { font-size: 8.4pt !important; color: #1f2937 !important; line-height: 1.35 !important; }
       .rs-edu-note { border: 0 !important; margin-top: 2pt !important; padding-top: 0 !important; font-size: 8.4pt !important; color: #1f2937 !important; }
       .rs-edu-note strong { color: #111827 !important; }
       /* comfortable margins on one page: role sits beside the company, skills wrap under their label */
-      @page { size: A4; margin: 15mm 17mm 13mm; }
-      .rs-sec { margin-top: 7pt !important; }
-      .rs-list { gap: 4.5pt !important; }
+      @page { size: A4; margin: 12mm 17mm 10mm; }
+      .rs-sec { margin-top: 10pt !important; }
+      body, h1, h2, h3, p, li, span, a, dt, dd, .mono { font-family: 'Lato', Arial, Helvetica, sans-serif !important; }
+      .rs-sec-head { margin-bottom: 6pt !important; }
+      .rs-list { gap: 5pt !important; }
+      .rs-contacts { gap: 2pt 11pt !important; }
+      .rs-honors { margin-top: 4pt; }
+      .nw { white-space: nowrap; }
+      .rs-subdate { font-family: 'Lato', Arial, Helvetica, sans-serif !important; font-size: 8pt !important; font-weight: 400 !important; color: #4b5563 !important; }
+      .rs-skills { gap: 1.5pt !important; }
+      .rs-subrole { font-family: 'Lato', Arial, Helvetica, sans-serif !important; font-size: 8.5pt !important; font-weight: 600 !important; color: #374151 !important; text-transform: none !important; letter-spacing: 0 !important; margin: 2pt 0 1pt !important; }
       .rs-bullets { gap: 1pt !important; }
-      .rs-bullets li { font-size: 8.2pt !important; line-height: 1.3 !important; }
-      .rs-summary { font-size: 8.5pt !important; line-height: 1.35 !important; }
-      .rs-skill p, .rs-skill h3, .rs-edu-note { font-size: 8.2pt !important; }
+      .rs-bullets li { font-size: 9pt !important; line-height: 1.28 !important; }
+      .rs-summary { font-size: 9.2pt !important; line-height: 1.35 !important; }
+      .rs-skill p, .rs-skill h3, .rs-edu-note { font-size: 9pt !important; }
       .rs-card-head { align-items: baseline !important; }
       .rs-card-head > div { display: flex; align-items: baseline; }
       .rs-pos::before { content: '|'; color: #9ca3af; margin: 0 5pt; }
@@ -189,7 +202,7 @@
       </div>
       <div>
         <h1 class="rs-name">Naveen Ummireddygari</h1>
-        <p class="rs-role">Product Designer</p>
+        <p class="rs-role">Product Designer &amp; Design Engineer</p>
       </div>
       <div class="rs-contacts mono">
         <a href="tel:+918309776211">+91 8309776211</a>
@@ -226,7 +239,7 @@
       <h2 id="h-summary">Summary</h2>
       <span class="mono">01 · PROFILE BRIEF</span>
     </div>
-    <p class="rs-summary">Product Designer (M.Des, IIT Guwahati) focused on 0-to-1 AI workflows, multi-platform design systems, and enterprise SaaS. Combines 3+ years of streamlining design and operations with end-to-end product design across digital credentials, carbon analytics, product launches, and AI interfaces.</p>
+    <p class="rs-summary">Product Designer (M.Des, IIT Guwahati) with 3+ years designing digital products: <span class="nw">0-to-1</span> platforms for digital credentials and carbon analytics, and internal workflow tools. Designs AI experiences such as <span class="nw">natural-language</span> analytics and scheduled AI agents, and prototypes in HTML/CSS/JS. Started as a 3D designer (2+ years).</p>
   </section>
 
   <!-- ============ 02 EXPERIENCE ============ -->
@@ -243,26 +256,14 @@
             <h3 class="rs-org">VeriTrustX</h3>
             <p class="rs-pos">Product Designer (Contract)</p>
           </div>
-          <span class="rs-date mono"><span class="rs-live">CURRENT</span> Sep 2026 - Present</span>
+          <span class="rs-date mono"><span class="rs-live">CURRENT</span> Mar 2026 - Present</span>
         </div>
         <ul class="rs-bullets">
-          <li>Designed the Wallet MVP across mobile and desktop web for verified digital credentials, structuring document storage, OTP issuer verification, and a QR/verifier-code consent flow with DID trust checks, timed access (1 to 30 days), and live revocation.</li>
-          <li>Designed the Trusted Issuer Portal MVP for universities and credentialing bodies, covering portal setup, a 4-step accreditation wizard (organization verification, DID key creation, credential-type application, approval tracking), and 12 modules across issuance, review queues, schemas, and user/role administration.</li>
-          <li>Built both MVPs as interactive HTML/CSS/JS prototypes on tokenized design systems (light/dark semantic tokens for Wallet; Check Design System for portals); demonstrated at the C-DAC / MeitY Blockchain India Challenge (Top 2) and advancing toward pilot deployment and Play Store / App Store release.</li>
-        </ul>
-      </article>
-
-      <article class="rs-card">
-        <div class="rs-card-head">
-          <div>
-            <h3 class="rs-org">Admesh</h3>
-            <p class="rs-pos">Product Designer (Full-Time)</p>
-          </div>
-          <span class="rs-date mono">Jan 2026 - May 2026</span>
-        </div>
-        <ul class="rs-bullets">
-          <li>Built a foundation design system across all product verticals with semantic design tokens, light/dark themes, buttons, cards, forms, badges, tables, and navigation; engineering independently adopted and implemented the system across the existing SaaS platform.</li>
-          <li>Led 0-to-1 design of Admesh's first native ad formats (4 formats: product cards, wave cards, inline links, tail ads) and brand agent cards for LLMs and chat interfaces, using user research to keep ad placements natural inside chat.</li>
+          <li>Designed and built a <span class="nw">0-to-1</span> platform to verify credentials without sharing the document, now in pilot user testing.</li>
+          <li>Structured the Issuer Portal for universities and credentialing bodies around a <span class="nw">4-step</span> accreditation wizard, 12 modules, and a <span class="nw">3-stage</span> issuing flow where a second person approves every credential.</li>
+          <li>Shaped the Wallet for mobile and desktop web to store and share verified credentials by QR or verifier code, with consent, DID trust checks, timed access, and live revocation.</li>
+          <li>Created the Verifier so employers and banks confirm a credential&#39;s signature, issuer, accrediting authority, and status in seconds, with no call to the issuing office.</li>
+          <li>Prototyped all three products in HTML/CSS/JS on <span class="nw">token-based</span> light and dark design systems.</li>
         </ul>
       </article>
 
@@ -270,13 +271,15 @@
         <div class="rs-card-head">
           <div>
             <h3 class="rs-org">Zero Carbon One</h3>
-            <p class="rs-pos">Product Designer (Contract)</p>
+            <p class="rs-pos">UI/UX Designer</p>
           </div>
-          <span class="rs-date mono">Oct 2025 - Dec 2025</span>
+          <span class="rs-date mono">Nov 2024 - Dec 2025</span>
         </div>
         <ul class="rs-bullets">
-          <li>Cut floor-manager reporting workload by 75% in pilot testing by working as Sole Product Designer with the Founder/PM and Engineering over an 8-week sprint to replace an 8-step manual process with a Scope 1-3 natural-language analytics canvas.</li>
-          <li>Enabled on-time report sharing and removed manager and leadership dependency on floor staff by interviewing analysts and plant heads to design onboarding, multi-plant comparisons, follow-up querying, scheduled agents, and BEE/GRI compliance sheets.</li>
+          <li>Cut <span class="nw">floor-manager</span> reporting workload by 75% in pilot testing as sole UI/UX designer on an <span class="nw">8-week</span> build sprint, replacing an <span class="nw">8-step</span> manual process with a <span class="nw">natural-language</span> analytics canvas for Scope <span class="nw">1-3</span> emissions.</li>
+          <li>Brought each plant&#39;s emissions, energy, and production data into one platform analyzed by agentic AI.</li>
+          <li>Interviewed analysts and plant heads to design onboarding, <span class="nw">multi-plant</span> comparison, <span class="nw">follow-up</span> queries, scheduled agents, and BEE/GRI compliance sheets, so managers could share reports on time without relying on floor staff.</li>
+          <li>Structured AI insights into executive summaries, BEE compliance forms, and performance comparisons.</li>
         </ul>
       </article>
 
@@ -284,13 +287,28 @@
         <div class="rs-card-head">
           <div>
             <h3 class="rs-org">Melorra</h3>
-            <p class="rs-pos">3D Designer &amp; Process Automation Designer (Full-Time)</p>
+            <p class="rs-pos">Process Automation Designer</p>
           </div>
-          <span class="rs-date mono">Oct 2019 - May 2023</span>
+          <span class="rs-date mono">Mar 2022 - May 2023</span>
         </div>
         <ul class="rs-bullets">
-          <li>Automated 15 manual workflows into Orbit, a collection-launch platform with file-linked 3D review comments and metadata tracking, cutting error and rework rates by 60% and removing file storage clutter.</li>
-          <li>Standardized production 3D CAD models (Rhino 3D) and third-angle projection drafting across 12,000+ jewellery products from design review to final manufacturing handoff.</li>
+          <li>Interviewed designers, managers, and department heads on launches of 70 to 80 attributes per design.</li>
+          <li>Designed Orbit, an internal tool that merged 15 manual <span class="nw">collection-launch</span> workflows, cutting errors and rework by 60%.</li>
+          <li>Added approval channels with <span class="nw">file-specific</span> annotations, and tested Orbit with 4 designers and a manager.</li>
+        </ul>
+      </article>
+
+      <article class="rs-card">
+        <div class="rs-card-head">
+          <div>
+            <h3 class="rs-org">Melorra</h3>
+            <p class="rs-pos">3D Designer</p>
+          </div>
+          <span class="rs-date mono">Oct 2019 - Feb 2022</span>
+        </div>
+        <ul class="rs-bullets">
+          <li>Built <span class="nw">production-ready</span> Rhino 3D CAD models for 12,000+ jewelry products.</li>
+          <li>Standardized technical drawings with <span class="nw">third-angle</span> projection, from design review to manufacturing handoff.</li>
         </ul>
       </article>
 
@@ -300,7 +318,7 @@
   <!-- ============ 03 SELECTED PROJECTS ============ -->
   <section class="rs-sec" aria-labelledby="h-proj">
     <div class="rs-sec-head">
-      <h2 id="h-proj">Selected Projects</h2>
+      <h2 id="h-proj">Projects</h2>
       <span class="mono">03 · CASE STUDIES</span>
     </div>
     <div class="rs-list">
@@ -308,13 +326,15 @@
       <article class="rs-card">
         <div class="rs-card-head">
           <div>
-            <h3 class="rs-org">Design-to-Code (Anthrobyte AI)</h3>
-            <p class="rs-pos">Product Designer (Client Project)</p>
+            <h3 class="rs-org">Design-to-Code Component Library</h3>
+            <p class="rs-pos">Self-Initiated, on Anthrobyte AI&#39;s Open-Source Platform</p>
           </div>
           <span class="rs-date mono">2024</span>
         </div>
         <ul class="rs-bullets">
-          <li>Built 88 modular HTML/CSS components and an interactive prototype for AI pricing intelligence using coding agents, handing off production-ready front-end files to the dev team with minimal front-end engineering involvement.</li>
+          <li>Audited Anthrobyte AI&#39;s <span class="nw">open-source</span> pricing platform and reworked it around the pricing manager&#39;s decisions.</li>
+          <li>Designed one consistent design system for all its product verticals, built in code as 88 HTML/CSS components.</li>
+          <li>Documented it in 9 component specification sheets and built an interactive prototype of the redesign.</li>
         </ul>
         <a class="rs-proj-link mono" href="case-studies/design-to-code.html">Open case study ↗</a>
       </article>
@@ -322,13 +342,15 @@
       <article class="rs-card">
         <div class="rs-card-head">
           <div>
-            <h3 class="rs-org">FlytBase</h3>
-            <p class="rs-pos">Product Design Case Study (Drone Autonomy)</p>
+            <h3 class="rs-org">Drone Mission Control</h3>
+            <p class="rs-pos">Design Sprint for FlytBase</p>
           </div>
           <span class="rs-date mono">2024</span>
         </div>
         <ul class="rs-bullets">
-          <li>Designed BVLOS drone-in-a-box mission control dashboards, dock telemetry views, weather geofencing, and live video feeds for remote security patrols, inspections, and emergency response.</li>
+          <li>Designed a museum security command center in 24 hours, with BVLOS drone dashboards, telemetry, and live video.</li>
+          <li>Added alert filtering so operators can coordinate drones and guards and take manual control when needed.</li>
+          <li>Mapped flows for simultaneous alerts and patrol setup, ranking use cases by severity and frequency.</li>
         </ul>
         <a class="rs-proj-link mono" href="case-studies/flytbase.html">Open case study ↗</a>
       </article>
@@ -344,20 +366,24 @@
     </div>
     <div class="rs-skills">
       <div class="rs-skill">
-        <h3 class="mono">Design &amp; Systems</h3>
-        <p>Product Design, Design Systems, Design Tokens, Component Libraries, Interaction Design, User Flows, Responsive Web &amp; Mobile Design, Dashboard &amp; Data Visualization</p>
+        <h3 class="mono">Product Design</h3>
+        <p>User Flows, User Journeys, Wireframing, Information Architecture, Interaction Design, Visual Design, Responsive Web &amp; Mobile, Data Visualization, Conversational AI UX</p>
       </div>
       <div class="rs-skill">
-        <h3 class="mono">Research &amp; Methods</h3>
-        <p>User Research, Stakeholder Interviews, Pilot Testing, Interactive Prototyping, Conversational AI UX, Consent &amp; Verification Flows</p>
+        <h3 class="mono">Design Systems</h3>
+        <p>Design Tokens, Component Libraries, Light/Dark Theming, Developer Handoff</p>
       </div>
       <div class="rs-skill">
-        <h3 class="mono">Code &amp; Tools</h3>
-        <p>Figma, HTML5, CSS3, JavaScript, AI Coding Agents (Front-End Handoff), Rhino 3D, Third-Angle CAD Drafting, Workflow Automation</p>
+        <h3 class="mono">Research &amp; Testing</h3>
+        <p>User Research, Stakeholder Interviews, Usability &amp; Pilot Testing</p>
+      </div>
+      <div class="rs-skill">
+        <h3 class="mono">Prototyping &amp; Tools</h3>
+        <p>Figma, Interactive Prototyping, HTML5, CSS3, JavaScript, AI Coding Agents, Rhino 3D</p>
       </div>
       <div class="rs-skill">
         <h3 class="mono">Domains</h3>
-        <p>Digital Credentials &amp; Trust Tech (DIDs), AI &amp; LLM Interfaces, Enterprise SaaS, Carbon Analytics, Drone Autonomy</p>
+        <p>AI &amp; LLM Interfaces, Enterprise SaaS, Digital Credentials &amp; DIDs, Carbon Analytics, Drone Autonomy</p>
       </div>
     </div>
   </section>
@@ -365,7 +391,7 @@
   <!-- ============ 05 EDUCATION ============ -->
   <section class="rs-sec" aria-labelledby="h-edu">
     <div class="rs-sec-head">
-      <h2 id="h-edu">Education</h2>
+      <h2 id="h-edu">Education &amp; Honors</h2>
       <span class="mono">05 · TRAINING &amp; CLEARANCE</span>
     </div>
     <div class="rs-list">
@@ -373,7 +399,7 @@
       <article class="rs-card">
         <div class="rs-card-head">
           <div>
-            <h3 class="rs-org">Indian Institute of Technology (IIT), Guwahati</h3>
+            <h3 class="rs-org">Indian Institute of Technology (IIT) Guwahati</h3>
             <p class="rs-pos">Master of Design (M.Des), Product Design</p>
           </div>
           <span class="rs-date mono">Jul 2023 - Jun 2025</span>
@@ -388,10 +414,16 @@
           </div>
           <span class="rs-date mono">Aug 2015 - May 2019</span>
         </div>
-        <p class="rs-edu-note"><strong>Honor:</strong> Cleared national virtual round of BAJA SAE India 2019; presented ATV specs and raced at IIT Ropar finals.</p>
       </article>
 
     </div>
+    <div class="rs-honors" aria-label="Honors">
+      <ul class="rs-bullets">
+        <li>With VeriTrustX, reached the final 2 teams of the <span class="nw">C-DAC</span> / MeitY Blockchain India Challenge 2026 for the pilot round.</li>
+        <li>Cleared the national virtual round of BAJA SAE India 2019; presented ATV specs and raced at the IIT Ropar finals.</li>
+      </ul>
+    </div>
+
   </section>
 
 </main>

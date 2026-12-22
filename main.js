@@ -39,7 +39,7 @@ const LEGS = [
   { code: 'IXC', year: '2019', title: 'BAJA SAE · IIT Ropar finals', text: 'Engineered a custom all-terrain vehicle chassis and raced it at the national finals.' },
   { code: 'BLR', year: '2019-23', title: 'Melorra · product & automation', text: 'Designed Orbit, a collection-launch workspace for designers, managers and 6+ teams.' },
   { code: 'GAU', year: '2023-25', title: 'M.Des, IIT Guwahati', text: 'Human-centred design, cognitive psychology, systems thinking and AI interaction.' },
-  { code: 'BLR', year: '2025 → NOW', title: 'Product designer & design engineer', text: 'Enterprise AI, design systems and code-native products for Adani, Admesh and Anthrobyte.' }
+  { code: 'BLR', year: '2025 → NOW', title: 'Product designer & design engineer', text: 'Enterprise AI, design systems and code-native products for Adani and Admesh, and a redesign of the open-source Anthrobyte AI platform.' }
 ];
 const SKILLS = [
   ['Information architecture', 'Conversational AI canvases', 'Enterprise workflows', 'Dashboard UX', 'Accessibility · WCAG 2.1'],
