@@ -90,3 +90,21 @@ body.lg::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-e
 .lg .footer-big em { color: var(--warm); }
 .lg .rx-send, .lg .rx-send[disabled] { background: var(--warm); }
 .lg .rx-send:hover { background: #fff3dc; }
+
+/* baggage claim: three open bags, no belt */
+.lg-bag-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 5em 8em; font-size: 12px; padding: 2em 0 1em; }
+.lg-bags .bag { flex: none; }
+.lg-bags .bag-label { position: static; width: auto; text-align: center; opacity: 1; transform: none; margin-bottom: 4.2em; }
+.lg-bags .bag-label h3 { font-size: 2.4em; }
+.lg-bags .pk span { white-space: normal; font-size: .74em; letter-spacing: 0; }
+.lg-bags .pk { min-width: 0; }
+
+/* an odd last card fills its row instead of leaving a gap */
+@media (min-width: 861px) {
+  .lg-card:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 5fr 7fr; }
+  .lg-card:last-child:nth-child(odd) .lg-body { padding: 36px 40px; justify-content: center; }
+  .lg-card:last-child:nth-child(odd) .lg-acts { margin-top: 0; }
+}
+/* the race car photo is taller, so its frames keep the whole car in view */
+.lg-shot:has(img[src*="race-car"]), .rc-img:has(img[src*="race-car"]) { aspect-ratio: 5 / 4; }
+.lg-credit { position: absolute; z-index: 1; right: 16px; bottom: 14px; font: 500 var(--fs-12)/1 var(--f-mono); color: var(--cream); padding: 6px 9px; border-radius: 5px; background: rgba(14, 10, 6, .82); }

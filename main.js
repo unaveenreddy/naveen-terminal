@@ -663,7 +663,7 @@ const RW = { target: 0, fp: 0, snap: true, skipUntil: 0, onFlight: null, speed: 
 const board = $('#board');
 const modClick = e => e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1;
 // on phones, wrap flap tiles at word boundaries (pad each line to the row width)
-const flapCols = () => { const d = $('.c-dest'); if (!d) return 20; const fs = parseFloat(getComputedStyle(d).fontSize); return Math.max(8, Math.floor(d.clientWidth / (fs * .76))); };
+const flapCols = () => { const d = $('.c-txt'); if (!d) return 20; const fs = parseFloat(getComputedStyle(d).fontSize); return Math.max(8, Math.floor(d.clientWidth / (fs * .76))); };
 const flapText = f => {
   if (!mobile()) return f.title;
   const cols = flapCols(), lines = [''];
@@ -671,29 +671,46 @@ const flapText = f => {
   return lines.map(l => l.padEnd(cols, ' ')).join('').trimEnd();
 };
 const flapLen = f => mobile() ? flapText(f).length : 20;
-MAIN.forEach((f, i) => {
+const BOARD = MAIN;
+const coarse = matchMedia('(pointer: coarse)').matches;
+// expand a board row downward to show its cover and headline figure
+let boardRefresh = 0;
+const boardChanged = () => { clearTimeout(boardRefresh); if (hasGSAP) boardRefresh = setTimeout(() => ScrollTrigger.refresh(), 600); };
+function openRow(row) {
+  if (row.classList.contains('open')) return;
+  $$('.flight.open').forEach(r => r !== row && r.classList.remove('open'));
+  row.classList.add('open'); boardChanged();
+}
+function closeRow(row) { if (row.classList.contains('open')) { row.classList.remove('open'); boardChanged(); } }
+BOARD.forEach((f, i) => {
   const row = document.createElement('a');
   row.className = 'board-row flight'; row.href = caseUrl(f); row.setAttribute('role', 'listitem');
-  row.dataset.cursor = 'BOARD'; row.dataset.i = i;
-  row.innerHTML = `<span class="c-year">${f.year}</span><span class="c-no">${f.no}</span><span class="c-dest"><span class="flapword"></span><span class="c-sub">${f.sub}</span></span><span class="c-op">${f.op}</span><span class="c-gate">${f.gate}</span><span class="status ${f.st}">${f.status}</span>`;
+  row.dataset.cursor = 'OPEN'; row.dataset.i = i;
+  row.innerHTML = `<span class="c-year">${f.year}</span><span class="c-no">${f.no}</span><span class="c-dest"><span class="c-txt"><span class="flapword"></span></span></span><span class="c-op">${f.op}</span><span class="c-gate">${f.gate}</span><span class="status ${f.st}">${f.status}</span><span class="c-more" aria-hidden="true"><span class="c-more-in"><img class="c-shot" src="assets/work/${f.id}.webp" alt="" width="240" height="160" loading="lazy" decoding="async"/><span class="c-kpi"><span class="c-desc">${f.sub}</span><b>${f.kpi}</b><small>${f.kpiL}</small></span><span class="c-cta">Open case study →</span></span></span>`;
   row.querySelector('.flapword').innerHTML = Array.from({ length: flapLen(f) }, () => '<span class="ft blank"><b> </b></span>').join('');
   row.setAttribute('aria-label', `${f.no} ${f.title}: ${f.sub} ${f.op}, gate ${f.gate}, ${f.status}`);
-  let dwell = 0;
-  row.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; clearTimeout(dwell); dwell = setTimeout(() => PA.flight(f.id), 380); });
-  row.addEventListener('pointerleave', () => clearTimeout(dwell));
-  row.addEventListener('focus', () => { if (row.matches(':focus-visible')) PA.flight(f.id); });
-  row.addEventListener('click', e => { clearTimeout(dwell); if (modClick(e)) return; e.preventDefault(); const r = row.getBoundingClientRect(); boardFlight(f, e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2); });
+  let dwell = 0, intent = 0;
+  row.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; clearTimeout(dwell); clearTimeout(intent); dwell = setTimeout(() => PA.flight(f.id), 380); intent = setTimeout(() => openRow(row), 140); });
+  row.addEventListener('pointerleave', e => { clearTimeout(dwell); clearTimeout(intent); if (e.pointerType === 'mouse') closeRow(row); });
+  row.addEventListener('focus', () => { if (row.matches(':focus-visible')) { PA.flight(f.id); openRow(row); } });
+  row.addEventListener('blur', () => closeRow(row));
+  row.addEventListener('click', e => {
+    clearTimeout(dwell); if (modClick(e)) return; e.preventDefault();
+    // touch: the first tap opens the details, a tap on the open row boards
+    if (coarse && !row.classList.contains('open')) { openRow(row); return; }
+    const r = row.getBoundingClientRect(); boardFlight(f, e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2);
+  });
   board.appendChild(row);
 });
-$('#boardHint').textContent = matchMedia('(pointer: coarse)').matches ? 'Tap a flight to board' : 'Click a flight to board';
+$('#boardHint').textContent = coarse ? 'Tap a project for details, tap again to open it' : 'Point at a project for details, click to open it';
 const flapIO = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return; flapIO.unobserve(e.target);
   const i = +e.target.dataset.i;
   e.target.querySelector('.flapword').style.maxWidth = mobile() ? `${flapCols() * .76}em` : '';
-  flapTo(e.target.querySelector('.flapword'), flapText(MAIN[i]), { len: flapLen(MAIN[i]), delay: i * 90, step: 28 });
+  flapTo(e.target.querySelector('.flapword'), flapText(BOARD[i]), { len: flapLen(BOARD[i]), delay: (i % MAIN.length) * 90, step: 28 });
 }), { threshold: .6 });
 $$('.flight').forEach(r => flapIO.observe(r));
-new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); flapTo($('.board-title .flapword'), 'DEPARTURES', { yellow: true, step: 55 }); } }, { threshold: .4 }).observe($('.board-title'));
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); flapTo($('.board-title .flapword'), 'WORK', { yellow: true, step: 55 }); } }, { threshold: .4 }).observe($('.board-title'));
 
 // boarding transition → case study
 function boardFlight(f, x, y) {
@@ -895,7 +912,7 @@ const BAGS = [
   { c: '#22e07a', tag: 'TAG 03', name: 'Research & hardware', items: SKILLS[2], st: [['IITG', '#fff', '#111', '5deg', '2em', '6em'], ['CAD', '#111', '#22e07a', '-9deg', '12em', '17em']] }
 ];
 const bagTrack = $('#bagTrack');
-BAGS.forEach((b, i) => {
+if (bagTrack) BAGS.forEach((b, i) => {
   const el = document.createElement('div');
   el.className = 'bag'; el.style.setProperty('--c', b.c);
   const packed = b.items.map((t, k) => `<div class="pk" style="--k:${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[t] || ''}</svg><span>${t}</span></div>`).join('');
@@ -907,7 +924,7 @@ BAGS.forEach((b, i) => {
       <div class="ltag"><b>${b.tag}</b>${b.name.split(' ')[0].toUpperCase()}</div><i class="wheel w1"></i><i class="wheel w2"></i></div>`;
   bagTrack.appendChild(el);
 });
-const bagEls = $$('.bag', bagTrack);
+const bagEls = bagTrack ? $$('.bag', bagTrack) : [];
 let lastBagOpen = -1;
 function updateBags(p) {
   const vw = innerWidth, w = bagEls[0].offsetWidth;
@@ -1115,7 +1132,7 @@ function setupScroll() {
   tl.to({}, { duration: .6 });
 
   /* ---- 06 baggage ---- */
-  ScrollTrigger.create({ trigger: '.baggage', pin: '.bag-pin', start: 'top top', end: () => `+=${mobile() ? 160 : 320}%`, scrub: .6, onUpdate: s => updateBags(s.progress), onRefresh: s => updateBags(s.progress) });
+  if ($('.baggage')) ScrollTrigger.create({ trigger: '.baggage', pin: '.bag-pin', start: 'top top', end: () => `+=${mobile() ? 160 : 320}%`, scrub: .6, onUpdate: s => updateBags(s.progress), onRefresh: s => updateBags(s.progress) });
 
   /* ---- identity + generic reveals ---- */
   gsap.from('.flight', { x: -60, opacity: 0, stagger: .06, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: '#board', start: 'top 80%' } });
@@ -1126,11 +1143,11 @@ function setupScroll() {
   /* ---- nav highlight + PA section calls + altimeter ---- */
   ScrollTrigger.create({ trigger: '#contact', start: 'top 75%', end: 'bottom bottom',
     onToggle: s => {
-      const term = $('.hud-nav a[href="#top"]'), reach = $('.hud-nav a[href="#contact"]');
+      const term = $('.hud-nav a[href="#work"]'), reach = $('.hud-nav a[href="#contact"]');
       term && term.classList.toggle('on', !s.isActive);
       reach && reach.classList.toggle('on', s.isActive);
     } });
-  [['departures', '#departures'], ['route', '#route'], ['passport', '#passport'], ['baggage', '#baggage']].forEach(([id, sel]) => {
+  [['departures', '#work'], ['route', '#route'], ['passport', '#passport']].forEach(([id, sel]) => {
     ScrollTrigger.create({ trigger: sel, start: 'top 55%', end: 'bottom 45%',
       onToggle: s => { if (s.isActive) PA.section(id); } });
   });

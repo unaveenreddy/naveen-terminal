@@ -573,7 +573,7 @@ body{padding-top:0}
 </style>
 </head>
 <body>
-<a class="tx-back" href="../index.html">← Back to the terminal</a>
+<a class="tx-back" href="../index.html#work">← All projects</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="inkwob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs></svg>
 
 <!-- HERO -->
@@ -587,14 +587,14 @@ body{padding-top:0}
       <p class="hero-sub">A wallet that lets anyone keep their <b>degree, marksheet and ID</b> on their phone, each one <b>checked with the issuer</b>, and share proof with an employer in a few taps.</p>
       <div class="hero-facts">
         <span>Timeline <i>4 weeks</i></span><span class="dot">•</span>
-        <span>Mobile V2 and web</span><span class="dot">•</span>
+        <span>Mobile and web</span><span class="dot">•</span>
         <span>Product design, UX writing, prototyping</span>
       </div>
     </div>
     <div class="hero-phones">
-      <img src="../assets/cs/veritrustx-wallet/ob-value.webp" alt="Onboarding screen with Keep, Verify and Share">
-      <img class="mid" src="../assets/cs/veritrustx-wallet/app-home.webp" alt="Wallet Home with the B.Tech Degree card">
-      <img src="../assets/cs/veritrustx-wallet/app-consent.webp" alt="Share request from Infosys HR">
+      <img src="../assets/cs/veritrustx-wallet/v3/ob-welcome.webp" alt="Onboarding screen with Keep, Check and Share">
+      <img class="mid" src="../assets/cs/veritrustx-wallet/v3/app-home.webp" alt="Wallet Home with ID cards and certificates">
+      <img src="../assets/cs/veritrustx-wallet/v3/app-consent.webp" alt="Share request from Infosys HR">
     </div>
   </div>
 </header>
@@ -616,10 +616,10 @@ body{padding-top:0}
       <div class="body"><p>Design a wallet, first for mobile and then for the web, that a <b>first-time smartphone user</b> can set up, fill and share from, where <b>trust is visible on every document</b> and the person stays in control of every share.</p></div>
     </div>
     <div class="pills">
-      <div class="pill"><strong>7 to 3</strong><span>Required inputs before the wallet opens: language, mobile with OTP, and consent to terms</span></div>
+      <div class="pill"><strong>7 to 3</strong><span>Required steps before the wallet opens: language, mobile with a code, and a PIN</span></div>
       <div class="pill"><strong>4 steps</strong><span>To fetch a verified document: category, issuer, your details, check and add</span></div>
       <div class="pill"><strong>1 screen</strong><span>For a share request: who is asking, what they see and for how long</span></div>
-      <div class="pill"><strong>10</strong><span>Indian languages offered at setup, on a type family built for Indian scripts</span></div>
+      <div class="pill"><strong>6</strong><span>Languages offered on the very first screen, each written in its own script</span></div>
     </div>
   </div>
 </section>
@@ -647,8 +647,8 @@ body{padding-top:0}
       </div>
       <div class="phase">
         <span class="chip"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></i>Ship V2</span>
-        <ul><li>Mobile app V2</li><li>Web wallet V1</li><li>Web wallet V2</li><li>States and dark theme</li></ul>
-        <span class="when">30 Oct to 1 Nov</span>
+        <ul><li>Mobile app V2</li><li>Web wallet</li><li>Home and document redesign</li><li>States and dark theme</li></ul>
+        <span class="when">30 Oct to 15 Dec</span>
       </div>
     </div>
   </div>
@@ -838,10 +838,10 @@ body{padding-top:0}
         </div>
       </div>
       <div>
-        <span class="label tag light">Version two</span>
+        <span class="label tag light">Redesign</span>
         <div class="shots c2">
-          <figure class="shot"><img src="../assets/cs/veritrustx-wallet/ob-value.webp" alt="Version two onboarding with value points"><figcaption>Setup opens with what you get</figcaption></figure>
-          <figure class="shot"><img src="../assets/cs/veritrustx-wallet/app-home.webp" alt="Version two Home led by the document card"><figcaption>Home leads with your documents</figcaption></figure>
+          <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/ob-welcome.webp" alt="Redesigned onboarding with Keep, Check and Share"><figcaption>Setup opens with what you get</figcaption></figure>
+          <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-home.webp" alt="Redesigned Home with ID cards and certificates"><figcaption>Home shows your documents as they look</figcaption></figure>
         </div>
       </div>
     </div>
@@ -852,59 +852,63 @@ body{padding-top:0}
 <section id="decisions" data-nav="v1">
   <div class="wrap">
     <span class="label center">Key decisions</span>
-    <p class="statement center sm" style="margin-bottom:140px">Six decisions that shaped <span class="c-blue">version two</span>.</p>
+    <p class="statement center sm" style="margin-bottom:140px">Six decisions that shaped <span class="c-blue">the redesign</span>.</p>
 
     <div class="decision">
-      <p class="statement sm">Show the <span class="c-blue">value first</span>. Ask for details <span class="c-green">later</span>.</p>
+      <p class="statement sm">Ask for the <span class="c-blue">language first</span>, then only what the wallet <span class="c-green">needs</span>.</p>
       <div class="row">
         <span class="label light">Onboarding</span>
         <div class="body">
-          <p>Setup now opens with three plain promises: keep, verify, share. Choosing Sign up asks for <b>nothing at all</b>; the account is created on the way. Only <b>three things are required</b>. Aadhaar, username, PIN and email are clearly optional, each with "Skip for now".</p>
+          <p>The first screen is the language list, each name written in its own script, so <b>nothing has to be read in English</b> before it. A short welcome follows with three plain promises: keep, check, share. Then setup takes <b>three steps</b>, with a progress line at the top: mobile number with a code, Aadhaar, and a PIN.</p>
           <div class="legend"><span><i class="req"></i>Required</span><span><i class="opt"></i>Optional</span><span><i></i>Screen</span></div>
           <div class="flow">
-            <span class="step">Value</span><span class="arrow">→</span><span class="step">Welcome</span><span class="arrow">→</span><span class="step req">Language</span><span class="arrow">→</span><span class="step req">Mobile and OTP</span><span class="arrow">→</span><span class="step opt">Aadhaar</span><span class="arrow">→</span><span class="step opt">Make it yours</span><span class="arrow">→</span><span class="step">Ready</span>
+            <span class="step req">Language</span><span class="arrow">→</span><span class="step">Welcome</span><span class="arrow">→</span><span class="step req">Mobile and code</span><span class="arrow">→</span><span class="step opt">Aadhaar</span><span class="arrow">→</span><span class="step req">App lock</span><span class="arrow">→</span><span class="step">Ready</span>
           </div>
-          <div class="tradeoff"><b>Trade-off.</b> The brief had a separate app lock step. We folded PIN and fingerprint into "Make it yours" to keep setup short, so Home carries a "Lock your wallet" prompt until it is set.</div>
+          <div class="tradeoff"><b>Trade-off.</b> The first version folded the PIN into an optional "Make it yours" step. The PIN now <b>approves every share</b>, so app lock became its own required step. Aadhaar stays optional, and the screen says plainly what skipping it costs: offices cannot send documents to this wallet.</div>
         </div>
       </div>
       <div class="shots c4">
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/ob-language.webp" alt="Choose your language"><figcaption>Language first for new users</figcaption></figure>
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/ob-otp.webp" alt="OTP bottom sheet"><figcaption>OTP as a sheet, number stays in view</figcaption></figure>
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/ob-aadhaar.webp" alt="Optional Aadhaar"><figcaption>Aadhaar optional, with clear consent</figcaption></figure>
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/ob-ready.webp" alt="Wallet ready"><figcaption>Ready, with one next step</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/ob-lang.webp" alt="Choose your language"><figcaption>Language first, in its own script</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/ob-otp.webp" alt="Code bottom sheet"><figcaption>The code as a sheet, number stays in view</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/ob-lock.webp" alt="Lock your wallet"><figcaption>A PIN, with fingerprint as a shortcut</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/ob-ready.webp" alt="Wallet ready"><figcaption>Ready, with a summary of what was set up</figcaption></figure>
       </div>
     </div>
 
     <div class="decision">
-      <p class="statement sm">Put <span class="c-blue">the document</span>, not the folder, at the centre of Home.</p>
+      <p class="statement sm">Show each document <span class="c-blue">the way it looks</span> in your pocket.</p>
       <div class="row">
         <span class="label light">Home</span>
         <div class="body">
-          <p>People open the wallet thinking "where is my degree?", so Home starts with <b>document cards that look like the real thing</b>: issuer logo, holder, year and a Verified badge. Below sit the four most used actions, <b>Scan, My QR, Add and History</b>. "Needs attention" appears only when something needs it.</p>
-          <p>Categories come <b>from data, not code</b>, so a new sector can appear without an app release. Empty ones stay quiet with a small "+ Add".</p>
-          <div class="tradeoff"><b>Trade-off.</b> The brief asked for four tabs at most. We kept five with Scan raised in the centre, and replaced Verify with <b>Activity</b>, which answers a question nothing else did: who has my documents right now?</div>
-        </div>
-      </div>
-      <div class="shots c3">
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/app-home.webp" alt="Home"><figcaption>Home in version two</figcaption></figure>
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/app-documents.webp" alt="Documents list"><figcaption>Documents, filtered by status in one tap</figcaption></figure>
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/app-home-dark.webp" alt="Home in dark theme"><figcaption>The same screen in dark theme</figcaption></figure>
-      </div>
-    </div>
-
-    <div class="decision">
-      <p class="statement sm">Make trust <span class="c-green">readable</span>, without a single <span class="c-coral">technical word</span>.</p>
-      <div class="row">
-        <span class="label light">Status system</span>
-        <div class="body">
-          <p>Every document carries one of <b>four fixed statuses</b>, in colours that never change, so people learn them once. Under each card, one plain sentence explains it, such as <b>"Verified. Issued by Delhi University on 12 Jun 2024"</b>. No signatures, hashes or keys anywhere.</p>
+          <p>People recognise an Aadhaar by its colours before they read a word. So Home splits into two shelves: <b>ID cards as tinted cards</b> that echo the real card, and <b>certificates as paper sheets</b> with the issuer's seal. The row of quick actions is gone; My QR moved to the header, next to search.</p>
+          <p>Status tags show <b>only when something is wrong</b>. An expired income certificate or a licence about to lapse rises to an alert at the top, with the fix on the card itself: <b>Replace</b> or <b>Renew</b>. The Documents tab follows the same rule, and its filters still find every status in one tap.</p>
           <div class="status-row">
             <div class="st"><span class="tag t-ok">Verified</span><p>Issuer trusted, document valid</p></div>
             <div class="st"><span class="tag t-warn">Expiring</span><p>Valid, ends within 30 days</p></div>
             <div class="st"><span class="tag t-bad">Expired</span><p>No longer valid, with a next step</p></div>
-            <div class="st"><span class="tag t-grey">Unverified</span><p>Added by you, not checked</p></div>
           </div>
+          <div class="tradeoff"><b>Trade-off.</b> Cards that look like the real thing take more room, so Home shows fewer documents above the fold. Two shelves that scroll sideways keep the page short, and "See all" leads to the full list.</div>
         </div>
+      </div>
+      <div class="shots c3">
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-home.webp" alt="Home"><figcaption>Home with ID cards and certificates</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-documents.webp" alt="Documents list"><figcaption>Documents, filtered by status in one tap</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-home-dark.webp" alt="Home in dark theme"><figcaption>The same screen in dark theme</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="decision">
+      <p class="statement sm">Open a document and <span class="c-blue">see the document</span>.</p>
+      <div class="row">
+        <span class="label light">Document detail</span>
+        <div class="body">
+          <p>The detail screen used to be a list of fields. Now it opens with <b>a replica of the document</b>: the Aadhaar card with the number masked until you tap it, the degree certificate with its seal, signatures and QR. Share and Show QR sit right below, so the next step is one tap away.</p>
+          <p>Under that, an <b>Issued by</b> block says where it came from in plain words: "Sent straight to this wallet by the issuing office", the issue date, and a signature line that reads <b>"Checked on this phone"</b>.</p>
+        </div>
+      </div>
+      <div class="shots c2" style="max-width:640px;margin-left:auto;margin-right:auto">
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-doc-id.webp" alt="Aadhaar detail with card replica"><figcaption>An ID card, number masked</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-doc-degree.webp" alt="Degree detail with certificate replica"><figcaption>A certificate, as it was printed</figcaption></figure>
       </div>
     </div>
 
@@ -913,15 +917,16 @@ body{padding-top:0}
       <div class="row">
         <span class="label light">Add flow</span>
         <div class="body">
-          <p>Adding follows the DigiLocker pattern: <b>category, issuer, prove it is you</b>. The issuer list holds 37 organisations and shows eight at a time with search. The details form asks only <b>what that issuer needs</b>, the OTP opens as a sheet, and the preview shows the trust line before anything is added.</p>
-          <div class="tradeoff"><b>Designed for failure too.</b> A wrong roll number shows "We could not find your record" under the field. A wrong OTP shows "That code didn't match" inline, never as a pop-up.</div>
+          <p>Adding still follows the DigiLocker pattern: <b>category, issuer, prove it is you</b>. Categories now carry an illustration and examples, such as "Income, caste, residence", so people pick by what they hold, not by a government label. The issuer list opens with <b>Suggested for you</b>, the offices that have already sent you something.</p>
+          <p>The details form asks only <b>what that issuer needs</b>, the code opens as a sheet, and the preview shows the trust line before anything is added.</p>
+          <div class="tradeoff"><b>Designed for failure too.</b> A wrong roll number shows "We could not find your record" under the field. A wrong code shows inline, never as a pop-up.</div>
         </div>
       </div>
       <div class="shots c4">
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/add-issuer.webp" alt="Choose an issuer"><figcaption>Issuers with logos and search</figcaption></figure>
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/add-details.webp" alt="Your details"><figcaption>Only the fields this issuer needs</figcaption></figure>
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/add-preview.webp" alt="Check and add"><figcaption>The trust line before you add</figcaption></figure>
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/add-done.webp" alt="Added"><figcaption>Added, with a New tag</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/add-category.webp" alt="Choose a category"><figcaption>Categories with examples</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/add-issuer.webp" alt="Choose an issuer"><figcaption>Offices you know, first</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/add-otp.webp" alt="Enter the code"><figcaption>The code as a sheet</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/add-preview.webp" alt="Check and add"><figcaption>The trust line before you add</figcaption></figure>
       </div>
     </div>
 
@@ -930,15 +935,15 @@ body{padding-top:0}
       <div class="row">
         <span class="label light">Consent</span>
         <div class="body">
-          <p>One screen answers three questions in order: <b>who is asking and why</b>, <b>whether that organisation is real</b>, and <b>exactly what they will see</b>. Two buttons, Deny and Allow, and Allow says how many documents will go.</p>
+          <p>One screen answers three questions in order: <b>who is asking and why</b>, <b>whether that organisation is real</b>, and <b>exactly what they will see</b>. What the verifier needs is listed as <b>Required</b> and locked. Anything else sits under "You can also share", unticked, and Allow counts what will go: "Allow, share 3".</p>
           <p>An unknown verifier gets an amber warning in plain words. Denying is a real answer too: the confirmation says <b>nothing was shared</b>, and that the verifier will see the person declined.</p>
         </div>
       </div>
       <div class="shots c4">
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/app-consent.webp" alt="Consent from a known organisation"><figcaption>A known organisation</figcaption></figure>
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/app-consent-unknown.webp" alt="Unknown verifier warning"><figcaption>An unknown verifier is flagged</figcaption></figure>
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/app-shared.webp" alt="Shared confirmation"><figcaption>Shared, with an end date</figcaption></figure>
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/app-denied.webp" alt="Nothing was shared"><figcaption>Saying no is a calm outcome</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-consent.webp" alt="Consent from a known organisation"><figcaption>A known organisation</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-consent-unknown.webp" alt="Unknown verifier warning"><figcaption>An unknown verifier is flagged</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-shared.webp" alt="Shared confirmation"><figcaption>Shared, with an end date</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-denied.webp" alt="Nothing was shared"><figcaption>Saying no is a calm outcome</figcaption></figure>
       </div>
     </div>
 
@@ -947,12 +952,12 @@ body{padding-top:0}
       <div class="row">
         <span class="label light">Activity and Profile</span>
         <div class="body">
-          <p>Activity is a timeline of everything that happened, each entry tagged <b>Active, Added or Ended</b>. Profile is honest about limits, ending with one line: <b>"Your documents stay on this phone. There is no backup yet."</b></p>
+          <p>Activity is a timeline of everything that happened, each entry tagged <b>Active, Added or Ended</b>. Profile opens with who you are, <b>Verified with Aadhaar</b> and your Digital ID, then the settings that matter for trust: app lock, active shares, backup and linked offices.</p>
         </div>
       </div>
       <div class="shots c2" style="max-width:640px;margin-left:auto;margin-right:auto">
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/app-activity.webp" alt="Activity"><figcaption>Activity</figcaption></figure>
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/app-profile.webp" alt="Profile"><figcaption>Profile</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-activity.webp" alt="Activity"><figcaption>Activity</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-profile.webp" alt="Profile"><figcaption>Profile</figcaption></figure>
       </div>
     </div>
   </div>
@@ -1068,9 +1073,9 @@ body{padding-top:0}
       <div class="body">
         <ul class="clean">
           <li>Test with first-time smartphone users, in <b>Hindi and one regional language</b>.</li>
-          <li>Bring the web's <b>detail panel, Stop access and optional sharing</b> back to mobile.</li>
+          <li>Bring the web's <b>Stop access</b> to the mobile document detail.</li>
           <li>Keep <b>expired documents</b> out of a share by default.</li>
-          <li>Design the <b>offline state</b> and the new phone experience, since there is no backup yet.</li>
+          <li>Design the <b>offline state</b>, backup and the new phone experience.</li>
           <li>Fit the web to <b>tablet and small laptop</b> widths.</li>
         </ul>
       </div>
@@ -1088,7 +1093,7 @@ body{padding-top:0}
       <div class="item"><h4>Optional beats required</h4><p>Most of what setup asked was useful later, not now. <b>"Skip for now" lost nothing.</b></p></div>
       <div class="item"><h4>Merge tabs that answer the same question</h4><p>Scan and Verify looked different on paper but meant <b>the same thing in the hand</b>.</p></div>
       <div class="item"><h4>A second screen is a second opinion</h4><p>Laying flows out on the web exposed <b>gaps on mobile</b>, like the missing Stop access.</p></div>
-      <div class="item"><h4>Write the copy with the screen</h4><p>"Nothing was shared" and "There is no backup yet" did <b>more for trust than any badge</b>.</p></div>
+      <div class="item"><h4>Write the copy with the screen</h4><p>"Nothing was shared" and "Checked on this phone" did <b>more for trust than any badge</b>.</p></div>
       <div class="item"><h4>Prototype in the real medium</h4><p>A clickable single-file build meant every decision was <b>tested by tapping</b>, not by looking.</p></div>
     </div>
   </div>

@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=20261210i"/>
+  <link rel="stylesheet" href="style.css?v=20261224a"/>
   <link rel="stylesheet" href="scenes.css?v=20261210i"/>
   <link rel="stylesheet" href="contact.css?v=2"/>
 </head>
@@ -74,10 +74,11 @@
 <header class="hud">
   <a class="hud-logo" href="#top"><i></i>NAVEEN TERMINAL</a>
   <nav class="hud-nav" aria-label="Primary">
-    <a href="#top" class="on">Terminal</a>
-    <a href="resume.html">Passport</a>
+    <a href="#work">Work</a>
+    <a href="#passport">About</a>
+    <a href="resume.html">Resume</a>
     <a href="lounge.html" class="nav-play">Lounge</a>
-    <a href="#contact">Reach out</a>
+    <a href="#contact">Contact</a>
   </nav>
   <button class="hud-menu mono" id="menuBtn" aria-expanded="false" aria-controls="mnav">Menu</button>
   <div class="hud-right">
@@ -87,7 +88,7 @@
 </header>
 
 <nav class="mnav" id="mnav" aria-label="Mobile">
-  <a href="#top">Terminal</a><a href="resume.html">Passport</a><a href="lounge.html">Lounge</a><a href="#contact">Reach out</a>
+  <a href="#work">Work</a><a href="#passport">About</a><a href="resume.html">Resume</a><a href="lounge.html">Lounge</a><a href="#contact">Contact</a>
 </nav>
 
 <aside class="altimeter mono" aria-hidden="true">
@@ -115,7 +116,7 @@
           <span class="flapword" data-text="UMMIREDDYGARI"></span>
         </h1>
         <p class="rw-tag">I bridge the gap between <em>technology</em><br>and the <em>users</em> who rely on it.</p>
-        <a class="btn btn-yellow rw-skip" href="#departures">Skip to work ↓</a>
+        <a class="btn btn-yellow rw-skip" href="#work">View my work ↓</a>
       </div>
       <div class="rw-bottom mono">
         <span>SCROLL TO TAKE OFF</span>
@@ -127,21 +128,21 @@
   </div>
 </section>
 
-<!-- ============ 02 DEPARTURES BOARD ============ -->
-<section id="departures" class="board-sec">
+<!-- ============ 02 WORK BOARD ============ -->
+<section id="work" class="board-sec">
   <div class="board-head">
-    <h2 class="board-title"><span class="flapword" data-text="DEPARTURES"></span></h2>
+    <h2 class="board-title"><span class="flapword" data-text="WORK"></span></h2>
     <div class="board-meta mono">
-      <span>CASE STUDIES · 6 FLIGHTS</span>
+      <span>6 CASE STUDIES</span>
       <span>LOCAL TIME <b id="boardClock">--:--</b></span>
     </div>
   </div>
   <div class="board" id="board" role="list">
     <div class="board-row board-th mono" aria-hidden="true">
-      <span>YEAR</span><span>FLIGHT</span><span>DESTINATION</span><span>OPERATOR</span><span>GATE</span><span>REMARKS</span>
+      <span>YEAR</span><span>NO.</span><span>PROJECT</span><span>CLIENT</span><span>GATE</span><span>STATUS</span>
     </div>
   </div>
-  <p class="board-hint mono" id="boardHint">Click a flight to board</p>
+  <p class="board-hint mono" id="boardHint">Click a project to open its case study</p>
   <div class="passenger-card" aria-label="Passenger details">
     <div class="px-main">
       <div class="px-head mono">
@@ -149,18 +150,18 @@
         <span class="px-seat">SEAT 01A · BLR</span>
       </div>
       <div class="px-grid mono">
-        <div><small>PASSENGER</small><b>NAVEEN UMMIREDDYGARI</b></div>
-        <div><small>CLASS / ROLE</small><b>PRODUCT DESIGNER &amp; DESIGN ENGINEER</b></div>
-        <div><small>HOME BASE</small><b>BLR · BENGALURU, IN</b></div>
-        <div><small>CREDENTIALS</small><b>M.DES IIT GUWAHATI · B.TECH MECH</b></div>
+        <div><small>NAME</small><b>NAVEEN UMMIREDDYGARI</b></div>
+        <div><small>ROLE</small><b>PRODUCT DESIGNER &amp; DESIGN ENGINEER</b></div>
+        <div><small>BASED IN</small><b>BLR · BENGALURU, IN</b></div>
+        <div><small>EDUCATION</small><b>M.DES IIT GUWAHATI · B.TECH MECH</b></div>
       </div>
       <div class="px-brief">
         <p>I design enterprise AI products, analytics platforms, design systems, and prototypes built directly in HTML, CSS, and JavaScript.</p>
         <p>Cleared for full-time product design and design engineering roles.</p>
       </div>
       <div class="about-cta">
-        <a class="btn btn-yellow" href="mailto:naveenummireddygari@gmail.com">Contact passenger ↗</a>
-        <a class="btn btn-ghost" href="resume.html" target="_blank">Passport ↗</a>
+        <a class="btn btn-yellow" href="mailto:naveenummireddygari@gmail.com">Email me ↗</a>
+        <a class="btn btn-ghost" href="resume.html" target="_blank">Resume ↗</a>
       </div>
     </div>
     <aside class="px-stub mono" aria-label="Flight summary">
@@ -170,9 +171,9 @@
       </div>
       <dl class="px-meta">
         <div><dt>FOCUS</dt><dd>Enterprise AI · Design Systems · Code</dd></div>
-        <div><dt>OPERATORS</dt><dd>Adani · Admesh · Anthrobyte · Melorra</dd></div>
-        <div><dt>FLIGHTS</dt><dd>6 Main Case Studies · 3 Lab Builds</dd></div>
-        <div><dt>BOARDING</dt><dd class="y">Available · Full-Time Roles</dd></div>
+        <div><dt>CLIENTS</dt><dd>Adani · Admesh · Anthrobyte · Melorra</dd></div>
+        <div><dt>WORK</dt><dd>6 Case Studies · 3 in the Lounge</dd></div>
+        <div><dt>OPEN TO</dt><dd class="y">Available · Full-Time Roles</dd></div>
       </dl>
       <div class="px-stub-foot">
         <span>GATE 99</span>
@@ -187,7 +188,7 @@
   <div class="route-pin">
     <div class="route-head">
       <span class="mono">FLIGHT HISTORY · 2015 → NOW</span>
-      <h2>Flight <em>path</em></h2>
+      <h2>Career <em>path</em></h2>
     </div>
     <div class="route-stage">
       <svg class="route-map" id="routeMap" viewBox="0 0 640 640" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
@@ -206,7 +207,7 @@
   <div class="pp-pin">
     <div class="pp-head">
       <span class="mono">PASSPORT CONTROL · IMMIGRATION</span>
-      <h2>Identity <em>check</em></h2>
+      <h2>About <em>me</em></h2>
     </div>
     <div class="book-wrap">
       <div class="book" id="book">
@@ -237,7 +238,7 @@
                 <div><dt>Profession</dt><dd>PRODUCT DESIGNER &amp; DESIGN ENGINEER</dd></div>
                 <div class="half"><dt>Place of issue</dt><dd>IIT GUWAHATI</dd></div>
                 <div class="half"><dt>Date of issue</dt><dd>2025</dd></div>
-                <div><dt>Date of expiry</dt><dd class="y">OPEN · AVAILABLE FOR ROLES</dd></div>
+                <div><dt>Date of expiry</dt><dd class="g">OPEN · AVAILABLE FOR ROLES</dd></div>
               </dl>
               <div class="pd-ghost"><img src="assets/about/photo-1.webp" alt=""/></div>
               <div class="pd-sign"><dt>Holder's signature</dt><span>Naveen U.</span></div>
@@ -272,23 +273,6 @@
   </div>
 </section>
 
-<!-- ============ 06 BAGGAGE CLAIM — reclaim belt ============ -->
-<section id="baggage" class="baggage">
-  <div class="bag-pin">
-    <div class="bag-head">
-      <span class="mono">BAGGAGE CLAIM · BELT 04</span>
-      <h2>What I <em>packed</em></h2>
-      <p class="mono bag-sub">3 bags · 15 skills · nothing left behind</p>
-    </div>
-    <div class="belt-sign mono"><i></i>BELT 04 · FLIGHTS NV-101 TO NV-303 · NOW ARRIVING</div>
-    <div class="belt-zone">
-      <div class="bag-track" id="bagTrack"></div>
-      <div class="belt"><div class="belt-slats" id="beltSlats"></div></div>
-      <div class="curtain c-left" aria-hidden="true"></div>
-      <div class="curtain c-right" aria-hidden="true"></div>
-    </div>
-  </div>
-</section>
 
 </main>
 
@@ -368,7 +352,7 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script defer src="main.js?v=20261222a"></script>
+<script defer src="main.js?v=20261224a"></script>
 <script defer src="contact.js?v=2"></script>
 </body>
 </html>

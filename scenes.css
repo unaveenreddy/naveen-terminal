@@ -250,7 +250,7 @@ dd { font: 700 1.05em var(--f-mono); color: #1f1a12; letter-spacing: .04em; }
 .pd-fields { display: flex; flex-wrap: wrap; column-gap: 1em; align-content: flex-start; }
 .pd-fields > div { width: 100%; margin-bottom: .9em; }
 .pd-fields > div.half { width: calc(50% - .5em); }
-.pd-fields dd.y { color: #a16207; }
+.pd-fields dd.g { color: #047857; }
 .pd-ghost { position: absolute; right: 0; bottom: 2.2em; width: 4.6em; aspect-ratio: 35 / 45; opacity: .22; filter: grayscale(1); mix-blend-mode: multiply; border-radius: .2em; overflow: hidden; }
 .pd-sign { grid-column: 1 / -1; display: flex; align-items: center; gap: 1em; margin-top: .4em; }
 .pd-sign span { font: italic 600 1.7em var(--f-body); color: #1d3a6e; transform: rotate(-4deg); letter-spacing: -.02em; }

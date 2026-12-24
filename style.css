@@ -204,6 +204,28 @@ h2 { font-family: var(--f-sign); font-weight: 900; text-transform: uppercase; li
 .status::before { content: '● '; animation: blink 1.6s steps(2) infinite; }
 .flight:hover .status { color: #000; }
 .board-hint { color: var(--dim); margin-top: 18px; }
+.c-txt { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+.c-more { grid-column: 3 / -1; margin-top: -18px; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
+.c-more-in { min-height: 0; overflow: hidden; display: flex; align-items: center; gap: 28px; }
+.flight.open .c-more { grid-template-rows: 1fr; }
+.flight.open::before { transform: scaleY(1); }
+.flight.open, .flight.open .c-no, .flight.open .c-op, .flight.open .status { color: #000; }
+.flight.open .ft { background: #000; color: var(--yellow); }
+.flight.open .c-sub { color: #222; }
+.flight.open .c-more-in { padding: 24px 0 4px; }
+.c-shot { flex: none; width: 240px; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; border: 1px solid #000; opacity: 0; transform: translateY(-8px); transition: opacity .35s .1s, transform .45s .1s var(--ease); }
+.flight.open .c-shot { opacity: 1; transform: none; }
+.c-kpi { display: flex; flex-direction: column; gap: 4px; }
+.c-desc { font: 400 var(--fs-14)/1.45 var(--f-body); color: #222; text-transform: none; letter-spacing: 0; max-width: 46ch; margin-bottom: 10px; }
+.c-kpi b { font: 700 clamp(1.4rem, 2.2vw, 2rem)/1 var(--f-mono); text-transform: uppercase; }
+.c-kpi small { font: 500 var(--fs-14) var(--f-mono); }
+.c-cta { margin-left: auto; font: 700 var(--fs-14) var(--f-mono); letter-spacing: .06em; text-transform: uppercase; border: 1px solid #000; padding: 10px 14px; border-radius: 3px; white-space: nowrap; }
+@media (max-width: 760px) {
+  .c-more { grid-column: 2 / -1; margin-top: -6px; }
+  .c-more-in { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .c-shot { width: 100%; max-width: 320px; }
+  .c-cta { margin-left: 0; }
+}
 
 /* ---------- 03 cabin windows ---------- */
 .cabin { position: relative; }
@@ -318,3 +340,4 @@ h2 { font-family: var(--f-sign); font-weight: 900; text-transform: uppercase; li
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
+
