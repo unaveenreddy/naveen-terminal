@@ -30,7 +30,7 @@ const PICKS = [
     desc: 'Aim a desk fan at a brass chime, pull the sail, or tap a tube. A tube only rings when the clapper hits it, as loud as the hit.',
     long: 'Aim a desk fan at a brass chime, pull the sail, or tap a tube. Gusts swing the clapper, and a tube only rings when the clapper hits it, with the overtones of a real hanging metal tube.',
     tools: ['Canvas', 'Web Audio', 'Physics'], cta: 'Play chimes ↗', url: 'https://unaveenreddy.github.io/digital-wind-chimes/' },
-  { id: 'race-car', chip: 'RACE CAR', title: 'Aarunya Racers', meta: 'Off-road race car · BAJA SAEINDIA', cat: 'Off-road race car', img: 'assets/play/race-car.webp?v=2', credit: 'Photo enhanced with AI', alt: 'Red off-road race car with its wheels off the ground above a pile of concrete blocks',
+  { id: 'race-car', chip: 'RACE CAR', title: 'Aarunya Racers', meta: 'Off-road race car · BAJA SAEINDIA', cat: 'Off-road race car', img: 'assets/play/race-car.webp?v=2', alt: 'Red off-road race car with its wheels off the ground above a pile of concrete blocks',
     desc: 'The roll cage, cockpit and body panels I designed for our college team\'s off-road car. It placed 3rd in Design Evaluation among 154 teams from across India.',
     long: 'I was design lead and vice captain of a 15-member college team. I designed the roll cage, cockpit and body panels, and we placed 3rd in Design Evaluation among 154 teams from across India.',
     tools: ['Roll cage', 'Cockpit', 'Body panels'], cta: 'See the race car ↗', url: 'https://unaveenreddy.github.io/aarunya-racers/' },
