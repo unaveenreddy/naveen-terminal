@@ -13,7 +13,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 
 /* clock */
 const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-const tick = () => { const t = fmt.format(new Date()); $('#clock').textContent = `${t} IST`; $('#boardClock').textContent = t.slice(0, 5); };
+const tick = () => { const t = fmt.format(new Date()); $('#clock').textContent = `${t} IST`; const bc = $('#boardClock'); if (bc) bc.textContent = t.slice(0, 5); };
 tick(); setInterval(tick, 1000);
 
 /* mobile menu */
@@ -66,7 +66,6 @@ LIST.forEach((f, i) => {
   board.appendChild(row);
   flap(row.querySelector('.flapword'), 300 + i * 90);
 });
-$('#apCount').textContent = `${LIST.length} PROJECTS`;
 $('#boardHint').textContent = coarse ? 'Tap a project for details, tap again to open it' : 'Point at a project for details, click to open it';
 const title = $('#apTitle'); title.innerHTML = tiles('All projects'); flap(title, 0, true);
 })();

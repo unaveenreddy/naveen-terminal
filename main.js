@@ -278,7 +278,7 @@ $$('.flapword[data-text]').forEach(el => { el.innerHTML = Array.from({ length: e
    CLOCK
    ========================================================= */
 const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
-const tickClock = () => { const t = fmt.format(new Date()); $('#clock').textContent = `${t} IST`; $('#boardClock').textContent = t.slice(0, 5); };
+const tickClock = () => { const t = fmt.format(new Date()); $('#clock').textContent = `${t} IST`; const bc = $('#boardClock'); if (bc) bc.textContent = t.slice(0, 5); };
 tickClock(); setInterval(tickClock, 1000);
 
 /* =========================================================
