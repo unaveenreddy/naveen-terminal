@@ -204,6 +204,12 @@ h2 { font-family: var(--f-sign); font-weight: 900; text-transform: uppercase; li
 .status::before { content: '● '; animation: blink 1.6s steps(2) infinite; }
 .flight:hover .status { color: #000; }
 .board-hint { color: var(--dim); margin-top: 18px; }
+.board-foot { display: flex; justify-content: space-between; align-items: center; gap: 16px 24px; flex-wrap: wrap; margin-top: 18px; }
+.board-foot .board-hint { margin-top: 0; }
+.ap-sec { min-height: 100vh; padding-top: 16vh; }
+.ap-back { margin-top: 40px; }
+.ap-sec .flapword { flex-wrap: wrap; column-gap: .45em; row-gap: .08em; white-space: normal; }
+.ap-sec .fw { display: inline-flex; gap: .06em; }
 .c-txt { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
 .c-more { grid-column: 3 / -1; margin-top: -18px; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--ease); }
 .c-more-in { min-height: 0; overflow: hidden; display: flex; align-items: center; gap: 28px; }
