@@ -24,14 +24,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css?v=20261229a"/>
+  <link rel="stylesheet" href="style.css?v=20261230b"/>
   <link rel="stylesheet" href="scenes.css?v=20261210i"/>
   <link rel="stylesheet" href="contact.css?v=2"/>
 </head>
 <body class="is-booting">
 
 <!-- ============ BOOT: boarding pass scan ============ -->
-<div id="boot" role="dialog" aria-modal="true" aria-labelledby="bootTitle" aria-describedby="bootHint">
+<div id="boot" role="dialog" aria-modal="true" aria-labelledby="bootTitle" aria-describedby="bootStatus">
   <div class="boot-grid" aria-hidden="true"></div>
   <div class="boot-meta mono"><span id="bootTitle">NAVEEN TERMINAL · SECURITY CHECK</span><span><b id="bootPct">000</b>%</span></div>
 
@@ -55,15 +55,6 @@
       <div class="bp-status mono" id="bootStatus">SCANNING PASS…</div>
     </div>
     <i class="bp-laser" aria-hidden="true"></i>
-  </div>
-
-  <div class="boot-choice" id="bootChoice">
-    <button class="btn btn-yellow" data-board="sound">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
-      Board with sound
-    </button>
-    <button class="btn btn-ghost" data-board="silent">Board silently</button>
-    <p class="boot-hint mono" id="bootHint">Press Esc to skip · your choice is remembered</p>
   </div>
 </div>
 
@@ -106,11 +97,11 @@
     <canvas id="runwayCanvas" aria-hidden="true"></canvas>
     <div class="runway-ui">
       <div class="rw-top mono">
-        <span>RWY 09L · BENGALURU (BLR)</span>
+        <span></span>
         <span class="live"><i></i>AVAILABLE FOR ROLES</span>
       </div>
       <div class="rw-title" id="rwTitle">
-        <p class="mono rw-kicker"><b>NOW DEPARTING</b> PRODUCT DESIGNER &amp; DESIGN ENGINEER</p>
+        <p class="mono rw-kicker"><b>PRODUCT DESIGNER &amp; DESIGN ENGINEER</b></p>
         <h1 aria-label="Naveen Ummireddygari">
           <span class="flapword" data-text="NAVEEN"></span>
           <span class="flapword" data-text="UMMIREDDYGARI"></span>
@@ -120,7 +111,7 @@
         <a class="btn btn-yellow rw-skip" href="#work">View my work ↓</a>
       </div>
       <div class="rw-bottom mono">
-        <span>SCROLL TO TAKE OFF</span>
+        <span>SCROLL FOR MY WORK ↓</span>
         <div class="throttle"><i id="throttle"></i></div>
         <span id="phase">READY</span>
       </div>
@@ -352,8 +343,8 @@
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script defer src="data.js?v=20261228a"></script>
-<script defer src="main.js?v=20261228b"></script>
+<script defer src="data.js?v=20261230a"></script>
+<script defer src="main.js?v=20261230c"></script>
 <script defer src="contact.js?v=2"></script>
 </body>
 </html>

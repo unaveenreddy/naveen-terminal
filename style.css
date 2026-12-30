@@ -160,9 +160,9 @@ h2 { font-family: var(--f-sign); font-weight: 900; text-transform: uppercase; li
 .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); animation: blink 1.4s steps(2) infinite; }
 .rw-title { will-change: transform, opacity; }
 .rw-kicker { color: var(--mute); margin-bottom: 18px; display: flex; gap: 14px; flex-wrap: wrap; }
-.rw-kicker b { color: #000; background: var(--yellow); padding: 2px 8px; border-radius: 3px; font-weight: 700; }
+.rw-kicker b { color: #000; background: var(--yellow); padding: 5px 12px; border-radius: 3px; font-weight: 700; font-size: clamp(.8rem, 1.2vw, 1rem); letter-spacing: .08em; }
 .rw-title h1 { display: flex; flex-direction: column; gap: .07em; font-size: clamp(2.6rem, 8.4vw, 9.6rem); }
-.rw-sub { margin-top: 14px; color: var(--mute); font-size: clamp(.72rem, 1.1vw, .9rem); letter-spacing: .08em; text-transform: uppercase; }
+.rw-sub { margin-top: 14px; color: #e6e8ee; text-shadow: 0 1px 10px rgba(0,0,0,.65); font-size: clamp(.72rem, 1.1vw, .9rem); letter-spacing: .08em; text-transform: uppercase; }
 .rw-tag { margin-top: 22px; font: 700 clamp(1.1rem, 3vw, 2.6rem)/1.05 var(--f-sign); text-transform: uppercase; letter-spacing: .01em; max-width: none; }
 .rw-bottom { display: flex; align-items: center; gap: 18px; color: var(--mute); }
 .throttle { flex: 1; height: 2px; background: var(--line); position: relative; max-width: 420px; }

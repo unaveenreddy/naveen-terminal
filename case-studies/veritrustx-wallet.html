@@ -17,12 +17,12 @@
 <meta property="og:type" content="article"/>
 <meta property="og:image" content="https://unaveen.com/assets/og.png"/>
 <link rel="icon" type="image/png" href="../favicon.png"/>
-<meta name="description" content="How the VeriTrustX Wallet mobile app and web wallet were designed so a first-time smartphone user can keep, check and share verified documents.">
+<meta name="description" content="How the VeriTrustX Wallet mobile app was designed so a first-time smartphone user can keep, check and share verified documents.">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&family=Noto+Sans+Devanagari:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{--role-rgb:11,122,128;
   --bg:#FFFFFF; --panel:#F5F7FB; --panel-2:#FFFFFF; --line:rgba(11,14,21,.08);
@@ -326,6 +326,8 @@ footer{padding:64px 0 72px;color:var(--muted);font-size:.85rem}
 .spot-wrap svg{width:230px;height:auto}
 .why-art{display:block;width:84px;margin-bottom:14px}
 .why-art svg{width:100%;height:auto;display:block}
+.who-art{display:block;width:132px;margin:0 0 14px -6px}
+.who-art svg{width:100%;height:auto;display:block;overflow:visible}
 @media (max-width:900px){.cast{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:560px){.cast{grid-template-columns:1fr 1fr;gap:12px}.cast-f{margin-top:0!important}.spot-wrap svg{width:180px}}
 
@@ -570,6 +572,153 @@ body{padding-top:52px}
 body{padding-top:0}
 @media (max-width:1000px){.snav{top:62px}.hero{padding-top:124px}}
 @media (max-width:760px){.snav{top:54px}}
+
+/* live, interactive version under each flow */
+.live-cta{display:flex;flex-direction:column;align-items:center;gap:10px;margin:34px 0 0;text-align:center}
+.live-open{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:.92rem;font-weight:500;color:#fff;background:var(--blue);border:0;border-radius:999px;padding:11px 20px 11px 16px;cursor:pointer}
+.live-open svg{width:15px;height:15px;fill:#fff}
+.live-open:hover{filter:brightness(.92)}
+.live-open:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.live-cta span{font-size:.84rem;color:var(--muted)}
+.live.phone .live-box{width:min(470px,100%)}
+.live.phone .live-view iframe{width:100%!important;height:100%!important;transform:none!important}
+
+/* logos of the wallets we studied */
+.study-logo{display:flex;align-items:center;gap:16px;height:34px;margin:0 0 14px}
+.study-logo img{height:28px;width:auto;display:block}
+
+/* how it works: issuer, wallet, verifier */
+.trio{display:grid;grid-template-columns:1fr 150px 1fr 150px 1fr;align-items:start;gap:8px;margin:84px auto 0;max-width:1080px}
+.trio-p{margin:0;text-align:center}
+.trio-p svg{width:100%;max-width:220px;height:auto;display:block;margin:0 auto;overflow:visible}
+.trio-p figcaption{margin-top:16px;border:0;padding:0}
+.trio-p figcaption b{display:block;font-weight:500;color:var(--white);font-size:1.1rem;margin-bottom:6px}
+.trio-p figcaption span{display:block;font-size:.92rem;line-height:1.55;color:var(--muted);max-width:250px;margin:0 auto}
+.trio-link{text-align:center;padding-top:44px}
+.trio-link svg{width:100%;height:auto;display:block;overflow:visible}
+.trio-link span{display:block;font-size:.8rem;font-weight:500;color:var(--blue);margin-top:4px}
+.trio-back{max-width:900px;margin:18px auto 0;text-align:center}
+.trio-back svg{display:block;width:76%;height:40px;margin:0 auto}
+.trio-back p{font-size:.95rem;color:var(--muted);margin:10px 0 0}
+.trio-back p b{color:var(--white);font-weight:500}
+#how{padding-bottom:110px}
+@media (max-width:820px){
+  .trio{grid-template-columns:1fr;gap:0;max-width:340px;margin-top:56px}
+  .trio-p svg{max-width:180px}
+  .trio-link{padding:22px 0 26px}.trio-link svg{display:none}.trio-link span::after{content:"\2193";display:block;font-size:1.3rem;color:var(--white);margin-top:4px}
+  .trio-back .arr{display:none}
+  .trio-back svg{display:none}
+}
+
+/* meet nithin, illustrated */
+.nithin{display:grid;grid-template-columns:1fr;gap:26px;max-width:560px;margin:0 auto 8px}
+.nt-p{margin:0;text-align:center}
+.nt-p svg{width:100%;height:auto;display:block;margin:0 auto;overflow:visible}
+.nt-p figcaption{border:0;padding:0;margin-top:8px}
+.nt-p figcaption b{display:block;font-weight:500;color:var(--white);font-size:.9rem}
+.nt-p figcaption span{display:block;font-size:.78rem;line-height:1.4;color:var(--muted);margin-top:2px}
+.nt-me svg{max-width:230px}
+.nt-me figcaption b{font-size:1.35rem;letter-spacing:-.01em}
+.nt-me figcaption span{font-size:.92rem;max-width:220px;margin:6px auto 0}
+.nt-docs{border:1.5px dashed var(--line);border-radius:18px;padding:18px 22px 20px;background:rgba(255,255,255,.5)}
+.nt-k{display:block;font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.nt-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.nt-row .nt-p svg{max-width:96px}
+.nt-line{margin:30px auto 0;max-width:560px;text-align:center}
+.nt-jargon{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:22px auto 0;max-width:560px;text-align:center}
+.nt-w{font-size:.86rem;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--muted);text-decoration:line-through;text-decoration-color:#E2533C;text-decoration-thickness:2px}
+.nt-jargon p{flex-basis:100%;margin:6px 0 0;font-size:.95rem}
+@media (max-width:640px){.nithin{grid-template-columns:1fr;gap:22px}.nt-me svg{max-width:170px}.nt-row .nt-p svg{max-width:80px}}
+/* the goal, highlighted */
+.goal{position:relative;background:rgba(11,122,128,.07);border:1px solid rgba(11,122,128,.22);border-left:4px solid var(--blue);border-radius:18px;padding:26px 30px}
+.goal p{font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.5;color:var(--white);margin:0}
+.goal p b{color:var(--blue);font-weight:500}
+@media (max-width:640px){.goal{padding:20px 20px}}
+/* what holders do today, one row */
+.g4.today{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.today .who-art{width:112px;margin:0 0 12px -4px}
+.today h4{font-size:1rem}
+.today p{font-size:.9rem;line-height:1.5}
+.row:has(.today){grid-template-columns:1fr;gap:30px}
+@media (max-width:640px){.g4.today{grid-template-columns:1fr 1fr;row-gap:30px}}
+.shots.c5{grid-template-columns:repeat(5,1fr);gap:18px}
+.shots.c5 .shot img{max-width:200px}
+@media (max-width:900px){.shots.c5{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.shots.c5{grid-template-columns:1fr 1fr}}
+/* every step of a flow, in order */
+.shots.steps{display:flex;flex-wrap:wrap;justify-content:center;gap:30px 18px}
+.shots.steps .shot{flex:0 0 calc((100% - (var(--per) - 1) * 18px) / var(--per));margin:0}
+.shots.steps .shot img{max-width:230px;margin:0 auto;display:block}
+@media (max-width:900px){.shots.steps{--per:3!important}}
+@media (max-width:560px){.shots.steps{--per:2!important}}
+/* design system, presented */
+.ds-type{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}
+.ds-card{border:1px solid var(--line);background:var(--panel-2);border-radius:22px;padding:26px 28px}
+.ds-card small{display:block;color:var(--muted);font-size:.8rem}
+.ds-aa{font-family:'Noto Sans',sans-serif;font-size:6rem;line-height:1;font-weight:600;color:var(--white);letter-spacing:-.02em;margin:14px 0 10px}
+.ds-w{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:'Noto Sans',sans-serif;color:var(--white);font-size:1.05rem}
+.ds-w span{color:var(--muted);font-size:.78rem;margin-right:4px}
+.ds-side{display:grid;gap:14px}
+.ds-hi{font-family:'Noto Sans Devanagari',sans-serif;font-size:2rem;line-height:1.5;color:var(--white);margin-top:8px}
+.ds-mono{font-family:'Noto Sans Mono',ui-monospace,monospace;font-size:.84rem;white-space:nowrap;color:var(--white);margin-top:10px;overflow-wrap:anywhere}
+.ds-scale{margin-top:14px;padding:8px 28px}
+.ds-tr{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line)}
+.ds-tr:first-child{border-top:0}
+.ds-tn{font-size:.9rem;color:var(--white);font-weight:500}
+.ds-tn small{display:block;font-weight:400;margin-top:2px}
+.ds-tx{font-family:'Noto Sans',sans-serif;color:#121620;min-width:0}
+.ds-ramps{display:grid;gap:22px}
+.ds-rh{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+.ds-rh b{font-weight:500;color:var(--white)}
+.ds-rh span{font-size:.85rem;color:var(--muted)}
+.ds-sws{display:grid;grid-template-columns:repeat(var(--n),1fr);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.ds-sw{min-height:84px;padding:10px 8px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-width:0}
+.ds-sw b{font-size:.8rem;font-weight:600;color:inherit}
+.ds-sw span{color:inherit;font-family:'Noto Sans Mono',ui-monospace,monospace;font-size:.62rem;opacity:.85;overflow:hidden;text-overflow:ellipsis}
+.ds-toks{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.ds-tok{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:.82rem}
+.ds-tok i{width:16px;height:16px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.08)}
+.ds-tok b{font-weight:500;color:var(--white)}
+.ds-tok span{color:var(--muted)}
+@media (max-width:760px){.ds-type{grid-template-columns:1fr}.ds-aa{font-size:4.5rem}.ds-tr{grid-template-columns:1fr;gap:6px}.ds-scale{padding:8px 20px}
+.ds-sws{grid-template-columns:repeat(calc((var(--n) + 1) / 2),1fr)}.ds-sw{min-height:64px}}
+/* flow, presented as a story */
+.fl-k{display:block;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:64px 0 18px}
+.fl-map{border:1px solid var(--line);background:var(--panel-2);border-radius:24px;padding:22px 26px;overflow-x:auto}
+.fl-svg{display:block;width:100%;min-width:720px;height:auto}
+.fl-row{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:44px;margin-top:10px}
+.fl-step{margin:0;min-width:0}
+.fl-ph{position:relative}
+.fl-ph img{display:block;width:100%;max-width:230px;margin:0 auto;filter:drop-shadow(0 18px 30px rgba(11,14,21,.12))}
+.fl-step:not(:last-child) .fl-ph::after{content:"";position:absolute;top:46%;right:-38px;width:30px;height:10px;
+  background:linear-gradient(90deg,#A7AFBD 50%,transparent 0) left center/7px 1.8px repeat-x}
+.fl-step:not(:last-child) .fl-ph::before{content:"";position:absolute;top:calc(46% + 1px);right:-38px;width:7px;height:7px;border-top:1.8px solid #A7AFBD;border-right:1.8px solid #A7AFBD;transform:rotate(45deg);z-index:1}
+.fl-pop{position:absolute!important;left:-8%;top:9%;width:116%!important;max-width:none!important;border-radius:16px;filter:drop-shadow(0 14px 26px rgba(11,14,21,.22))!important}
+.fl-step figcaption{margin-top:22px;text-align:left;border:0;padding:0}
+.fl-step figcaption b{display:block;font-weight:500;color:var(--white);font-size:1.08rem;letter-spacing:-.01em}
+.fl-step figcaption span{display:block;color:var(--muted);font-size:.9rem;line-height:1.5;margin-top:6px}
+.fl-row.fl-alt .fl-ph::after,.fl-row.fl-alt .fl-ph::before{display:none}
+.fl-row[style*="--n:3"] .fl-ph img{max-width:210px}
+@media (max-width:820px){.fl-row{grid-template-columns:1fr 1fr;gap:34px 22px}.fl-pop{left:-4%!important;width:108%!important}.fl-step figcaption b{font-size:.98rem}.fl-step figcaption span{font-size:.84rem}.fl-step .fl-ph::after,.fl-step .fl-ph::before{display:none}}
+/* home tour */
+.tour{display:grid;grid-template-columns:1fr 205px 1fr;gap:0 34px;max-width:860px;margin-left:auto;margin-right:auto;margin-top:96px;align-items:start}
+.tour-ph{margin:0}
+.tour-ph img{display:block;width:205px;max-width:100%;height:auto;filter:drop-shadow(0 26px 44px rgba(11,14,21,.14))}
+.tour-side{position:relative;align-self:stretch}
+.tc{position:absolute;left:0;right:0;transform:translateY(-50%)}
+.tc b{display:block;font-weight:500;color:var(--white);font-size:1.05rem;letter-spacing:-.01em}
+.tc span{display:block;color:var(--muted);font-size:.9rem;line-height:1.5;margin-top:6px}
+.tour-l .tc{text-align:right;padding-right:26px}
+.tour-r .tc{padding-left:26px}
+.tc::before{content:"";position:absolute;top:.65em;width:40px;border-top:1.5px dashed #A7AFBD}
+.tc::after{content:"";position:absolute;top:calc(.65em - 3.5px);width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.tour-l .tc::before{right:-30px}.tour-l .tc::after{right:-36px}
+.tour-r .tc::before{left:-30px}.tour-r .tc::after{left:-36px}
+.tour-more{display:grid;grid-template-columns:240px 1fr;gap:48px;align-items:center;max-width:860px;margin:110px auto 0}
+.tour-more .shot img{max-width:240px}
+@media (max-width:980px){.tour{grid-template-columns:1fr;gap:28px}.tour-ph{order:-1}.tour-ph img{width:205px;margin:0 auto}
+.tour-side{display:grid;gap:22px}.tc{position:static;transform:none;padding:0!important;text-align:left!important}.tc::before,.tc::after{display:none}
+.tour-more{grid-template-columns:1fr;gap:28px}}
 </style>
 </head>
 <body>
@@ -577,17 +726,17 @@ body{padding-top:0}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="inkwob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs></svg>
 
 <!-- HERO -->
-<nav class="snav" id="snav" aria-label="Case study sections"><div class="snav-in"><a href="#problem" data-g="problem">Problem</a><a href="#research" data-g="research">Research</a><a href="#ideation" data-g="ideation">Ideation</a><a href="#v1" data-g="v1">Design</a><a href="#web" data-g="web">Web</a><a href="#outcome" data-g="outcome">Outcome</a></div></nav>
+<nav class="snav" id="snav" aria-label="Case study sections"><div class="snav-in"><a href="#problem" data-g="problem">Problem</a><a href="#outcome" data-g="outcome">Results</a><a href="#research" data-g="research">Research</a><a href="#ideation" data-g="ideation">Ideation</a><a href="#v1" data-g="v1">Design</a><a href="#learned" data-g="learned">Learned</a></div></nav>
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="meta-top"><span>Product Design</span><span>2026</span><span>Mobile and Web</span></div>
+    <div class="meta-top"><span>Product Design</span><span>2026</span><span>Mobile</span></div>
     <div class="hero-title">
       <span class="role-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><rect x="8.5" y="6.5" width="7" height="5" rx="1"/><path d="M8.5 14.5h7M8.5 17h4"/></svg>Holder wallet</span>
       <h1 class="wordmark"><span>VeriTrustX</span> Wallet</h1>
       <p class="hero-sub">A wallet that lets anyone keep their <b>degree, marksheet and ID</b> on their phone, each one <b>checked with the issuer</b>, and share proof with an employer in a few taps.</p>
       <div class="hero-facts">
         <span>Timeline <i>4 weeks</i></span><span class="dot">•</span>
-        <span>Mobile and web</span><span class="dot">•</span>
+        <span>Mobile app</span><span class="dot">•</span>
         <span>Product design, UX writing, prototyping</span>
       </div>
     </div>
@@ -607,13 +756,47 @@ body{padding-top:0}
     <div class="row" style="margin-top:96px">
       <span class="label light">Meet Nithin</span>
       <div class="body">
-        <p>Nithin is a recent <b>B.Tech graduate</b> from Delhi University applying for his first job. His degree is in a folder at home, his marksheets are photos on his phone, and his Aadhaar is a photocopy in his bag. When an employer runs a background check, he has <b>no simple way to prove</b> any of it is real.</p>
-        <p>Every document in VeriTrustX is issued and signed by a registered organisation, so a verifier can confirm it in seconds. But most credential wallets were built for a technical audience and speak in <b>connections, proofs and keys</b>. The brief was clear that our users should never see those words.</p>
+        <div class="nithin">
+          <figure class="nt-p nt-me"><svg viewBox="0 0 160 140" role="img" aria-label="Nithin, a recent graduate, unsure how to prove his documents"><g filter="url(#inkwob)">
+<ellipse fill="#EEF2FE" cx="80" cy="132" rx="56" ry="7"/>
+<path fill="#A9C1F7" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M38,132 q0,-40 42,-40 q42,0 42,40 z"/>
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M70,94 l10,14 l10,-14"/>
+<circle fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="80" cy="62" r="21"/>
+<path fill="#14161B" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M59,60 q0,-24 21,-24 q21,0 21,22 q-10,-9 -21,-6 q-12,3 -21,8 z"/>
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M72,68 q2,2 4,0 M84,68 q2,2 4,0 M75,76 q5,-3 10,0"/>
+<circle fill="#F2A08F" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="128" cy="34" r="17"/>
+<path fill="none" stroke="#14161B" stroke-width="3" stroke-linecap="round" d="M122,29 q0,-7 6,-7 q7,0 7,6 q0,5 -6,7 v4"/><circle fill="#14161B" cx="129" cy="45" r="2"/></g></svg><figcaption><b>Nithin</b><span>New B.Tech graduate from Delhi University, applying for his first job</span></figcaption></figure>
+          <div class="nt-docs"><span class="nt-k">Where his documents are</span><div class="nt-row"><figure class="nt-p"><svg viewBox="0 0 160 140" role="img" aria-label="A degree certificate tucked in a folder at home"><g filter="url(#inkwob)">
+<ellipse fill="#EEF2FE" cx="80" cy="128" rx="54" ry="7"/>
+<rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="48" y="22" width="62" height="78" rx="3" transform="rotate(-6 79 61)"/>
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M60,40 h36 M60,50 h30 M60,60 h24" transform="rotate(-6 79 61)"/>
+<path fill="#F6D365" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M30,62 h34 l8,9 h58 v54 h-100 z"/>
+<circle fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="80" cy="96" r="9"/><path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M76,96 h8"/></g></svg><figcaption><b>Degree</b><span>In a folder at home</span></figcaption></figure>
+          <figure class="nt-p"><svg viewBox="0 0 160 140" role="img" aria-label="Marksheets saved as blurry photos on a phone"><g filter="url(#inkwob)">
+<ellipse fill="#EEF2FE" cx="80" cy="128" rx="44" ry="7"/>
+<rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="50" y="10" width="60" height="112" rx="10"/>
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M72,18 h16"/>
+<rect fill="#E6E9F0" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="58" y="28" width="20" height="24" rx="2" transform="rotate(-5 68 40)"/>
+<rect fill="#E6E9F0" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="82" y="28" width="20" height="24" rx="2" transform="rotate(4 92 40)"/>
+<rect fill="#E6E9F0" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="58" y="58" width="20" height="24" rx="2" transform="rotate(3 68 70)"/>
+<rect fill="#E6E9F0" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="82" y="58" width="20" height="24" rx="2" transform="rotate(-4 92 70)"/>
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M62,36 h10 M86,36 h10 M62,66 h10 M86,66 h10"/>
+<rect fill="#A9C1F7" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="58" y="90" width="44" height="22" rx="4"/><path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M66,104 l7,-7 l6,5 l5,-4 l10,8"/></g></svg><figcaption><b>Marksheets</b><span>Photos on his phone</span></figcaption></figure>
+          <figure class="nt-p"><svg viewBox="0 0 160 140" role="img" aria-label="A photocopy of an Aadhaar card in a bag"><g filter="url(#inkwob)">
+<ellipse fill="#EEF2FE" cx="80" cy="128" rx="56" ry="7"/>
+<rect fill="#F4F6FB" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="46" y="18" width="70" height="46" rx="4" transform="rotate(8 81 41)"/>
+<circle fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="64" cy="38" r="8" transform="rotate(8 81 41)"/><path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M80,32 h26 M80,42 h20 M80,52 h24" transform="rotate(8 81 41)"/>
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M58,60 q0,-22 22,-22 q22,0 22,22"/>
+<path fill="#F2A08F" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M30,60 h100 l-8,64 h-84 z"/>
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M54,82 h52"/></g></svg><figcaption><b>Aadhaar</b><span>A photocopy in his bag</span></figcaption></figure></div></div>
+        </div>
+        <p class="nt-line">When an employer runs a background check, he has <b>no simple way to prove</b> any of it is real.</p>
+        <div class="nt-jargon"><span class="nt-w">connections</span><span class="nt-w">proofs</span><span class="nt-w">keys</span><p>Most credential wallets speak this language. The brief said our users <b>should never see these words</b>.</p></div>
       </div>
     </div>
     <div class="row">
       <span class="label light">The goal</span>
-      <div class="body"><p>Design a wallet, first for mobile and then for the web, that a <b>first-time smartphone user</b> can set up, fill and share from, where <b>trust is visible on every document</b> and the person stays in control of every share.</p></div>
+      <div class="body goal"><p>Design a mobile wallet that a <b>first-time smartphone user</b> can set up, fill and share from, where <b>trust is visible on every document</b> and the person stays in control of every share.</p></div>
     </div>
     <div class="pills">
       <div class="pill"><strong>7 to 3</strong><span>Required steps before the wallet opens: language, mobile with a code, and a PIN</span></div>
@@ -625,36 +808,99 @@ body{padding-top:0}
 </section>
 
 <!-- PROCESS -->
-<section id="process" data-nav="problem">
+<section class="panel" id="outcome" data-nav="outcome">
   <div class="wrap">
-    <span class="label center">The process</span>
-    <p class="statement center sm">One brief, four phases, <span class="c-blue">two products</span> on one design system.</p>
-    <div class="process">
-      <div class="phase">
-        <span class="chip"><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></i>Understand</span>
-        <ul><li>Requirements brief</li><li>Reference wallets</li><li>Phone frame</li><li>Tab structure</li></ul>
-        <span class="when">6 Oct</span>
+    <span class="label center">Where it landed</span>
+    <p class="statement center">A complete wallet <span class="c-blue">on the phone</span>, ready to test with <span class="c-green">real people</span>.</p>
+    <div class="row" style="margin-top:96px">
+      <span class="label light">What changed</span>
+      <div class="body">
+        <p>Every flow in the brief, in light and dark, plus the states most prototypes skip: wrong OTPs, missing records, unknown verifiers, empty searches and expired documents.</p>
+        <ul class="clean">
+          <li>Required setup inputs went from <b>seven to three</b>.</li>
+          <li>Adding a verified document takes <b>four steps</b> plus a code.</li>
+          <li>Sharing is <b>one consent screen</b> with an automatic end date.</li>
+        </ul>
       </div>
-      <div class="phase">
-        <span class="chip"><i><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 10h16M10 10v10"/></svg></i>Build core</span>
-        <ul><li>Home and documents</li><li>Scan and consent</li><li>Add from issuer</li><li>Onboarding V1 and V2</li></ul>
-        <span class="when">7 to 11 Oct</span>
+    </div>
+    <div class="pills">
+      <div class="pill"><strong>~36 s</strong><span>Predicted setup on the required path, against a <b>two-minute target</b> in the brief. About 44 s with Aadhaar. <i class="src">Keystroke-level estimate from the prototype</i></span></div>
+      <div class="pill"><strong>~60 s</strong><span>Predicted to <b>add a degree</b>: four steps, 15 taps and 65 characters, plus a code by SMS. <i class="src">Keystroke-level estimate from the prototype</i></span></div>
+      <div class="pill"><strong>~7 s</strong><span>Predicted to <b>share a degree</b> by QR: two taps and nothing to type. <i class="src">Keystroke-level estimate from the prototype</i></span></div>
+      <div class="pill"><strong>30 days</strong><span>At most, for a degree to be verified today through a background check, when the university <b>has to reply by hand</b>. 1 to 3 days for digital records. <i class="src">Indian background-check vendor guides, 2026</i></span></div>
+    </div>
+    <div class="row" style="margin-top:96px">
+      <span class="label light">Against today's way</span>
+      <div class="body"><p>Today an employer proves a degree by asking the university, through a background check. Vendor guides put this at <b>1 to 3 days</b> for digital records and <b>15 to 30 days</b> when a state university has to reply. In the wallet, a degree the university has already issued is <b>shared in about seven seconds</b> and checked by the verifier on the spot. From installing the app to a first shared degree is predicted at <b>under two minutes</b>.</p></div>
+    </div>
+    <div class="row">
+      <span class="label light">Against DigiLocker</span>
+      <div class="g2">
+        <div class="item"><h4>Setting up</h4><p>VeriTrustX asks for a language, a mobile number with a code and a PIN; <b>Aadhaar can wait</b>. DigiLocker asks for a mobile number with a code and then a username and password or a PIN, and needs <b>Aadhaar before it fetches</b> issued documents.</p></div>
+        <div class="item"><h4>Adding a degree</h4><p>VeriTrustX: category, university, your details, check and add, with one code. DigiLocker: browse Education, search the university, choose the document, enter your record details, give consent and get the document.</p></div>
+        <div class="item"><h4>Sharing</h4><p>VeriTrustX shows one consent screen with who is asking, what they see and for how long, and <b>access ends on its own</b>. A DigiLocker share sends <b>the whole document</b>.</p></div>
       </div>
-      <div class="phase">
-        <span class="chip"><i><svg viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="16" r="3"/><path d="M14 6h6M4 18h6"/></svg></i>System</span>
-        <ul><li>Brand and illustration</li><li>Design system V1</li><li>Design system V2 tokens</li><li>Type for Indian scripts</li></ul>
-        <span class="when">20 to 28 Oct</span>
-      </div>
-      <div class="phase">
-        <span class="chip"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></i>Ship V2</span>
-        <ul><li>Mobile app V2</li><li>Web wallet</li><li>Home and document redesign</li><li>States and dark theme</li></ul>
-        <span class="when">30 Oct to 15 Dec</span>
-      </div>
+    </div>
+    <div class="row">
+      <span class="label light">Still to measure</span>
+      <div class="body"><p>Next, real users time these tasks and score the wallet on the <b>System Usability Scale</b>, against the published average of 68.</p></div>
     </div>
   </div>
 </section>
 
 <!-- QUOTE -->
+<section class="panel" id="how" data-nav="problem">
+  <div class="wrap">
+    <span class="label center">How it works</span>
+    <p class="statement center sm">The wallet sits <span class="c-blue">between the issuer and the verifier</span>, and the holder decides what moves.</p>
+    <div class="trio">
+      <figure class="trio-p"><svg viewBox="0 0 200 170" role="img" aria-label="A university building sending out a signed degree"><g filter="url(#inkwob)">
+<ellipse fill="#EEF2FE" cx="100" cy="150" rx="86" ry="10"/>
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M100,18 v-12"/><path fill="#F2A08F" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M100,6 h18 l-5,5 l5,5 h-18 z"/>
+<path fill="#F2A08F" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M38,60 L100,22 L162,60 z"/>
+<circle fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="100" cy="46" r="7"/>
+<rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="42" y="60" width="116" height="11"/>
+<rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="50" y="71" width="14" height="54"/><rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="76" y="71" width="14" height="54"/>
+<rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="110" y="71" width="14" height="54"/><rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="136" y="71" width="14" height="54"/>
+<rect fill="#A9C1F7" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="92" y="98" width="16" height="27" rx="2"/>
+<rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="32" y="125" width="136" height="13"/><rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="26" y="138" width="148" height="9"/></g></svg><figcaption><b>Issuer</b><span>A university signs the degree and sends it straight to the wallet.</span></figcaption></figure>
+      <div class="trio-link"><svg viewBox="0 0 160 70" role="img" aria-label="A signed degree"><g filter="url(#inkwob)">
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7" d="M6,52 C40,20 110,20 150,48"/><path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M141,40 l10,8 l-12,4"/>
+<rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="58" y="8" width="38" height="46" rx="3" transform="rotate(-8 77 31)"/>
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M65,20 h20 M65,28 h24 M65,36 h14" transform="rotate(-8 77 31)"/>
+<circle fill="#F6D365" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="90" cy="48" r="8"/></g></svg><span>Signed degree</span></div>
+      <figure class="trio-p trio-mid"><svg viewBox="0 0 200 170" role="img" aria-label="A hand holding a phone with a verified degree card"><g filter="url(#inkwob)">
+<ellipse fill="#EEF2FE" cx="100" cy="150" rx="70" ry="10"/>
+<rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="64" y="8" width="72" height="132" rx="12"/>
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M90,17 h20"/>
+<rect fill="#A9C1F7" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="73" y="30" width="54" height="34" rx="5"/>
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M80,42 h22 M80,50 h14"/><circle fill="#F6D365" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="114" cy="53" r="6"/>
+<rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="73" y="70" width="54" height="16" rx="4"/><path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M80,78 h26"/>
+<rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="73" y="91" width="54" height="16" rx="4"/><path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M80,99 h18"/>
+<rect fill="#14161B" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="73" y="114" width="54" height="14" rx="7"/>
+<circle fill="#A6DDBB" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="130" cy="30" r="13"/><path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M124,30 l4,4 l8,-8"/>
+<path fill="#F6D365" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M46,150 q-6,-30 8,-50 q8,-10 14,-4 q4,6 -2,16 l0,14 q14,-8 30,-6 q8,2 6,8 q-2,6 -14,8 q-14,4 -22,14 z"/></g></svg><figcaption><b>Wallet</b><span>Nithin keeps it on his phone and picks what to share.</span></figcaption></figure>
+      <div class="trio-link"><svg viewBox="0 0 160 70" role="img" aria-label="Proof shared by QR"><g filter="url(#inkwob)">
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7" d="M6,52 C40,20 110,20 150,48"/><path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M141,40 l10,8 l-12,4"/>
+<rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="56" y="6" width="44" height="44" rx="5"/>
+<rect fill="#14161B" x="63" y="13" width="11" height="11" rx="1.5"/><rect fill="#14161B" x="82" y="13" width="11" height="11" rx="1.5"/>
+<rect fill="#14161B" x="63" y="32" width="11" height="11" rx="1.5"/><rect fill="#14161B" x="82" y="32" width="5" height="5"/><rect fill="#14161B" x="88" y="38" width="5" height="5"/></g></svg><span>Only what is asked</span></div>
+      <figure class="trio-p"><svg viewBox="0 0 200 170" role="img" aria-label="A laptop at an employer, showing a checked shield"><g filter="url(#inkwob)">
+<ellipse fill="#EEF2FE" cx="100" cy="150" rx="88" ry="10"/>
+<rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="36" y="34" width="128" height="86" rx="7"/>
+<rect fill="#F4F6FB" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="46" y="44" width="108" height="66" rx="3"/>
+<path fill="#A6DDBB" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M100,52 l20,8 v14 q0,17 -20,25 q-20,-8 -20,-25 v-14 z"/>
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M91,75 l6,6 l13,-14"/>
+<path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M18,120 h164 l-12,18 h-140 z"/>
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M88,129 h24"/>
+<circle fill="#F6D365" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="160" cy="28" r="15"/><path fill="none" stroke="#14161B" stroke-width="6" stroke-linecap="round" d="M171,39 l11,11"/>
+<path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M152,23 q4,-7 11,-6"/></g></svg><figcaption><b>Verifier</b><span>An employer asks for proof and sees only what Nithin allowed.</span></figcaption></figure>
+    </div>
+    <div class="trio-back"><svg viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M900,2 C900,38 100,38 100,2" fill="none" stroke="#14161B" stroke-width="2" stroke-dasharray="3 8" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+      <p><span class="arr">← </span>The verifier confirms <b>the issuer's signature</b> in seconds, without calling the university.</p></div>
+  </div>
+</section>
+
 <section class="panel" data-nav="problem">
   <div class="wrap">
     <p class="statement">Simple enough for a <span class="c-blue">first-time smartphone user</span>. Trust visible at a glance. The user <span class="c-green">always in control</span> of what is shared.</p>
@@ -668,18 +914,18 @@ body{padding-top:0}
     <div class="row">
       <span class="label light">Who it is for</span>
       <div class="g3">
-        <div class="item"><h4>The holder</h4><p>Students, graduates and job seekers. They get documents from the issuer, keep them safe and <b>show them fast</b>. The app is built around them.</p></div>
-        <div class="item"><h4>The verifier</h4><p>Employers, banks, universities. They ask for proof and need to <b>trust it in seconds</b>. In the app they appear only as a request.</p></div>
-        <div class="item"><h4>The issuer</h4><p>Universities, boards and departments. They have their own portal, so in the wallet they are <b>a name and a logo</b> people recognise.</p></div>
+        <div class="item"><span class="who-art"><svg viewBox="0 0 160 130" role="img" aria-label="A student holding a phone with a verified document"><g filter="url(#inkwob)"><path fill="#A9C1F7" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M46,124 q0,-38 34,-38 q34,0 34,38 z"/><circle fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="80" cy="60" r="17"/><path fill="#14161B" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M63,58 q1,-19 17,-19 q16,0 17,18 q-8,-7 -17,-5 q-10,2 -17,6 z"/><path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M90,108 q8,-8 14,-6"/><rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="100" y="70" width="28" height="46" rx="5"/><rect fill="#A6DDBB" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="105" y="79" width="18" height="13" rx="2"/><path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M109,85.5 l3,3 l6,-6"/><path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M108,100 h12 M108,106 h8"/><path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M136,52 l6,-8 M140,64 l9,-2 M128,44 l-1,-9"/></g></svg></span><h4>The holder</h4><p>Students, graduates and job seekers. They get documents from the issuer, keep them safe and <b>show them fast</b>. The app is built around them.</p></div>
+        <div class="item"><span class="who-art"><svg viewBox="0 0 160 130" role="img" aria-label="A laptop showing a checked shield, with a magnifying glass"><g filter="url(#inkwob)"><rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="42" y="46" width="76" height="56" rx="5"/><path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M30,102 h100 l-9,12 h-82 z"/><path fill="#A6DDBB" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M80,56 l15,6 v11 q0,13 -15,19 q-15,-6 -15,-19 v-11 z"/><path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M73,74 l5,5 l10,-11"/><circle fill="#F6D365" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="128" cy="44" r="12"/><path fill="none" stroke="#14161B" stroke-width="5" stroke-linecap="round" d="M137,53 l9,9"/><path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M122,40 q3,-6 9,-5"/></g></svg></span><h4>The verifier</h4><p>Employers, banks, universities. They ask for proof and need to <b>trust it in seconds</b>. In the app they appear only as a request.</p></div>
+        <div class="item"><span class="who-art"><svg viewBox="0 0 160 130" role="img" aria-label="A university building with an official seal"><g filter="url(#inkwob)"><path fill="#F2A08F" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M36,56 L80,30 L124,56 z"/><rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="40" y="56" width="80" height="9"/><rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="47" y="65" width="11" height="36"/><rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="66" y="65" width="11" height="36"/><rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="85" y="65" width="11" height="36"/><rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="104" y="65" width="11" height="36"/><rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="32" y="101" width="96" height="11"/><circle fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="80" cy="45" r="5"/><path fill="#A9C1F7" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M116,113 l-4,13 l7,-4 l6,4 l-3,-13 z"/><circle fill="#F6D365" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="120" cy="104" r="13"/><path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M114,104 l4,4 l8,-8"/></g></svg></span><h4>The issuer</h4><p>Universities, boards and departments. They have their own portal, so in the wallet they are <b>a name and a logo</b> people recognise.</p></div>
       </div>
     </div>
     <div class="row">
       <span class="label light">What we studied</span>
       <div class="g2">
-        <div class="item"><h4>DigiLocker</h4><p>Took <b>category folders and issuer-wise fetch</b>, already familiar in India. Avoided dense menus.</p></div>
-        <div class="item"><h4>Apple Wallet</h4><p>Took <b>a card that feels like the real document</b>. Avoided its lack of structure at scale.</p></div>
-        <div class="item"><h4>EU Digital Identity Wallet</h4><p>Took <b>consent that says who is asking and what they see</b>. Avoided its formal tone.</p></div>
-        <div class="item"><h4>PhonePe and Google Pay</h4><p>Took <b>large buttons and an everyday scan flow</b>. Avoided a payment-first layout.</p></div>
+        <div class="item"><span class="study-logo"><img src="../assets/cs/veritrustx-wallet/logos/digilocker.svg" alt="DigiLocker" height="26" loading="lazy"></span><h4>DigiLocker</h4><p>Took <b>category folders and issuer-wise fetch</b>, already familiar in India. Avoided dense menus.</p></div>
+        <div class="item"><span class="study-logo"><img src="../assets/cs/veritrustx-wallet/logos/apple.svg" alt="Apple" height="26" loading="lazy"></span><h4>Apple Wallet</h4><p>Took <b>a card that feels like the real document</b>. Avoided its lack of structure at scale.</p></div>
+        <div class="item"><span class="study-logo"><img src="../assets/cs/veritrustx-wallet/logos/europeanunion.svg" alt="European Union" height="26" loading="lazy"></span><h4>EU Digital Identity Wallet</h4><p>Took <b>consent that says who is asking and what they see</b>. Avoided its formal tone.</p></div>
+        <div class="item"><span class="study-logo"><img src="../assets/cs/veritrustx-wallet/logos/phonepe.svg" alt="PhonePe" height="26" loading="lazy"><img src="../assets/cs/veritrustx-wallet/logos/googlepay.svg" alt="Google Pay" height="26" loading="lazy"></span><h4>PhonePe and Google Pay</h4><p>Took <b>large buttons and an everyday scan flow</b>. Avoided a payment-first layout.</p></div>
       </div>
     </div>
   </div>
@@ -705,11 +951,43 @@ body{padding-top:0}
     </div>
     <div class="row" style="margin-top:96px">
       <span class="label light">What holders do today</span>
-      <div class="g2">
-        <div class="item"><h4>Photos on WhatsApp</h4><p>A marksheet photo is <b>easy to send and easy to fake</b>, and once sent it never comes back.</p></div>
-        <div class="item"><h4>DigiLocker</h4><p>Trusted and familiar, but a share sends <b>the whole document</b>, and there is little sense of who still has it.</p></div>
-        <div class="item"><h4>Photocopies in a bag</h4><p>Aadhaar and degree copies handed over at every interview, <b>with no record</b> of where they went.</p></div>
-        <div class="item"><h4>Waiting on background checks</h4><p>The employer writes to the university and the offer waits. The holder <b>can't prove anything faster</b>.</p></div>
+      <div class="g4 today">
+        <div class="item"><span class="who-art"><svg viewBox="0 0 160 130" role="img" aria-label="A marksheet photo sent in a chat"><g filter="url(#inkwob)">
+<ellipse fill="#EEF2FE" cx="80" cy="124" rx="50" ry="6"/>
+<rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="46" y="6" width="68" height="114" rx="11"/>
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M70,14 h20"/>
+<path fill="#E6E9F0" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M54,28 h34 a5,5 0 0 1 5,5 v8 a5,5 0 0 1 -5,5 h-30 l-6,5 v-18 z"/>
+<path fill="#A6DDBB" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M62,58 h42 a5,5 0 0 1 5,5 v38 a5,5 0 0 1 -5,5 h-38 a5,5 0 0 1 -5,-5 z"/>
+<rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="68" y="64" width="34" height="28" rx="2" transform="rotate(-6 85 78)"/>
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M74,72 h20 M74,79 h14 M74,86 h18" transform="rotate(-6 85 78)"/>
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M88,100 l3,3 l5,-5 M93,100 l3,3 l5,-5"/>
+<path fill="#F2A08F" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M122,40 l14,-10 M126,54 l16,0 M122,68 l14,10"/></g></svg></span><h4>Photos on WhatsApp</h4><p><b>Easy to send, easy to fake</b>, and it never comes back.</p></div>
+        <div class="item"><span class="who-art"><svg viewBox="0 0 160 130" role="img" aria-label="The whole document leaving a digital locker"><g filter="url(#inkwob)">
+<ellipse fill="#EEF2FE" cx="80" cy="124" rx="60" ry="6"/>
+<path fill="#A9C1F7" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M18,96 v-30 a10,10 0 0 1 10,-10 h40 a10,10 0 0 1 10,10 v30 a6,6 0 0 1 -6,6 h-48 a6,6 0 0 1 -6,-6 z"/>
+<rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="38" y="70" width="20" height="18" rx="3"/><path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M42,70 v-6 a6,6 0 0 1 12,0 v6"/>
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7" d="M82,72 C96,56 104,52 112,50"/><path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M104,44 l9,6 l-10,4"/>
+<rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="112" y="22" width="36" height="48" rx="3"/>
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M118,32 h24 M118,40 h24 M118,48 h18 M118,56 h22"/>
+<circle fill="#F6D365" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="130" cy="94" r="13"/><path fill="none" stroke="#14161B" stroke-width="3" stroke-linecap="round" d="M125,90 q0,-6 5,-6 q6,0 6,5 q0,4 -5,6 v3"/><circle fill="#14161B" cx="131" cy="102" r="1.8"/></g></svg></span><h4>DigiLocker</h4><p>Sends <b>the whole document</b>, with no sense of who has it.</p></div>
+        <div class="item"><span class="who-art"><svg viewBox="0 0 160 130" role="img" aria-label="A stack of photocopies handed over from a bag"><g filter="url(#inkwob)">
+<ellipse fill="#EEF2FE" cx="80" cy="124" rx="60" ry="6"/>
+<rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="34" y="24" width="48" height="60" rx="3" transform="rotate(-10 58 54)"/>
+<rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="40" y="20" width="48" height="60" rx="3" transform="rotate(-3 64 50)"/>
+<rect fill="#F4F6FB" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="46" y="16" width="48" height="60" rx="3" transform="rotate(5 70 46)"/>
+<circle fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="60" cy="34" r="6" transform="rotate(5 70 46)"/><path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M72,30 h16 M72,38 h12 M54,50 h32 M54,58 h26" transform="rotate(5 70 46)"/>
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M40,76 q0,-12 12,-12 h46 q12,0 12,12"/>
+<path fill="#F2A08F" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M24,76 h102 l-8,44 h-86 z"/>
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M120,30 h18 M126,24 l12,6 l-12,6"/></g></svg></span><h4>Photocopies in a bag</h4><p>Handed over at every interview, <b>with no record</b>.</p></div>
+        <div class="item"><span class="who-art"><svg viewBox="0 0 160 130" role="img" aria-label="An employer waiting on a letter to the university"><g filter="url(#inkwob)">
+<ellipse fill="#EEF2FE" cx="80" cy="124" rx="60" ry="6"/>
+<path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M28,94 v-24 h28 v24 z"/><path fill="#F2A08F" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M24,70 l18,-12 l18,12 z"/>
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M36,94 v-14 h12 v14"/>
+<path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7" d="M64,82 C80,96 92,96 104,88"/>
+<rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="70" y="40" width="40" height="28" rx="3"/><path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M70,42 l20,14 l20,-14"/>
+<path fill="#F6D365" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M118,52 h26 M118,112 h26"/>
+<path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M121,52 q0,20 10,30 q-10,10 -10,30 h20 q0,-20 -10,-30 q10,-10 10,-30 z"/>
+<path fill="#F6D365" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M125,104 q6,-8 12,0 v4 h-12 z"/><path fill="none" stroke="#14161B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M131,82 v10"/></g></svg></span><h4>Background checks</h4><p>The offer waits while <b>the university replies</b>.</p></div>
       </div>
     </div>
   </div>
@@ -815,6 +1093,56 @@ body{padding-top:0}
   </div>
 </section>
 
+<!-- SYSTEM -->
+<section class="panel" id="system" data-nav="v1">
+  <div class="wrap">
+    <span class="label center">Design system</span>
+    <p class="statement center">Built for <span class="c-blue">Indian scripts</span> and <span class="c-green">both themes</span>.</p>
+    <div class="row" style="margin-top:96px">
+      <span class="label light">Typeface</span>
+      <div class="body">
+        <p><b>Noto Sans</b> with <b>Noto Sans Devanagari</b>, so Hindi and English share the same weight and rhythm. <b>Noto Sans Mono</b> sets DIDs and reference numbers.</p>
+        <div class="ds-type">
+          <div class="ds-card"><small>Noto Sans</small><div class="ds-aa">Aa</div><div class="ds-w"><span>400</span><b style="font-weight:400">Regular</b><span>500</span><b style="font-weight:500">Medium</b><span>600</span><b style="font-weight:600">Semibold</b><span>700</span><b style="font-weight:700">Bold</b></div></div>
+          <div class="ds-side">
+            <div class="ds-card"><small>Noto Sans Devanagari</small><div class="ds-hi">नमस्ते, नितिन</div></div>
+            <div class="ds-card"><small>Noto Sans Mono</small><div class="ds-mono">did:veritrustx:nithin-7a2q</div></div>
+          </div>
+        </div>
+        <div class="ds-card ds-scale"><div class="ds-tr"><span class="ds-tn">Title<small>20 / 28 · 600</small></span><span class="ds-tx" style="font-size:20px;line-height:28px;font-weight:600">All 3 documents verified</span></div><div class="ds-tr"><span class="ds-tn">Heading<small>16 / 22 · 600</small></span><span class="ds-tx" style="font-size:16px;line-height:22px;font-weight:600">Delhi Traffic Police</span></div><div class="ds-tr"><span class="ds-tn">Body<small>14 / 20 · 400</small></span><span class="ds-tx" style="font-size:14px;line-height:20px;font-weight:400">Access ends on its own after 7 days.</span></div><div class="ds-tr"><span class="ds-tn">Label<small>14 / 20 · 600</small></span><span class="ds-tx" style="font-size:14px;line-height:20px;font-weight:600">Driving Licence</span></div><div class="ds-tr"><span class="ds-tn">Caption<small>12 / 16 · 400</small></span><span class="ds-tx" style="font-size:12px;line-height:16px;font-weight:400">RTO Delhi · 2019</span></div></div>
+      </div>
+    </div>
+    <div class="row">
+      <span class="label light">Colour</span>
+      <div class="body">
+        <p>Five ramps, light to dark. <b>Blue</b> carries the brand, <b>neutral</b> carries most of the screen, and green, amber and red only ever mean a document's status.</p>
+        <div class="ds-ramps">
+        <div class="ds-ramp"><div class="ds-rh"><b>Blue</b><span>Brand, links and the main action</span></div><div class="ds-sws" style="--n:10"><div class="ds-sw" style="background:#EEF4FF;color:#121620"><b>100</b><span>#EEF4FF</span></div><div class="ds-sw" style="background:#D6E4FF;color:#121620"><b>200</b><span>#D6E4FF</span></div><div class="ds-sw" style="background:#ADC8FF;color:#121620"><b>300</b><span>#ADC8FF</span></div><div class="ds-sw" style="background:#7FA8FF;color:#121620"><b>400</b><span>#7FA8FF</span></div><div class="ds-sw" style="background:#4C82F7;color:#FFFFFF"><b>500</b><span>#4C82F7</span></div><div class="ds-sw" style="background:#2563EB;color:#FFFFFF"><b>600</b><span>#2563EB</span></div><div class="ds-sw" style="background:#1D4ED8;color:#FFFFFF"><b>700</b><span>#1D4ED8</span></div><div class="ds-sw" style="background:#1E3FA8;color:#FFFFFF"><b>800</b><span>#1E3FA8</span></div><div class="ds-sw" style="background:#172E7A;color:#FFFFFF"><b>900</b><span>#172E7A</span></div><div class="ds-sw" style="background:#0E1B4D;color:#FFFFFF"><b>1000</b><span>#0E1B4D</span></div></div></div>
+        <div class="ds-ramp"><div class="ds-rh"><b>Neutral</b><span>Text, surfaces and borders</span></div><div class="ds-sws" style="--n:6"><div class="ds-sw" style="background:#FFFFFF;color:#121620"><b>0</b><span>#FFFFFF</span></div><div class="ds-sw" style="background:#F7F8FA;color:#121620"><b>100</b><span>#F7F8FA</span></div><div class="ds-sw" style="background:#F0F2F5;color:#121620"><b>200</b><span>#F0F2F5</span></div><div class="ds-sw" style="background:#E3E7ED;color:#121620"><b>300</b><span>#E3E7ED</span></div><div class="ds-sw" style="background:#C9D0DA;color:#121620"><b>400</b><span>#C9D0DA</span></div><div class="ds-sw" style="background:#8792A3;color:#FFFFFF"><b>500</b><span>#8792A3</span></div><div class="ds-sw" style="background:#626D80;color:#FFFFFF"><b>600</b><span>#626D80</span></div><div class="ds-sw" style="background:#4E586B;color:#FFFFFF"><b>700</b><span>#4E586B</span></div><div class="ds-sw" style="background:#353D4D;color:#FFFFFF"><b>800</b><span>#353D4D</span></div><div class="ds-sw" style="background:#1F2533;color:#FFFFFF"><b>900</b><span>#1F2533</span></div><div class="ds-sw" style="background:#121620;color:#FFFFFF"><b>1000</b><span>#121620</span></div><div class="ds-sw" style="background:#0B0E15;color:#FFFFFF"><b>1100</b><span>#0B0E15</span></div></div></div>
+        <div class="ds-ramp"><div class="ds-rh"><b>Green</b><span>Verified and success</span></div><div class="ds-sws" style="--n:9"><div class="ds-sw" style="background:#E9F8EF;color:#121620"><b>100</b><span>#E9F8EF</span></div><div class="ds-sw" style="background:#C6EED6;color:#121620"><b>200</b><span>#C6EED6</span></div><div class="ds-sw" style="background:#8FDBAE;color:#121620"><b>300</b><span>#8FDBAE</span></div><div class="ds-sw" style="background:#4FC07F;color:#121620"><b>400</b><span>#4FC07F</span></div><div class="ds-sw" style="background:#22A45D;color:#FFFFFF"><b>500</b><span>#22A45D</span></div><div class="ds-sw" style="background:#16874A;color:#FFFFFF"><b>600</b><span>#16874A</span></div><div class="ds-sw" style="background:#11703D;color:#FFFFFF"><b>700</b><span>#11703D</span></div><div class="ds-sw" style="background:#0E5A32;color:#FFFFFF"><b>800</b><span>#0E5A32</span></div><div class="ds-sw" style="background:#0A4426;color:#FFFFFF"><b>900</b><span>#0A4426</span></div></div></div>
+        <div class="ds-ramp"><div class="ds-rh"><b>Amber</b><span>Expiring soon and warnings</span></div><div class="ds-sws" style="--n:9"><div class="ds-sw" style="background:#FFF6E0;color:#121620"><b>100</b><span>#FFF6E0</span></div><div class="ds-sw" style="background:#FFE8B3;color:#121620"><b>200</b><span>#FFE8B3</span></div><div class="ds-sw" style="background:#FDD27A;color:#121620"><b>300</b><span>#FDD27A</span></div><div class="ds-sw" style="background:#F8B53D;color:#121620"><b>400</b><span>#F8B53D</span></div><div class="ds-sw" style="background:#E0930F;color:#121620"><b>500</b><span>#E0930F</span></div><div class="ds-sw" style="background:#B86E00;color:#FFFFFF"><b>600</b><span>#B86E00</span></div><div class="ds-sw" style="background:#965700;color:#FFFFFF"><b>700</b><span>#965700</span></div><div class="ds-sw" style="background:#744300;color:#FFFFFF"><b>800</b><span>#744300</span></div><div class="ds-sw" style="background:#4F2E00;color:#FFFFFF"><b>900</b><span>#4F2E00</span></div></div></div>
+        <div class="ds-ramp"><div class="ds-rh"><b>Red</b><span>Expired, denied and errors</span></div><div class="ds-sws" style="--n:9"><div class="ds-sw" style="background:#FDEEEE;color:#121620"><b>100</b><span>#FDEEEE</span></div><div class="ds-sw" style="background:#FAD4D4;color:#121620"><b>200</b><span>#FAD4D4</span></div><div class="ds-sw" style="background:#F4A7A7;color:#121620"><b>300</b><span>#F4A7A7</span></div><div class="ds-sw" style="background:#EC7373;color:#FFFFFF"><b>400</b><span>#EC7373</span></div><div class="ds-sw" style="background:#E04646;color:#FFFFFF"><b>500</b><span>#E04646</span></div><div class="ds-sw" style="background:#C9302C;color:#FFFFFF"><b>600</b><span>#C9302C</span></div><div class="ds-sw" style="background:#A82420;color:#FFFFFF"><b>700</b><span>#A82420</span></div><div class="ds-sw" style="background:#851B18;color:#FFFFFF"><b>800</b><span>#851B18</span></div><div class="ds-sw" style="background:#5E1210;color:#FFFFFF"><b>900</b><span>#5E1210</span></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <span class="label light">Tokens</span>
+      <div class="body"><p>Two tiers. <b>Primitives</b> are the grades above, like blue 600. <b>Semantic tokens</b> like "surface" or "text subtle" point at them, so dark theme swaps one layer and every screen follows.</p>
+        <div class="ds-toks"><span class="ds-tok"><i style="background:#121620"></i><b>text</b><span>neutral-1000</span></span><span class="ds-tok"><i style="background:#4E586B"></i><b>text subtle</b><span>neutral-700</span></span><span class="ds-tok"><i style="background:#F0F2F5"></i><b>surface sunken</b><span>neutral-200</span></span><span class="ds-tok"><i style="background:#2563EB"></i><b>brand bold</b><span>blue-600</span></span><span class="ds-tok"><i style="background:#1D4ED8"></i><b>link</b><span>blue-700</span></span><span class="ds-tok"><i style="background:#11703D"></i><b>success text</b><span>green-700</span></span><span class="ds-tok"><i style="background:#965700"></i><b>warning text</b><span>amber-700</span></span><span class="ds-tok"><i style="background:#A82420"></i><b>danger text</b><span>red-700</span></span></div>
+      </div>
+    </div>
+    <div class="row">
+      <span class="label light">Rules</span>
+      <div class="g3">
+        <div class="item"><h4>Big and readable</h4><p>Text 16 and up, <b>48 pixel</b> targets, contrast <b>4.5 to 1</b>.</p></div>
+        <div class="item"><h4>One main action</h4><p>A single primary button on <b>every screen</b>.</p></div>
+        <div class="item"><h4>Labels on icons</h4><p>No key action is <b>icon-only</b>, Scan included.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
 <!-- V1 -->
 <section class="panel" id="v1" data-nav="v1">
   <div class="wrap">
@@ -848,6 +1176,31 @@ body{padding-top:0}
   </div>
 </section>
 
+<!-- HOME TOUR -->
+<section class="panel" id="home-tour" data-nav="v1">
+  <div class="wrap">
+    <span class="label center">The new Home</span>
+    <p class="statement center">Show each document <span class="c-blue">the way it looks</span> in your pocket.</p>
+    <div class="tour">
+      <div class="tour-side tour-l"><div class="tc" style="top:23%"><b>ID cards look like the card</b><span>You know your Aadhaar by its colours.</span></div><div class="tc" style="top:57%"><b>Folders come after documents</b><span>Your documents first, folders below.</span></div></div>
+      <figure class="tour-ph"><img src="../assets/cs/veritrustx-wallet/v3/app-home-full.webp" alt="The full Home screen, at phone size" loading="lazy"></figure>
+      <div class="tour-side tour-r"><div class="tc" style="top:11%"><b>Problems rise to the top</b><span>An expired document shows here, with the fix.</span></div><div class="tc" style="top:39%"><b>Certificates look like paper</b><span>A sheet with the issuer's seal.</span></div><div class="tc" style="top:74%"><b>Add straight from an office</b><span>Tap an office to get a document from it.</span></div></div>
+    </div>
+    <div class="tour-more">
+      <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-home-dark.webp" alt="Home in dark theme" loading="lazy"><figcaption>The same screen in dark theme</figcaption></figure>
+      <div class="body">
+        <div class="status-row">
+          <div class="st"><span class="tag t-ok">Verified</span><p>Issuer trusted, document valid</p></div>
+          <div class="st"><span class="tag t-warn">Expiring</span><p>Valid, ends within 30 days</p></div>
+          <div class="st"><span class="tag t-bad">Expired</span><p>No longer valid, with a next step</p></div>
+        </div>
+        <div class="tradeoff"><b>Trade-off.</b> Cards that look like the real thing take more room, so Home shows fewer documents above the fold. Two shelves that scroll sideways keep the page short, and "See all" leads to the full list.</div>
+      </div>
+    </div>
+    <div class="live-cta"><button type="button" class="live-open" data-live="../assets/cs/veritrustx-wallet/prototype/app.html" data-title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Try home live</button><span>The live, interactive version. Sample data, tap anything.</span></div>
+  </div>
+</section>
+
 <!-- DECISIONS -->
 <section id="decisions" data-nav="v1">
   <div class="wrap">
@@ -867,34 +1220,16 @@ body{padding-top:0}
           <div class="tradeoff"><b>Trade-off.</b> The first version folded the PIN into an optional "Make it yours" step. The PIN now <b>approves every share</b>, so app lock became its own required step. Aadhaar stays optional, and the screen says plainly what skipping it costs: offices cannot send documents to this wallet.</div>
         </div>
       </div>
-      <div class="shots c4">
+      <div class="shots steps" style="--per:4">
         <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/ob-lang.webp" alt="Choose your language"><figcaption>Language first, in its own script</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/ob-welcome.webp" alt="Welcome with Keep, Check and Share" loading="lazy"><figcaption>What it does, in three words</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/ob-mobile.webp" alt="Mobile number with no password" loading="lazy"><figcaption>A mobile number, no password</figcaption></figure>
         <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/ob-otp.webp" alt="Code bottom sheet"><figcaption>The code as a sheet, number stays in view</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/ob-aadhaar.webp" alt="Confirm with Aadhaar, or do it later" loading="lazy"><figcaption>Aadhaar, and it can wait</figcaption></figure>
         <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/ob-lock.webp" alt="Lock your wallet"><figcaption>A PIN, with fingerprint as a shortcut</figcaption></figure>
         <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/ob-ready.webp" alt="Wallet ready"><figcaption>Ready, with a summary of what was set up</figcaption></figure>
       </div>
-    </div>
-
-    <div class="decision">
-      <p class="statement sm">Show each document <span class="c-blue">the way it looks</span> in your pocket.</p>
-      <div class="row">
-        <span class="label light">Home</span>
-        <div class="body">
-          <p>People recognise an Aadhaar by its colours before they read a word. So Home splits into two shelves: <b>ID cards as tinted cards</b> that echo the real card, and <b>certificates as paper sheets</b> with the issuer's seal. The row of quick actions is gone; My QR moved to the header, next to search.</p>
-          <p>Status tags show <b>only when something is wrong</b>. An expired income certificate or a licence about to lapse rises to an alert at the top, with the fix on the card itself: <b>Replace</b> or <b>Renew</b>. The Documents tab follows the same rule, and its filters still find every status in one tap.</p>
-          <div class="status-row">
-            <div class="st"><span class="tag t-ok">Verified</span><p>Issuer trusted, document valid</p></div>
-            <div class="st"><span class="tag t-warn">Expiring</span><p>Valid, ends within 30 days</p></div>
-            <div class="st"><span class="tag t-bad">Expired</span><p>No longer valid, with a next step</p></div>
-          </div>
-          <div class="tradeoff"><b>Trade-off.</b> Cards that look like the real thing take more room, so Home shows fewer documents above the fold. Two shelves that scroll sideways keep the page short, and "See all" leads to the full list.</div>
-        </div>
-      </div>
-      <div class="shots c3">
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-home.webp" alt="Home"><figcaption>Home with ID cards and certificates</figcaption></figure>
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-documents.webp" alt="Documents list"><figcaption>Documents, filtered by status in one tap</figcaption></figure>
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-home-dark.webp" alt="Home in dark theme"><figcaption>The same screen in dark theme</figcaption></figure>
-      </div>
+      <div class="live-cta"><button type="button" class="live-open" data-live="../assets/cs/veritrustx-wallet/prototype/onboarding.html" data-title="Onboarding"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Try onboarding live</button><span>The live, interactive version. Sample data, tap anything.</span></div>
     </div>
 
     <div class="decision">
@@ -906,10 +1241,12 @@ body{padding-top:0}
           <p>Under that, an <b>Issued by</b> block says where it came from in plain words: "Sent straight to this wallet by the issuing office", the issue date, and a signature line that reads <b>"Checked on this phone"</b>.</p>
         </div>
       </div>
-      <div class="shots c2" style="max-width:640px;margin-left:auto;margin-right:auto">
+      <div class="shots steps" style="--per:3">
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-documents.webp" alt="Documents list with search and filters" loading="lazy"><figcaption>Find it in Documents, or tap it on Home</figcaption></figure>
         <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-doc-id.webp" alt="Aadhaar detail with card replica"><figcaption>An ID card, number masked</figcaption></figure>
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-doc-degree.webp" alt="Degree detail with certificate replica"><figcaption>A certificate, as it was printed</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-doc-degree-full.webp" alt="Degree detail with certificate replica and where it came from"><figcaption>A certificate, as it was printed</figcaption></figure>
       </div>
+      <div class="live-cta"><button type="button" class="live-open" data-live="../assets/cs/veritrustx-wallet/prototype/app.html#doc" data-title="Document detail"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Try document detail live</button><span>The live, interactive version. Sample data, tap anything.</span></div>
     </div>
 
     <div class="decision">
@@ -922,12 +1259,15 @@ body{padding-top:0}
           <div class="tradeoff"><b>Designed for failure too.</b> A wrong roll number shows "We could not find your record" under the field. A wrong code shows inline, never as a pop-up.</div>
         </div>
       </div>
-      <div class="shots c4">
+      <div class="shots steps" style="--per:3">
         <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/add-category.webp" alt="Choose a category"><figcaption>Categories with examples</figcaption></figure>
         <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/add-issuer.webp" alt="Choose an issuer"><figcaption>Offices you know, first</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/add-details.webp" alt="Your details form with college, name, roll number and department"><figcaption>Only what that issuer needs</figcaption></figure>
         <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/add-otp.webp" alt="Enter the code"><figcaption>The code as a sheet</figcaption></figure>
         <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/add-preview.webp" alt="Check and add"><figcaption>The trust line before you add</figcaption></figure>
+        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/add-done.webp" alt="Added to your wallet" loading="lazy"><figcaption>Added, in its own category</figcaption></figure>
       </div>
+      <div class="live-cta"><button type="button" class="live-open" data-live="../assets/cs/veritrustx-wallet/prototype/app.html#add" data-title="Add a document"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Try adding a document live</button><span>The live, interactive version. Sample data, tap anything.</span></div>
     </div>
 
     <div class="decision">
@@ -939,12 +1279,43 @@ body{padding-top:0}
           <p>An unknown verifier gets an amber warning in plain words. Denying is a real answer too: the confirmation says <b>nothing was shared</b>, and that the verifier will see the person declined.</p>
         </div>
       </div>
-      <div class="shots c4">
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-consent.webp" alt="Consent from a known organisation"><figcaption>A known organisation</figcaption></figure>
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-consent-unknown.webp" alt="Unknown verifier warning"><figcaption>An unknown verifier is flagged</figcaption></figure>
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-shared.webp" alt="Shared confirmation"><figcaption>Shared, with an end date</figcaption></figure>
-        <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-denied.webp" alt="Nothing was shared"><figcaption>Saying no is a calm outcome</figcaption></figure>
+      <span class="fl-k">The flow</span>
+      <div class="fl-map"><svg class="fl-svg" viewBox="0 0 1100 280" role="img" aria-label="Consent flow: the verifier asks, the holder scans their code, known verifiers go straight to the share request and unknown ones are flagged first, then the holder allows and the share ends on its own, or denies and nothing is shared"><defs><marker id="fb-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#0B7A80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="fb-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#A7AFBD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g font-family="Satoshi,'Plus Jakarta Sans',system-ui,sans-serif"><rect x="10" y="50" width="150" height="72" rx="36.0" fill="#0B0E15" stroke="#0B0E15" stroke-width="1.2"/><text x="85.0" y="82.0" text-anchor="middle" font-size="15" font-weight="500" fill="#FFFFFF">Verifier asks</text><text x="85.0" y="102.0" text-anchor="middle" font-size="12.5" fill="rgba(255,255,255,.7)">for a degree</text><rect x="194" y="50" width="150" height="72" rx="14" fill="#FFFFFF" stroke="rgba(11,14,21,.12)" stroke-width="1.2"/><text x="269.0" y="82.0" text-anchor="middle" font-size="15" font-weight="500" fill="#0B0E15">Scan their code</text><text x="269.0" y="102.0" text-anchor="middle" font-size="12.5" fill="#6B7385">or show yours</text><rect x="378" y="50" width="150" height="72" rx="36.0" fill="#E8F4F4" stroke="#0B7A80" stroke-width="2"/><text x="453.0" y="92.0" text-anchor="middle" font-size="15" font-weight="500" fill="#0B0E15">Known verifier?</text><rect x="562" y="50" width="150" height="72" rx="14" fill="#FFFFFF" stroke="#0B7A80" stroke-width="2"/><text x="637.0" y="82.0" text-anchor="middle" font-size="15" font-weight="500" fill="#0B0E15">Share request</text><text x="637.0" y="102.0" text-anchor="middle" font-size="12.5" fill="#6B7385">required items locked</text><rect x="746" y="50" width="150" height="72" rx="36.0" fill="#E8F4F4" stroke="#0B7A80" stroke-width="2"/><text x="821.0" y="92.0" text-anchor="middle" font-size="15" font-weight="500" fill="#0B0E15">Allow?</text><rect x="930" y="50" width="140" height="72" rx="14" fill="#F0F2F5" stroke="#F0F2F5" stroke-width="1.2"/><text x="1000.0" y="82.0" text-anchor="middle" font-size="15" font-weight="500" fill="#0B0E15">Shared</text><text x="1000.0" y="102.0" text-anchor="middle" font-size="12.5" fill="#6B7385">ends on its own</text><rect x="378" y="196" width="150" height="64" rx="14" fill="#FFF6E0" stroke="#E0930F" stroke-width="1.2"/><text x="453.0" y="224.0" text-anchor="middle" font-size="15" font-weight="500" fill="#0B0E15">Flagged in amber</text><text x="453.0" y="244.0" text-anchor="middle" font-size="12.5" fill="#6B7385">check with them first</text><rect x="746" y="196" width="150" height="64" rx="14" fill="#F0F2F5" stroke="#F0F2F5" stroke-width="1.2"/><text x="821.0" y="224.0" text-anchor="middle" font-size="15" font-weight="500" fill="#0B0E15">Nothing shared</text><text x="821.0" y="244.0" text-anchor="middle" font-size="12.5" fill="#6B7385">they see you declined</text><path d="M164,86.0 H188" fill="none" stroke="#A7AFBD" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#fb-c)"/><path d="M348,86.0 H372" fill="none" stroke="#A7AFBD" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#fb-c)"/><path d="M532,86.0 H556" fill="none" stroke="#0B7A80" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#fb-h)"/><path d="M716,86.0 H740" fill="none" stroke="#0B7A80" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#fb-h)"/><path d="M900,86.0 H924" fill="none" stroke="#0B7A80" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#fb-h)"/><path d="M453.0,126 V190" fill="none" stroke="#A7AFBD" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#fb-c)"/><path d="M532,228.0 H637.0 V128" fill="none" stroke="#A7AFBD" stroke-width="1.8" stroke-linejoin="round" stroke-dasharray="4 5" marker-end="url(#fb-c)"/><path d="M821.0,126 V190" fill="none" stroke="#A7AFBD" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#fb-c)"/><text x="535" y="77.0" font-size="13" font-weight="500" fill="#0B7A80">Yes</text><text x="903" y="77.0" font-size="13" font-weight="500" fill="#0B7A80">Yes</text><text x="463.0" y="156" font-size="13" font-weight="500" fill="#8A91A0">No</text><text x="831.0" y="156" font-size="13" font-weight="500" fill="#8A91A0">No</text></g></svg></div>
+      <span class="fl-k">The main path</span>
+      <div class="fl-row" style="--n:3">
+        <figure class="fl-step"><div class="fl-ph"><img src="../assets/cs/veritrustx-wallet/v3/app-scan.webp" alt="Scan their code" loading="lazy"></div><figcaption><b>Scan their code</b><span>Point the camera at the verifier's QR, or type the short code under it.</span></figcaption></figure>
+        <figure class="fl-step"><div class="fl-ph"><img src="../assets/cs/veritrustx-wallet/v3/app-consent.webp" alt="Read it in five seconds" loading="lazy"></div><figcaption><b>Read it in five seconds</b><span>Who is asking and why, whether they are real, and exactly what they see.</span></figcaption></figure>
+        <figure class="fl-step"><div class="fl-ph"><img src="../assets/cs/veritrustx-wallet/v3/app-shared.webp" alt="Shared, with an end date" loading="lazy"></div><figcaption><b>Shared, with an end date</b><span>Access ends on its own after the days they asked for.</span></figcaption></figure>
       </div>
+      <span class="fl-k">The other paths</span>
+      <div class="fl-row fl-alt" style="--n:3">
+        <figure class="fl-step"><div class="fl-ph"><img src="../assets/cs/veritrustx-wallet/v3/app-myqr.webp" alt="Or show your own code" loading="lazy"></div><figcaption><b>Or show your own code</b><span>The verifier scans you instead.</span></figcaption></figure>
+        <figure class="fl-step"><div class="fl-ph"><img src="../assets/cs/veritrustx-wallet/v3/app-consent-unknown.webp" alt="An unknown verifier" loading="lazy"></div><figcaption><b>An unknown verifier</b><span>An amber warning in plain words, before anything goes.</span></figcaption></figure>
+        <figure class="fl-step"><div class="fl-ph"><img src="../assets/cs/veritrustx-wallet/v3/app-denied.webp" alt="Saying no" loading="lazy"></div><figcaption><b>Saying no</b><span>Nothing was shared, and the verifier sees you declined.</span></figcaption></figure>
+      </div>
+      <div class="live-cta"><button type="button" class="live-open" data-live="../assets/cs/veritrustx-wallet/prototype/app.html#consent" data-title="Consent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Try consent live</button><span>The live, interactive version. Sample data, tap anything.</span></div>
+    </div>
+
+    <div class="decision">
+      <p class="statement sm">A roadside check the <span class="c-blue">officer starts</span> and the <span class="c-green">holder approves</span>.</p>
+      <div class="row">
+        <span class="label light">Roadside check</span>
+        <div class="body">
+          <p>A traffic officer asks for the licence, RC and insurance. The officer's own verifier app <b>scans the holder's QR</b>, and the request lands in the wallet as a notification. The holder sees who is asking and <b>exactly which three documents</b>, then allows the share.</p>
+          <p>Both phones then show the check happening, <b>document by document</b>, and end on the same result. Access ends when the check does, and the wallet keeps a record in Activity.</p>
+          <div class="tradeoff"><b>Trade-off.</b> A roadside request hides the optional list, so there is <b>nothing extra to tick by mistake</b>. It also means the holder cannot add a document the officer did not ask for.</div>
+        </div>
+      </div>
+      <span class="fl-k">The flow</span>
+      <div class="fl-map"><svg class="fl-svg" viewBox="0 0 960 300" role="img" aria-label="Roadside check flow: the officer scans the QR, the request arrives, the holder allows or denies, the documents are verified and both phones show the result"><defs><marker id="fa-h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#0B7A80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="fa-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#A7AFBD" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g font-family="Satoshi,'Plus Jakarta Sans',system-ui,sans-serif"><rect x="10" y="70" width="160" height="72" rx="36.0" fill="#0B0E15" stroke="#0B0E15" stroke-width="1.2"/><text x="90.0" y="102.0" text-anchor="middle" font-size="15" font-weight="500" fill="#FFFFFF">Officer scans</text><text x="90.0" y="122.0" text-anchor="middle" font-size="12.5" fill="rgba(255,255,255,.7)">your QR</text><rect x="207" y="70" width="160" height="72" rx="14" fill="#FFFFFF" stroke="rgba(11,14,21,.12)" stroke-width="1.2"/><text x="287.0" y="102.0" text-anchor="middle" font-size="15" font-weight="500" fill="#0B0E15">Request arrives</text><text x="287.0" y="122.0" text-anchor="middle" font-size="12.5" fill="#6B7385">as a notification</text><rect x="404" y="70" width="160" height="72" rx="36.0" fill="#E8F4F4" stroke="#0B7A80" stroke-width="2"/><text x="484.0" y="112.0" text-anchor="middle" font-size="15" font-weight="500" fill="#0B0E15">Allow the share?</text><rect x="601" y="70" width="160" height="72" rx="14" fill="#FFFFFF" stroke="#0B7A80" stroke-width="2"/><text x="681.0" y="102.0" text-anchor="middle" font-size="15" font-weight="500" fill="#0B0E15">Verifying</text><text x="681.0" y="122.0" text-anchor="middle" font-size="12.5" fill="#6B7385">each with its issuer</text><rect x="798" y="70" width="152" height="72" rx="14" fill="#F0F2F5" stroke="#F0F2F5" stroke-width="1.2"/><text x="874.0" y="102.0" text-anchor="middle" font-size="15" font-weight="500" fill="#0B0E15">Same result</text><text x="874.0" y="122.0" text-anchor="middle" font-size="12.5" fill="#6B7385">on both phones</text><rect x="404" y="210" width="160" height="64" rx="14" fill="#F0F2F5" stroke="#F0F2F5" stroke-width="1.2"/><text x="484.0" y="238.0" text-anchor="middle" font-size="15" font-weight="500" fill="#0B0E15">Nothing shared</text><text x="484.0" y="258.0" text-anchor="middle" font-size="12.5" fill="#6B7385">the officer sees you declined</text><line x1="174" y1="106.0" x2="201" y2="106.0" stroke="#A7AFBD" stroke-width="1.8" marker-end="url(#fa-c)"/><line x1="371" y1="106.0" x2="398" y2="106.0" stroke="#A7AFBD" stroke-width="1.8" marker-end="url(#fa-c)"/><line x1="568" y1="106.0" x2="595" y2="106.0" stroke="#0B7A80" stroke-width="1.8" marker-end="url(#fa-h)"/><line x1="765" y1="106.0" x2="792" y2="106.0" stroke="#0B7A80" stroke-width="1.8" marker-end="url(#fa-h)"/><line x1="484.0" y1="146" x2="484.0" y2="204" stroke="#A7AFBD" stroke-width="1.8" marker-end="url(#fa-c)"/><text x="569" y="98.0" font-size="13" font-weight="500" fill="#0B7A80">Yes</text><text x="494.0" y="178" font-size="13" font-weight="500" fill="#8A91A0">No</text></g></svg></div>
+      <span class="fl-k">The screens</span>
+      <div class="fl-row" style="--n:4">
+        <figure class="fl-step"><div class="fl-ph"><img src="../assets/cs/veritrustx-wallet/v3/app-myqr.webp" alt="The officer scans" loading="lazy"><img class="fl-pop" src="../assets/cs/veritrustx-wallet/v3/traffic-push-banner.webp" alt="A notification: Delhi Traffic Police wants 3 documents" loading="lazy"></div><figcaption><b>The officer scans</b><span>His verifier app reads your QR, and the request lands as a notification.</span></figcaption></figure>
+        <figure class="fl-step"><div class="fl-ph"><img src="../assets/cs/veritrustx-wallet/v3/traffic-request.webp" alt="Only what they asked for" loading="lazy"></div><figcaption><b>Only what they asked for</b><span>Licence, RC and insurance, with nothing extra to tick.</span></figcaption></figure>
+        <figure class="fl-step"><div class="fl-ph"><img src="../assets/cs/veritrustx-wallet/v3/traffic-verifying.webp" alt="Checked at the source" loading="lazy"></div><figcaption><b>Checked at the source</b><span>Each document is confirmed with the office that issued it.</span></figcaption></figure>
+        <figure class="fl-step"><div class="fl-ph"><img src="../assets/cs/veritrustx-wallet/v3/traffic-result.webp" alt="One result, both phones" loading="lazy"></div><figcaption><b>One result, both phones</b><span>Access ends the moment the check does.</span></figcaption></figure>
+      </div>
+      <div class="live-cta"><button type="button" class="live-open" data-live="../assets/cs/veritrustx-wallet/prototype/app.html#traffic" data-title="Roadside check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Try the roadside check live</button><span>The live, interactive version. Sample data, tap anything.</span></div>
     </div>
 
     <div class="decision">
@@ -959,132 +1330,15 @@ body{padding-top:0}
         <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-activity.webp" alt="Activity"><figcaption>Activity</figcaption></figure>
         <figure class="shot"><img src="../assets/cs/veritrustx-wallet/v3/app-profile.webp" alt="Profile"><figcaption>Profile</figcaption></figure>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- SYSTEM -->
-<section class="panel" id="system" data-nav="v1">
-  <div class="wrap">
-    <span class="label center">Design system V2</span>
-    <p class="statement center">Built for <span class="c-blue">Indian scripts</span> and <span class="c-green">both themes</span>.</p>
-    <div class="row" style="margin-top:96px">
-      <span class="label light">Tokens</span>
-      <div class="body"><p>Two tiers. <b>Primitives</b> hold raw values like blue 600. <b>Semantic tokens</b> like "surface" or "text muted" point at them, so dark theme swaps one layer and every screen follows.</p></div>
-    </div>
-    <div class="row">
-      <span class="label light">Typeface</span>
-      <div class="body">
-        <p>We moved from Poppins to <b>Noto Sans with Noto Sans Devanagari</b>, so Hindi and English share the same weight and rhythm.</p>
-        <div class="type-sample">
-          <div class="card"><small>Noto Sans</small><div class="big">Namaste, Nithin</div></div>
-          <div class="card"><small>Noto Sans Devanagari</small><div class="big hi">नमस्ते, नितिन</div></div>
-        </div>
-      </div>
-    </div>
-    <div class="row">
-      <span class="label light">Rules</span>
-      <div class="g3">
-        <div class="item"><h4>Big and readable</h4><p>Text 16 and up, <b>48 pixel</b> targets, contrast <b>4.5 to 1</b>.</p></div>
-        <div class="item"><h4>One main action</h4><p>A single primary button on <b>every screen</b>.</p></div>
-        <div class="item"><h4>Labels on icons</h4><p>No key action is <b>icon-only</b>, Scan included.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- WEB -->
-<section id="web" data-nav="web">
-  <div class="wrap">
-    <span class="label center">The web wallet</span>
-    <p class="statement center">The same wallet, on a <span class="c-blue">bigger screen</span>. <span class="c-white">Nothing new to learn.</span></p>
-    <div class="row" style="margin-top:96px">
-      <span class="label light">Why web</span>
-      <div class="body">
-        <p>A lot of real work happens at a desk: a job application on a laptop, a parent sorting admission papers. Once mobile V2 settled, we brought the wallet to the web on <b>the same design system, copy and data</b>. Every flow keeps the mobile steps and words; the web uses the extra room to <b>show more at once</b>.</p>
-        <p>The account menu says it plainly: <b>"Private key stays on your phone. Web shows a linked copy."</b> The sidebar holds four sections, so the web meets the brief's "four at most".</p>
-      </div>
-    </div>
-    <figure class="web-shot web-big">
-      <div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="../assets/cs/veritrustx-wallet/web/web-home.webp" alt="Web dashboard"></div>
-      <figcaption>Dashboard: four summary numbers, needs attention with an action on each row, categories, and recent activity</figcaption>
-    </figure>
-
-    <div class="decision" style="margin-top:150px">
-      <p class="statement sm">Setup that <span class="c-green">explains itself</span> as you go.</p>
-      <div class="row">
-        <span class="label light">Web onboarding</span>
-        <div class="body"><p>A split screen: the form on the right follows the same seven steps, and the left side changes each step to say <b>why we are asking</b>, such as "Verifiers never see it" on the mobile number. Languages become tiles <b>written in their own script</b>.</p></div>
-      </div>
-      <div class="web-grid">
-        <figure class="web-shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="../assets/cs/veritrustx-wallet/web/web-ob-welcome.webp" alt="Web welcome"></div><figcaption>Welcome, with issuers it works with</figcaption></figure>
-        <figure class="web-shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="../assets/cs/veritrustx-wallet/web/web-ob-language.webp" alt="Language tiles"></div><figcaption>Ten languages in their own scripts</figcaption></figure>
-      </div>
-    </div>
-
-    <div class="decision">
-      <p class="statement sm">A list and its details, <span class="c-blue">side by side</span>.</p>
-      <div class="row">
-        <span class="label light">Credentials</span>
-        <div class="body"><p>Documents become a table for comparing by issuer, date and status. Selecting a row opens a detail panel with the card, <b>"Checked with Delhi University today, 9:41 AM. Genuine and unchanged."</b>, Share and PDF, and a <b>"Who stands behind this"</b> row for the issuer chain.</p></div>
-      </div>
-      <figure class="web-shot web-big"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="../assets/cs/veritrustx-wallet/web/web-credentials.webp" alt="Credentials with detail panel"></div><figcaption>Filter chips with counts, and the detail panel always in view</figcaption></figure>
-    </div>
-
-    <div class="decision">
-      <p class="statement sm">Consent with <span class="c-green">real choice</span>, and a <span class="c-coral">stop button</span>.</p>
-      <div class="row">
-        <span class="label light">Share and Activity</span>
-        <div class="body"><p>Required documents are locked; the rest sit under <b>"Optional, your choice"</b>, unticked. The person picks <b>1, 7 or 30 days</b> and sees the end date before Allow. In Activity, an Active shares panel shows days left and a <b>Stop access</b> button on every live share.</p></div>
-      </div>
-      <div class="web-grid">
-        <figure class="web-shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="../assets/cs/veritrustx-wallet/web/web-consent.webp" alt="Web consent"></div><figcaption>Required locked, optional left to the person</figcaption></figure>
-        <figure class="web-shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="../assets/cs/veritrustx-wallet/web/web-activity.webp" alt="Web activity"></div><figcaption>Active shares with Stop access</figcaption></figure>
-        <figure class="web-shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="../assets/cs/veritrustx-wallet/web/web-add-review.webp" alt="Web review and add"></div><figcaption>Add flow with a breadcrumb trail back</figcaption></figure>
-        <figure class="web-shot"><div class="frame"><div class="bar"><i></i><i></i><i></i></div><img src="../assets/cs/veritrustx-wallet/web/web-home-dark.webp" alt="Web dashboard dark"></div><figcaption>One token system, so dark theme just works</figcaption></figure>
-      </div>
+      <div class="live-cta"><button type="button" class="live-open" data-live="../assets/cs/veritrustx-wallet/prototype/app.html#activity" data-title="Activity and Profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Try activity and profile live</button><span>The live, interactive version. Sample data, tap anything.</span></div>
     </div>
   </div>
 </section>
 
 <!-- OUTCOME -->
-<section class="panel" id="outcome" data-nav="outcome">
-  <div class="wrap">
-    <span class="label center">Where it landed</span>
-    <p class="statement center">A complete wallet on <span class="c-blue">phone and web</span>, ready to test with <span class="c-green">real people</span>.</p>
-    <div class="row" style="margin-top:96px">
-      <span class="label light">What changed</span>
-      <div class="body">
-        <p>Every flow in the brief, in light and dark, plus the states most prototypes skip: wrong OTPs, missing records, unknown verifiers, empty searches and expired documents.</p>
-        <ul class="clean">
-          <li>Required setup inputs went from <b>seven to three</b>.</li>
-          <li>Adding a verified document takes <b>four steps</b> plus a code.</li>
-          <li>Sharing is <b>one consent screen</b> with an automatic end date.</li>
-          <li>Phone and web share <b>one design system</b> and one set of words.</li>
-        </ul>
-      </div>
-    </div>
-    <div class="row">
-      <span class="label light">Still to prove</span>
-      <div class="body"><p>Two targets from the brief are <b>not yet tested with users</b>: setup in under two minutes, and consent understood in five seconds. The first usability round will time both.</p></div>
-    </div>
-    <div class="row">
-      <span class="label light">What comes next</span>
-      <div class="body">
-        <ul class="clean">
-          <li>Test with first-time smartphone users, in <b>Hindi and one regional language</b>.</li>
-          <li>Bring the web's <b>Stop access</b> to the mobile document detail.</li>
-          <li>Keep <b>expired documents</b> out of a share by default.</li>
-          <li>Design the <b>offline state</b>, backup and the new phone experience.</li>
-          <li>Fit the web to <b>tablet and small laptop</b> widths.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- LEARNINGS -->
-<section id="learned" data-nav="outcome">
+<section id="learned" data-nav="learned">
   <div class="wrap">
     <span class="label center">What I learned</span>
     <p class="statement center sm">Small steps, <span class="c-blue">optional over required</span>, and words that do the work.</p>
@@ -1092,14 +1346,23 @@ body{padding-top:0}
       <div class="item"><h4>Change one thing at a time</h4><p>An early pass reworked frame, tabs, theme and targets at once and was <b>rolled back the same day</b>.</p></div>
       <div class="item"><h4>Optional beats required</h4><p>Most of what setup asked was useful later, not now. <b>"Skip for now" lost nothing.</b></p></div>
       <div class="item"><h4>Merge tabs that answer the same question</h4><p>Scan and Verify looked different on paper but meant <b>the same thing in the hand</b>.</p></div>
-      <div class="item"><h4>A second screen is a second opinion</h4><p>Laying flows out on the web exposed <b>gaps on mobile</b>, like the missing Stop access.</p></div>
       <div class="item"><h4>Write the copy with the screen</h4><p>"Nothing was shared" and "Checked on this phone" did <b>more for trust than any badge</b>.</p></div>
       <div class="item"><h4>Prototype in the real medium</h4><p>A clickable single-file build meant every decision was <b>tested by tapping</b>, not by looking.</p></div>
+    </div>
+    <div class="row" style="margin-top:96px">
+      <span class="label light">What comes next</span>
+      <div class="body">
+        <ul class="clean">
+          <li>Test with first-time smartphone users, in <b>Hindi and one regional language</b>.</li>
+          <li>Fill in the <b>DID</b> for the holder: typing its 21 characters takes about 11 of the 60 seconds to add a degree.</li>
+          <li>Add <b>Stop access</b> to the document detail, so a share can be ended early.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<footer class="thanks" data-nav="outcome">
+<footer class="thanks" data-nav="learned">
   <div class="wrap ty">
     <span class="ty-p ty-p0"><svg class="ink" viewBox="0 0 220 220" role="img" aria-label="The authority"><g filter="url(#inkwob)"><defs><clipPath id="ty0"><rect x="22" y="34" width="176" height="152"/></clipPath></defs><rect x="22" y="34" width="176" height="152" fill="#FFFFFF"/><g clip-path="url(#ty0)"><path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M42,214 C46,162 72,150 94,144 L94,131 L114,131 L114,144 C136,150 162,162 166,214 Z"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M94,144 q10,9 20,0"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M98,82 q2,-6 6,-6 M108,81 q3,-5 7,-3"/><path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M84,98 C82,120 92,134 106,134 C120,134 127,118 125,98 C124,78 86,78 84,98 Z"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M84,106 c-8,-2 -9,11 0,12"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M95,110 q3,-3 6,0 M110,110 q3,-3 6,0"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M106,112 q-1,7 5,8"/><path fill="#14161B" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M84,114 C83,144 98,156 106,156 C116,156 127,144 125,114 C118,122 112,120 105,122 C98,120 92,122 84,114 Z"/><circle fill="#F2A08F" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="138" cy="170" r="11"/><circle fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="138" cy="170" r="5"/><path fill="#F2A08F" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M132,180 l-5,16 l7,-4 l3,7 l3,-17"/></g><path fill="none" stroke="#14161B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M22,34 L198,35 L197,186 L23,185 Z"/></g></svg></span><span class="ty-p ty-p1"><svg class="ink" viewBox="0 0 220 220" role="img" aria-label="The super admin"><g filter="url(#inkwob)"><defs><clipPath id="ty1"><rect x="22" y="34" width="176" height="152"/></clipPath></defs><rect x="22" y="34" width="176" height="152" fill="#FFFFFF"/><g clip-path="url(#ty1)"><path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M42,214 C46,162 72,150 94,144 L94,131 L114,131 L114,144 C136,150 162,162 166,214 Z"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M94,144 q10,9 20,0"/><path fill="#14161B" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M80,108 C70,92 80,68 98,72 C106,60 128,64 129,80 C140,86 135,104 126,103 C118,92 102,90 92,96 C88,99 86,105 80,108 Z"/><path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M84,98 C82,120 92,134 106,134 C120,134 127,118 125,98 C124,78 86,78 84,98 Z"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M84,106 c-8,-2 -9,11 0,12"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M95,110 q3,-3 6,0 M110,110 q3,-3 6,0"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M106,112 q-1,7 5,8"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M100,124 q5,4 11,-1"/></g><path fill="none" stroke="#14161B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M22,34 L198,35 L197,186 L23,185 Z"/><path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M159.9,187.3 Q179.8,127.9 175.9,65.3 L156.1,62.7 Q160.0,125.3 140.1,184.7 Z"/><ellipse fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="166.9" cy="57.1" rx="10" ry="9"/><g transform="rotate(-28 176 46)"><circle fill="#F6D365" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="168" cy="46" r="11"/><circle fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="168" cy="46" r="3.5"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M179,46 H214 M205,46 v8 M212,46 v6"/></g><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M150,26 l-5,-9 M160,20 l0,-10 M171,22 l5,-9"/></g></svg></span><span class="ty-p ty-p2"><svg class="ink" viewBox="0 0 220 220" role="img" aria-label="The issuer"><g filter="url(#inkwob)"><defs><clipPath id="ty2"><rect x="22" y="34" width="176" height="152"/></clipPath></defs><rect x="22" y="34" width="176" height="152" fill="#FFFFFF"/><g clip-path="url(#ty2)"><path fill="#14161B" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M104,68 C68,66 64,104 70,132 C72,150 62,160 78,166 L130,166 C146,160 136,150 138,132 C144,104 140,66 104,68 Z"/><path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M42,214 C46,162 72,150 94,144 L94,131 L114,131 L114,144 C136,150 162,162 166,214 Z"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M94,144 q10,9 20,0"/><path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M84,98 C82,120 92,134 106,134 C120,134 127,118 125,98 C124,78 86,78 84,98 Z"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M84,106 c-8,-2 -9,11 0,12"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M95,110 q3,-3 6,0 M110,110 q3,-3 6,0"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M106,112 q-1,7 5,8"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M100,124 q5,4 11,-1"/><path fill="#14161B" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M82,103 C79,80 98,70 112,74 C125,77 129,91 126,106 C116,101 107,92 103,85 C98,95 90,101 82,103 Z"/><path fill="#A9C1F7" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M52,158 L148,152 L154,216 L58,220 Z"/><circle fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="104" cy="186" r="6"/></g><path fill="none" stroke="#14161B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M22,34 L198,35 L197,186 L23,185 Z"/></g></svg></span><span class="ty-p ty-p3"><svg class="ink" viewBox="0 0 220 220" role="img" aria-label="The approver"><g filter="url(#inkwob)"><defs><clipPath id="ty3"><rect x="22" y="34" width="176" height="152"/></clipPath></defs><rect x="22" y="34" width="176" height="152" fill="#FFFFFF"/><g clip-path="url(#ty3)"><path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M42,214 C46,162 72,150 94,144 L94,131 L114,131 L114,144 C136,150 162,162 166,214 Z"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M94,144 q10,9 20,0"/><circle fill="#14161B" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="108" cy="68" r="11"/><path fill="#14161B" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M82,104 C78,78 124,70 127,100 C116,92 98,90 82,104 Z"/><path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M84,98 C82,120 92,134 106,134 C120,134 127,118 125,98 C124,78 86,78 84,98 Z"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M84,106 c-8,-2 -9,11 0,12"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M95,110 q3,-3 6,0 M110,110 q3,-3 6,0"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M106,112 q-1,7 5,8"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M100,124 q5,4 11,-1"/></g><path fill="none" stroke="#14161B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M22,34 L198,35 L197,186 L23,185 Z"/><path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M161.9,187.7 Q184.7,126.8 183.9,61.7 L164.1,58.3 Q165.0,123.3 142.1,184.3 Z"/><ellipse fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="175.2" cy="53.1" rx="10" ry="9"/><circle fill="#14161B" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="176" cy="20" r="7"/><path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M172,26 h8 l2,16 h-12 Z"/><rect fill="#F2A08F" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="160" y="42" width="32" height="12" rx="3"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M150,64 l-8,6 M176,64 v10 M200,64 l7,7"/></g></svg></span><span class="ty-p ty-p4"><svg class="ink" viewBox="0 0 220 220" role="img" aria-label="The student"><g filter="url(#inkwob)"><defs><clipPath id="ty4"><rect x="22" y="34" width="176" height="152"/></clipPath></defs><rect x="22" y="34" width="176" height="152" fill="#FFFFFF"/><g clip-path="url(#ty4)"><path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M42,214 C46,162 72,150 94,144 L94,131 L114,131 L114,144 C136,150 162,162 166,214 Z"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M94,144 q10,9 20,0"/><path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M84,98 C82,120 92,134 106,134 C120,134 127,118 125,98 C124,78 86,78 84,98 Z"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M84,106 c-8,-2 -9,11 0,12"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M95,110 q3,-3 6,0 M110,110 q3,-3 6,0"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M106,112 q-1,7 5,8"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M100,124 q5,4 11,-1"/><path fill="#14161B" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M81,94 C80,80 126,80 127,94 C114,90 94,90 81,94 Z"/><path fill="#14161B" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M64,80 L106,64 L146,80 L104,94 Z"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M106,79 C124,80 134,86 134,100"/><path fill="#F6D365" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M130,100 l8,0 l-2,12 l-4,0 Z"/><path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M153.9,187.0 Q142.0,169.0 149.9,149.0 L130.1,151.0 Q122.1,171.1 134.1,189.0 Z"/><ellipse fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="139.3" cy="143.0" rx="10" ry="9"/><g transform="rotate(10 150 120)"><rect fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="128" y="88" width="40" height="66" rx="8"/><rect fill="#A6DDBB" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" x="134" y="100" width="28" height="18" rx="3"/><path fill="none" stroke="#14161B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M136,128 h22 M136,136 h14"/></g></g><path fill="none" stroke="#14161B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M22,34 L198,35 L197,186 L23,185 Z"/></g></svg></span><span class="ty-p ty-p5"><svg class="ink" viewBox="0 0 220 220" role="img" aria-label="The verifier"><g filter="url(#inkwob)"><defs><clipPath id="ty5"><rect x="22" y="34" width="176" height="152"/></clipPath></defs><rect x="22" y="34" width="176" height="152" fill="#FFFFFF"/><g clip-path="url(#ty5)"><path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M42,214 C46,162 72,150 94,144 L94,131 L114,131 L114,144 C136,150 162,162 166,214 Z"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M94,144 q10,9 20,0"/><path fill="#14161B" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M78,106 C68,90 78,66 96,70 C104,58 126,62 127,78 C138,84 133,102 124,101 C116,90 100,88 90,94 C86,97 84,103 78,106 Z"/><path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M84,98 C82,120 92,134 106,134 C120,134 127,118 125,98 C124,78 86,78 84,98 Z"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M84,106 c-8,-2 -9,11 0,12"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M95,110 q3,-3 6,0 M110,110 q3,-3 6,0"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M106,112 q-1,7 5,8"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M100,124 q5,4 11,-1"/><circle fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="98" cy="110" r="7"/><circle fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="114" cy="110" r="7"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M105,109 h2 M91,109 l-6,-2"/></g><path fill="none" stroke="#14161B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M22,34 L198,35 L197,186 L23,185 Z"/><path fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M154.2,191.8 Q188.4,169.5 198.2,129.8 L181.8,118.2 Q172.1,157.9 137.8,180.2 Z"/><ellipse fill="#FFFFFF" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="194.1" cy="118.3" rx="10" ry="9"/><path fill="none" stroke="#14161B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M196,118 L212,140"/><circle fill="#A9C1F7" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="184" cy="102" r="20" fill-opacity="1"/><path fill="#FFFFFF" stroke="#14161B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M174,96 q4,-8 12,-8"/><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M168,70 l-4,-8 M184,66 v-9 M200,72 l5,-7"/></g></svg></span>
     <span class="ty-d ty-d1"><svg class="ink ty-spark" viewBox="0 0 60 60" role="img" aria-label=""><g filter="url(#inkwob)"><path fill="#F6D365" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M30,6 L36,24 L54,30 L36,36 L30,54 L24,36 L6,30 L24,24 Z"/></g></svg></span><span class="ty-d ty-d2"><svg class="ink ty-spark" viewBox="0 0 60 60" role="img" aria-label=""><g filter="url(#inkwob)"><path fill="#A9C1F7" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M30,10 L34,26 L50,30 L34,34 L30,50 L26,34 L10,30 L26,26 Z"/></g></svg></span><span class="ty-d ty-d3"><svg class="ink ty-heart" viewBox="0 0 80 80" role="img" aria-label=""><g filter="url(#inkwob)"><path fill="#F2A08F" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M40,68 C10,48 8,24 24,18 C33,15 38,22 40,28 C42,22 47,15 56,18 C72,24 70,48 40,68 Z"/></g></svg></span><span class="ty-d ty-d4"><svg class="ink ty-swirl" viewBox="0 0 110 60" role="img" aria-label=""><g filter="url(#inkwob)"><path fill="none" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M10,40 C30,10 60,10 60,34 C60,52 36,52 40,36 C44,20 80,22 96,40"/></g></svg></span><span class="ty-d ty-d5"><svg class="ink ty-check" viewBox="0 0 60 60" role="img" aria-label=""><g filter="url(#inkwob)"><circle fill="#A6DDBB" stroke="#14161B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" cx="30" cy="30" r="22"/><path fill="none" stroke="#14161B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M19,30 l8,8 l15,-17"/></g></svg></span>
@@ -1126,6 +1389,26 @@ body{padding-top:0}
     });
   }
   addEventListener('scroll', tick, {passive: true}); addEventListener('resize', tick); tick();
+})();
+</script>
+<div class="live phone" id="live" hidden>
+  <div class="live-box" role="dialog" aria-modal="true" aria-labelledby="liveTitle">
+    <div class="live-head"><span class="live-dot"></span><b id="liveTitle">Live prototype</b><span class="live-sub">Sample data. Tap anything.</span>
+      <a class="live-ext" target="_blank" rel="noopener">Open in a new tab</a><button type="button" class="live-x" aria-label="Close">Close</button></div>
+    <div class="live-view"><iframe title="VeriTrustX Wallet prototype"></iframe></div>
+  </div>
+</div>
+<script>
+(function(){
+  var L = document.getElementById('live'), f = L.querySelector('iframe'), last = null;
+  function open(src, title){ last = document.activeElement; L.hidden = false; document.body.style.overflow = 'hidden';
+    document.getElementById('liveTitle').textContent = title || 'Live prototype'; L.querySelector('.live-ext').href = src;
+    f.src = src; L.querySelector('.live-x').focus(); }
+  function close(){ L.hidden = true; f.src = 'about:blank'; document.body.style.overflow = ''; if(last) last.focus(); }
+  document.querySelectorAll('[data-live]').forEach(function(b){ b.addEventListener('click', function(){ open(b.getAttribute('data-live'), b.getAttribute('data-title')); }); });
+  L.querySelector('.live-x').addEventListener('click', close);
+  L.addEventListener('click', function(e){ if(e.target === L) close(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !L.hidden) close(); });
 })();
 </script>
 </body>

@@ -960,17 +960,19 @@ function boot() {
   let h = '';
   for (let i = 0; i < 30; i++) h += `<i style="flex:${1 + (Math.random() * 3 | 0)}"></i><span style="flex:${1 + (Math.random() * 2 | 0)}"></span>`;
   bars.innerHTML = h;
-  const pct = $('#bootPct'), t0 = performance.now(), dur = reduce ? 200 : 1900;
+  const pct = $('#bootPct'), t0 = performance.now(), dur = reduce ? 200 : 1400;
   (function step(now) {
     const p = Math.min((now - t0) / dur, 1);
     pct.textContent = String(Math.round((1 - Math.pow(1 - p, 3)) * 100)).padStart(3, '0');
     if (p < 1) return requestAnimationFrame(step);
     $('#bootPass').classList.add('scanned');
     const st = $('#bootStatus'); st.textContent = '✓ BOARDING APPROVED'; st.classList.add('ok');
-    $('#bootChoice').classList.add('show');
+    // no choice to make: board on its own a moment after the scan, sound on unless turned off before
+    setTimeout(() => finish(soundPref === 'off' ? 'silent' : 'sound', true), reduce ? 0 : 350);
   })(t0);
 
   const finish = (choice, animate) => {
+    if (left) return; left = true;
     try { localStorage.setItem('nt-board', choice); } catch (e) {}
     const withSound = choice === 'sound';
     setSound(withSound, animate);
@@ -985,6 +987,7 @@ function boot() {
         flapTo($$('.rw-title .flapword')[1], 'UMMIREDDYGARI', { step: 45, delay: 260, vol: 2.2 });
       };
       flapName();
+      setTimeout(() => RW.takeoff && RW.takeoff(), 1200);
       // before the first click the browser keeps the flaps silent, so flip the name again, with sound, on that click
       if (!Sound.unlocked) Sound.ready().then(() => { if (Sound.on && scrollY < innerHeight * .5) flapName(); });
       $('.hud-logo').focus({ preventScroll: true });
@@ -992,19 +995,13 @@ function boot() {
     };
     if (!animate || !hasGSAP || reduce) return done();
     gsap.timeline({ onComplete: done })
-      .to('#bootChoice', { autoAlpha: 0, y: 20, duration: .3 })
-      .to('.bp-left', { xPercent: -140, rotate: -14, y: 60, duration: 1, ease: 'expo.in' }, '<.1')
-      .to('.bp-right', { xPercent: 260, rotate: 18, y: -40, duration: 1, ease: 'expo.in' }, '<')
+      .to('.bp-left', { xPercent: -140, rotate: -14, y: 60, duration: .8, ease: 'expo.in' })
+      .to('.bp-right', { xPercent: 260, rotate: 18, y: -40, duration: .8, ease: 'expo.in' }, '<')
       .to('#boot', { autoAlpha: 0, duration: .5 }, '-=.25');
   };
-  const btns = $$('#bootChoice [data-board]');
-  const keys = e => {
-    if (e.key === 'Escape') { e.preventDefault(); finish(soundPref === 'off' ? 'silent' : 'sound', false); }
-    if (e.key === 'Tab') { const i = btns.indexOf(document.activeElement); e.preventDefault(); btns[(i + (e.shiftKey ? -1 : 1) + btns.length) % btns.length].focus(); }
-  };
+  let left = false;
+  const keys = e => { if (e.key === 'Escape' && !left) { e.preventDefault(); finish(soundPref === 'off' ? 'silent' : 'sound', false); } };
   addEventListener('keydown', keys, true);
-  btns.forEach(b => b.addEventListener('click', () => finish(b.dataset.board, true)));
-  btns[0].focus({ preventScroll: true });
   // returning visitors skip the scan; sound stays on unless they turned it off, and starts on their first click
   let saved = null; try { saved = localStorage.getItem('nt-board'); } catch (e) {}
   if (saved) setTimeout(() => finish(soundPref === 'off' ? 'silent' : 'sound', false), 0);
@@ -1037,18 +1034,14 @@ function setupScroll() {
     RW.climb = Math.pow(smooth(.465, 1, p), 2) * 700;
     RW.tBank = smooth(.7, .95, p) * -.08;
     RW.fog = smooth(.8, .86, p) * (1 - smooth(.89, .95, p)) * .55;
-    phase.textContent = p < .004 ? 'READY' : p < .33 ? 'ROLLING' : p < .4 ? 'V1' : p < .465 ? 'ROTATE' : p < .62 ? 'LIFTOFF' : p < .8 ? 'CLIMBING' : p < .92 ? 'IN CLOUDS' : 'AIRBORNE';
-    showCall(p > .33 && p < .39 ? 'V1' : p > .40 && p < .46 ? 'ROTATE' : p > .52 && p < .6 ? 'LIFTOFF' : p > .66 && p < .74 ? 'AIRBORNE' : '');
-    if (hasGSAP) {
-      gsap.set(title, { y: -p * innerHeight * .5, scale: 1 - p * .25, opacity: 1 - smooth(.12, .4, p), filter: `blur(${smooth(.15, .4, p) * 8}px)` });
-    } else {
-      title.style.transform = `translate3d(0,${-p * innerHeight * .5}px,0) scale(${1 - p * .25})`;
-      title.style.opacity = String(1 - smooth(.12, .4, p));
-    }
+    throttle.style.transform = `scaleX(${p})`;
     HUD.heroP = p; HUD.update();
     document.body.classList.toggle('alt-on', p < .995);
   };
   RW.onFlight = flyTo;
+  // the take-off plays on its own in the background once the visitor has boarded
+  RW.takeoff = () => { if (!reduce) RW.target = 1; };
+  phase.textContent = '';
   // engine note follows the throttle while the runway is on screen
   let engT = 0;
   RW.onTick = (dt) => {
@@ -1059,15 +1052,6 @@ function setupScroll() {
 
   if (!hasGSAP) {
     $$('.route-pin, .bag-pin, .pp-pin').forEach(p => p.style.height = 'auto');
-    const rw = $('.runway'), pin = $('.runway-pin');
-    rw.style.height = mobile() ? '200vh' : '240vh';
-    pin.style.position = 'sticky'; pin.style.top = '0';
-    const onScroll = () => {
-      const span = Math.max(1, rw.offsetHeight - innerHeight);
-      applyRunway(clamp(-rw.getBoundingClientRect().top / span));
-    };
-    addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
     return;
   }
   gsap.registerPlugin(ScrollTrigger);
@@ -1088,23 +1072,6 @@ function setupScroll() {
   }));
 
   /* ---- 01 runway take-off ---- */
-  const rwST = ScrollTrigger.create({
-    trigger: '.runway', pin: '.runway-pin', start: 'top top', end: () => `+=${mobile() ? 130 : 180}%`, scrub: true,
-    onUpdate: (s) => applyRunway(s.progress)
-  });
-  RW.target = rwST.progress; RW.snap = true;
-  // if the visitor scrolls past the runway before the aircraft has climbed out,
-  // hold the page at the end of the runway section until it has (a few seconds at most)
-  if (lenis) {
-    let lastY = lenis.scroll;
-    gsap.ticker.add(() => {
-      const y = lenis.scroll, end = rwST.end;
-      // only ordinary scrolling across the end is held; big jumps (End key, scrollbar, links) go through
-      if (lastY <= end + 2 && y > end + 2 && y - lastY < innerHeight * .6 && RW.fp < .97 && performance.now() > RW.skipUntil) lenis.scrollTo(end, { immediate: true, force: true });
-      lastY = lenis.scroll;
-    });
-  }
-
   /* ---- 04 route ---- */
   ScrollTrigger.create({ trigger: '.route', pin: '.route-pin', start: 'top top', end: () => `+=${mobile() ? 160 : 320}%`, scrub: .6, onUpdate: s => updateRoute(s.progress) });
 
