@@ -2,7 +2,7 @@
    more: true  = listed on All projects only
    side: true  = smaller project, listed on All projects and in the Lounge */
 window.NT_FLIGHTS = [
-  { id: 'veritrustx-ti-portal', no: 'NV-707', title: 'Issuer Platform', sub: 'A portal where universities get accredited, issue signed credentials and revoke them, in plain words.', op: 'VeriTrustX', gate: 'D7', year: '2026', status: 'PROTOTYPED', st: 'st-blue', kpi: '4 steps', kpiL: 'from setup code to accredited' },
+  { id: 'veritrustx-verifier', no: 'NV-707', title: 'Verifier Portal', sub: 'A portal where an employer asks a candidate to prove one fact, like a CGPA, and gets a yes or no without holding the document.', op: 'VeriTrustX', gate: 'D7', year: '2026', status: 'PROTOTYPED', st: 'st-blue', kpi: '1 condition', kpiL: 'per request, not a document' },
   { id: 'veritrustx-wallet', no: 'NV-708', title: 'User Wallet', sub: 'A mobile wallet to keep verified degrees and IDs, and share proof in a few taps.', op: 'VeriTrustX', gate: 'D7B', year: '2026', status: 'PROTOTYPED', st: 'st-blue', kpi: '7 to 3', kpiL: 'inputs before the wallet opens' },
   { id: 'admesh-advert-formats', page: 'admesh-ad-formats-story-v2', no: 'NV-203', title: 'Admesh Ad Formats', sub: 'Research and a format system for ads that live inside AI-assistant answers.', op: 'Admesh AI', gate: 'D2B', year: '2026', status: 'DEPLOYED', st: 'st-blue', kpi: '3', kpiL: 'families of AI-native ad formats' },
   { id: 'admesh-design-system', more: true, no: 'NV-202', title: 'Admesh Design System', sub: 'Atomic design system with tokens, core UI, and AI-chat components for an ad platform.', op: 'Admesh AI', gate: 'D2', year: '2026', status: 'ON TIME', st: 'st-green', kpi: 'Atomic', kpiL: 'tokens → components → pages' },

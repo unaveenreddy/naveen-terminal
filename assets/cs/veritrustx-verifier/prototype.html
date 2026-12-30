@@ -1,0 +1,1712 @@
+<title>Verifier Portal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Check Design System tokens, copied verbatim from 'Check Design System.html' (:root).
+   Only addition: --color-hover, which the source's app-shell CSS uses but never defines. */
+:root {
+  /* =========================================
+     CHECK DESIGN SYSTEM — Design Tokens
+     VeriTrustX components on VeriTrustX v1 foundations
+     ========================================= */
+
+  /* ---------- Typography (VeriTrustX: Poppins 400/500/600 only) ---------- */
+  --font-display: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+
+  /* Type scale: body 16 min, heading 22, meta 13 */
+  --text-xs: 0.75rem;    /* 12px  labels, captions */
+  --text-sm: 0.8125rem;  /* 13px  meta only, never body */
+  --text-base: 1rem;     /* 16px  body min */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.375rem;   /* 22px  greetings, titles */
+  --text-2xl: 1.75rem;   /* 28px */
+  --text-3xl: 2.125rem;  /* 34px */
+  --text-4xl: 2.5rem;    /* 40px */
+  --text-5xl: 3rem;      /* 48px */
+  --text-6xl: 3.5rem;    /* 56px */
+
+  --text-fluid-sm: clamp(0.8125rem, 0.4vw + 0.72rem, 1rem);
+  --text-fluid-base: clamp(1rem, 0.5vw + 0.88rem, 1.125rem);
+  --text-fluid-lg: clamp(1.125rem, 0.8vw + 0.95rem, 1.375rem);
+  --text-fluid-xl: clamp(1.375rem, 1.2vw + 1rem, 1.75rem);
+  --text-fluid-2xl: clamp(1.75rem, 1.6vw + 1.2rem, 2.5rem);
+  --text-fluid-hero: clamp(2.125rem, 3vw + 1rem, 3.5rem);
+
+  --leading-none: 1;
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;   /* Hindi / long scripts */
+
+  --tracking-tight: -0.01em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.02em;
+  --tracking-wider: 0.05em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 600;       /* VeriTrustX ships no 700 */
+
+  /* ---------- Colors ---------- */
+
+  /* Brand — VeriTrustX blue */
+  --color-primary: #2563EB;
+  --color-primary-hover: #1D4ED8;
+  --color-primary-active: #172E7A;
+  --color-primary-subtle: #EEF4FF;
+  --color-primary-border: #C7D8FE;
+  --color-primary-text: #1D4ED8;
+
+  /* Brand support */
+  --color-navy: #0A1735;
+  --color-navy-2: #10224C;
+  --color-gold: #B9975B;    /* sparing */
+
+  /* Neutrals — blue-tinted */
+  --color-white: #FFFFFF;
+  --color-bg: #FBFCFE;
+  --color-surface: #F5F7FB;
+  --color-elevated: #FFFFFF;
+  --color-border: #E2E8F2;
+  --color-border-light: #EDF1F7;
+  --color-muted: #5F6E8E;      /* v1 faint #6E7D9C darkened to pass AA */
+  --color-text-secondary: #4B5876;
+  --color-text-primary: #0B152B;
+  --color-near-black: #0A1735;
+
+  /* Semantic — fixed status meanings */
+  --color-success: #16A34A;        /* Verified */
+  --color-success-subtle: #EAF9F0;
+  --color-success-border: #BBEBCD;
+  --color-warning: #B45309;        /* Expiring */
+  --color-warning-subtle: #FFF7E6;
+  --color-warning-border: #F8D9A6;
+  --color-error: #DC2626;          /* Expired / Revoked */
+  --color-error-hover: #B91C1C;
+  --color-error-subtle: #FEF2F2;
+  --color-error-border: #FECACA;
+  --color-info: #2563EB;
+  --color-info-subtle: #EEF4FF;
+  --color-info-border: #C7D8FE;
+  --color-neutral: #64748B;        /* Unverified */
+  --color-neutral-subtle: #F1F5F9;
+
+  /* Chart palette */
+  --chart-1: #2563EB;
+  --chart-2: #0A1735;
+  --chart-3: #16A34A;
+  --chart-4: #B9975B;
+  --chart-5: #8B5CF6;
+  --chart-6: #DC2626;
+  --chart-7: #B45309;
+  --chart-8: #06B6D4;
+  --chart-9: #64748B;
+  --chart-10: #93B4FA;
+  --chart-grid: #EDF1F7;
+  --chart-text: #6E7D9C;
+
+  --color-overlay: rgba(10, 23, 53, 0.45);
+
+  /* ---------- Spacing (4px base; 16px screen padding) ---------- */
+  --space-0: 0;
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-7: 2rem;     /* 32px */
+  --space-8: 2.5rem;   /* 40px */
+  --space-9: 3rem;     /* 48px */
+  --space-10: 4rem;    /* 64px */
+  --space-11: 5rem;    /* 80px */
+  --space-12: 6rem;    /* 96px */
+  --tap: 48px;         /* min touch target */
+
+  /* Breakpoints / containers: 390 mobile, 768 tablet, 1024+ desktop */
+  --container-sm: 390px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+
+  /* ---------- Border Radius (VeriTrustX 12 / 16 / 20 / pill) ---------- */
+  --radius-none: 0;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 99px;
+
+  /* ---------- Shadows (navy-tinted) ---------- */
+  --shadow-xs: 0 1px 2px rgba(11, 21, 43, 0.05);
+  --shadow-sm: 0 2px 6px rgba(11, 21, 43, 0.06), 0 1px 2px rgba(11, 21, 43, 0.04);
+  --shadow-md: 0 12px 36px rgba(11, 21, 43, 0.10), 0 2px 8px rgba(11, 21, 43, 0.06);
+  --shadow-lg: 0 24px 70px rgba(11, 21, 43, 0.14), 0 4px 16px rgba(11, 21, 43, 0.08);
+  --shadow-xl: 0 32px 80px rgba(11, 21, 43, 0.16), 0 6px 20px rgba(11, 21, 43, 0.08);
+  --shadow-2xl: 0 40px 100px rgba(11, 21, 43, 0.20);
+
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+
+  /* Added: referenced by .shell-* hover states in the source but undefined there */
+  --color-hover: var(--color-surface);
+}
+
+/* RTAO portal: shared styles built on Check DS tokens (tokens.css) */
+[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;font-family:var(--font-body);font-size:var(--text-base);line-height:var(--leading-normal);color:var(--color-text-primary);background:var(--color-bg);-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+/* Split layout: illustration side + content side */
+.wrap{min-height:100vh;display:grid;grid-template-columns:minmax(360px,44%) 1fr;background:var(--color-primary-subtle)}
+.ob-side{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:var(--space-7) var(--space-8);background:var(--color-primary-subtle)}
+.ob-brand{display:flex;align-items:center;gap:var(--space-2);color:var(--color-near-black)}
+.ob-mark{width:30px;height:32px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ob-name{font-size:var(--text-sm);font-weight:var(--weight-semibold);line-height:1.15}
+.ob-name small{display:block;font-size:var(--text-xs);font-weight:var(--weight-regular);color:var(--color-muted)}
+.ob-art{margin-top:auto;display:flex;justify-content:center;padding:var(--space-6) 0 var(--space-7)}
+.ob-art svg{width:100%;max-width:420px;max-height:52vh;height:auto}
+.ob-copy{max-width:420px;margin:0 auto auto;text-align:center}
+.ob-copy h2{font-size:var(--text-xl);line-height:var(--leading-tight);font-weight:var(--weight-semibold);color:var(--color-near-black);margin:0 0 var(--space-2)}
+.ob-copy p{font-size:var(--text-base);color:var(--color-text-secondary);margin:0}
+.ob-main{display:flex;justify-content:center;padding:var(--space-9) var(--space-8);background:var(--color-elevated);border-left:1px solid var(--color-primary-border)}
+.ob-inner{width:100%;max-width:560px}
+@media (max-width:960px){.wrap{grid-template-columns:1fr}.ob-side{position:static;height:auto;padding:var(--space-4) var(--space-4);border-right:none;border-bottom:1px solid var(--color-primary-border)}.ob-art,.ob-copy{display:none}.ob-main{padding:var(--space-6) var(--space-4);border-left:none}}
+/* Stepper (Check DS 59, labels under circles for 4 steps) */
+.stepper{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:var(--space-6);padding-bottom:var(--space-6);border-bottom:1px solid var(--color-border-light)}
+.stepper-step{display:flex;flex-direction:column;align-items:center;gap:var(--space-2);font-size:var(--text-xs);font-weight:var(--weight-medium);color:var(--color-muted);flex:0 0 auto;width:88px;text-align:center}
+.stepper-circle{width:32px;height:32px;border-radius:var(--radius-full);display:flex;align-items:center;justify-content:center;font-size:var(--text-sm);font-weight:var(--weight-semibold);border:2px solid var(--color-border);color:var(--color-muted);background:var(--color-elevated)}
+.stepper-step.active{color:var(--color-text-primary)}
+.stepper-step.active .stepper-circle{background:var(--color-primary);border-color:var(--color-primary);color:#fff}
+.stepper-step.completed{color:var(--color-text-primary)}
+.stepper-step.completed .stepper-circle{background:var(--color-success);border-color:var(--color-success);color:#fff}
+.stepper-line{flex:1;height:1px;background:var(--color-border);margin-top:16px}
+.overline{font-size:var(--text-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-primary);margin:0 0 var(--space-1)}
+h1{font-size:var(--text-xl);line-height:var(--leading-tight);font-weight:var(--weight-semibold);color:var(--color-near-black);margin:0 0 var(--space-2)}
+.lead{font-size:var(--text-sm);color:var(--color-text-secondary);margin:0 0 var(--space-6)}
+.field{margin-bottom:var(--space-5)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
+.label{display:block;font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--color-text-secondary);margin-bottom:6px}
+.input{width:100%;height:40px;padding:var(--space-2) var(--space-3);font:inherit;font-size:14px;color:var(--color-near-black);background:var(--color-elevated);border:1px solid var(--color-border);border-radius:var(--radius-md);outline:none;transition:all var(--transition-fast)}
+.input::placeholder{color:var(--color-muted)}
+.input:hover{border-color:var(--color-text-secondary)}
+.input:focus{border-color:var(--color-primary);box-shadow:0 0 0 3px var(--color-primary-subtle)}
+.input.input-error{border-color:var(--color-error)}
+.input.input-error:focus{box-shadow:0 0 0 3px rgba(220,38,38,.12)}
+.mono{font-family:var(--font-mono);letter-spacing:.04em}
+.mono::placeholder{font-family:var(--font-body);letter-spacing:0}
+.hint{font-size:var(--text-xs);color:var(--color-muted);margin-top:var(--space-1)}
+.err{display:none;align-items:center;gap:var(--space-1);font-size:var(--text-xs);color:var(--color-error);margin-top:var(--space-1)}
+.field.has-error .err{display:flex}
+.field.has-error .hint{display:none}
+.pw{position:relative}
+.pw .input{padding-right:44px}
+.pw-toggle{position:absolute;right:4px;top:4px;width:32px;height:32px;border:none;background:none;border-radius:var(--radius-sm);color:var(--color-muted);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pw-toggle:hover{background:var(--color-surface);color:var(--color-text-primary)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);font-family:var(--font-body);font-weight:var(--weight-medium);font-size:var(--text-sm);height:40px;padding:0 var(--space-4);border:1px solid var(--color-primary);border-radius:var(--radius-md);background:var(--color-primary);color:#fff;cursor:pointer;width:auto;transition:all var(--transition-fast);margin-top:0;white-space:nowrap}
+.btn:hover:not(:disabled){background:var(--color-primary-hover);border-color:var(--color-primary-hover)}
+.btn:active:not(:disabled){background:var(--color-primary-active)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.foot{font-size:var(--text-xs);color:var(--color-muted);text-align:center;margin-top:var(--space-4)}
+@media (max-width:640px){.row{grid-template-columns:1fr;gap:0}.stepper-step{width:64px}}
+.section-title{font-size:var(--text-base);font-weight:var(--weight-semibold);color:var(--color-near-black);margin:var(--space-7) 0 var(--space-4);padding-top:var(--space-6);border-top:1px solid var(--color-border-light)}
+.section-title:first-of-type{margin-top:0;padding-top:0;border-top:none}
+.select{width:100%;height:40px;padding:var(--space-2) var(--space-7) var(--space-2) var(--space-3);font:inherit;font-size:14px;color:var(--color-near-black);background:var(--color-elevated) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%235F6E8E' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat right 12px center/14px;border:1px solid var(--color-border);border-radius:var(--radius-md);appearance:none;cursor:pointer;outline:none;transition:all var(--transition-fast)}
+.select:hover:not(:disabled){border-color:var(--color-text-secondary)}
+.select:focus{border-color:var(--color-primary);box-shadow:0 0 0 3px var(--color-primary-subtle)}
+.select:disabled{background-color:var(--color-surface);color:var(--color-muted);cursor:not-allowed}
+.select.input-error{border-color:var(--color-error)}
+.select:invalid{color:var(--color-muted)}
+.other{margin-top:var(--space-2)}
+.other[hidden]{display:none}
+.actions{display:flex;justify-content:flex-end;gap:var(--space-3);margin-top:var(--space-6)}
+.actions .btn{margin-top:0}
+.btn-secondary{background:var(--color-surface);color:var(--color-text-primary);border-color:var(--color-border);width:auto;flex:0 0 auto}
+.btn-secondary:hover:not(:disabled){background:var(--color-border);border-color:var(--color-border)}
+.actions .btn-primary{flex:0 0 auto}
+.stepper-line.completed{background:var(--color-success)}
+.stepper-step.completed .stepper-circle svg{display:block}
+.panel[hidden]{display:none}
+.pending{text-align:center;padding:var(--space-7) 0}
+.pending p{color:var(--color-text-secondary);font-size:var(--text-sm);margin:0 0 var(--space-6)}
+
+/* ---------- Review (step 3) ---------- */
+.rcard{border:1px solid var(--color-border-light);border-radius:var(--radius-lg);background:var(--color-elevated);padding:var(--space-4) var(--space-5);margin-bottom:var(--space-4)}
+.rcard-head{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--space-3)}
+.rcard-head h2{font-size:var(--text-base);font-weight:var(--weight-semibold);color:var(--color-near-black);margin:0}
+.btn-link{background:none;border:none;padding:var(--space-1) var(--space-2);margin-right:calc(-1 * var(--space-2));border-radius:var(--radius-sm);font:inherit;font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--color-primary);cursor:pointer}
+.btn-link:hover{background:var(--color-primary-subtle);color:var(--color-primary-hover)}
+.kv{margin:0;display:grid;gap:var(--space-2)}
+.kv-row{display:grid;grid-template-columns:200px 1fr;gap:var(--space-4);font-size:var(--text-sm)}
+.kv dt{color:var(--color-muted)}
+.kv dd{margin:0;color:var(--color-text-primary);font-weight:var(--weight-medium);word-break:break-word}
+.alert{display:flex;gap:var(--space-3);align-items:flex-start;padding:var(--space-4) var(--space-5);border-radius:var(--radius-md);font-size:var(--text-sm);line-height:var(--leading-normal);margin:var(--space-2) 0 var(--space-6)}
+.alert svg{flex-shrink:0;margin-top:1px}
+.alert-title{font-weight:var(--weight-semibold);margin-bottom:2px}
+.alert-warning{background:var(--color-warning-subtle);color:var(--color-warning);border:1px solid var(--color-warning-border)}
+.btn-primary .spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- Root of trust (step 4) ---------- */
+.progress-list{list-style:none;margin:0 0 var(--space-4);padding:var(--space-1) var(--space-4);border:1px solid var(--color-border-light);border-radius:var(--radius-lg)}
+.progress-list li{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-2) 0;border-bottom:1px solid var(--color-border-light)}
+.progress-list li:last-child{border-bottom:none}
+.pl-num{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--color-border);display:flex;align-items:center;justify-content:center;font-size:var(--text-xs);font-weight:var(--weight-semibold);color:var(--color-muted);flex-shrink:0}
+li.is-done .pl-num{background:var(--color-success);border-color:var(--color-success);color:#fff}
+li.is-wait .pl-num{border-color:var(--color-warning);color:var(--color-warning)}
+.pl-body{flex:1;min-width:0}
+.pl-title{font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--color-near-black);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-2)}
+.pl-desc{font-size:var(--text-xs);color:var(--color-text-secondary);margin-top:2px}
+.pl-tx{display:flex;align-items:center;gap:var(--space-2);font-size:var(--text-xs);color:var(--color-muted);margin-top:var(--space-2);flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:var(--space-1);height:22px;padding:0 var(--space-2);border-radius:var(--radius-full);font-size:var(--text-xs);font-weight:var(--weight-medium)}
+.badge:empty{display:none}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge-success{background:var(--color-success-subtle);color:var(--color-success)}
+.badge-warning{background:var(--color-warning-subtle);color:var(--color-warning)}
+.badge-default{background:var(--color-surface);color:var(--color-text-secondary)}
+code{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-primary);word-break:break-all}
+.genesis dd{font-weight:var(--weight-regular);display:flex;gap:var(--space-2);align-items:flex-start}
+.btn-chip{flex-shrink:0;height:24px;padding:0 var(--space-2);border:1px solid var(--color-border);border-radius:var(--radius-sm);background:var(--color-elevated);font:inherit;font-size:var(--text-xs);font-weight:var(--weight-medium);color:var(--color-text-secondary);cursor:pointer}
+.btn-chip:hover{background:var(--color-surface);color:var(--color-text-primary)}
+.more{margin-top:var(--space-3);font-size:var(--text-sm)}
+.more summary{cursor:pointer;color:var(--color-primary);font-weight:var(--weight-medium)}
+.more pre{margin:var(--space-3) 0 0;padding:var(--space-3);background:var(--color-bg);border:1px solid var(--color-border-light);border-radius:var(--radius-md);font-family:var(--font-mono);font-size:var(--text-xs);overflow-x:auto;white-space:pre}
+.toast{position:fixed;top:var(--space-4);right:var(--space-4);z-index:var(--z-toast);background:var(--color-elevated);border:1px solid var(--color-border);border-radius:var(--radius-md);box-shadow:var(--shadow-lg);padding:var(--space-3) var(--space-4);font-size:var(--text-sm)}
+@media (max-width:640px){.kv-row{grid-template-columns:1fr;gap:0}.kv-row+.kv-row{margin-top:var(--space-2)}.actions .btn-secondary{padding:0 var(--space-4)}}
+@media (prefers-reduced-motion:reduce){.btn-primary .spinner{animation:none}}
+.genesis .kv-row{grid-template-columns:160px 1fr}
+@media (max-width:640px){.genesis .kv-row{grid-template-columns:1fr}}
+
+h1[tabindex="-1"]:focus{outline:none}
+.input::placeholder{font-size:var(--text-sm)}
+@media (max-width:640px){.actions .btn{flex:1}.actions .btn-secondary{flex:0 0 auto}}
+.select:has(option[value=""]:checked){color:var(--color-muted)}
+
+.ob-mark .vtx-mark{width:100%;height:100%;display:block}
+.alert-info{background:var(--color-info-subtle);color:var(--color-primary-text);border:1px solid var(--color-info-border)}
+.gdetails{margin-top:var(--space-3);padding-top:var(--space-3);border-top:1px solid var(--color-border-light)}
+.gdetails .kv-row{grid-template-columns:160px 1fr}
+@media (max-width:640px){.gdetails .kv-row{grid-template-columns:1fr}}
+:root{color-scheme:light}
+html{background:var(--color-bg)}
+@media (min-width:900px){html{scrollbar-gutter:stable}}
+*{scrollbar-width:thin;scrollbar-color:#CBD3E1 transparent}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:#CBD3E1;border-radius:999px;border:3px solid transparent;background-clip:padding-box}
+*::-webkit-scrollbar-thumb:hover{background:#5F6E8E;background-clip:padding-box;border:3px solid transparent}
+
+/* RTAO portal: app shell + dashboard (Check DS 87 App Shell, 43 Stats Grid, 86 Page Layouts) */
+.app{display:flex;flex-direction:column;min-height:100vh;background:var(--color-bg)}
+.topbar{display:flex;align-items:center;gap:var(--space-3);height:52px;padding:0 var(--space-4);background:var(--color-surface);border-bottom:1px solid var(--color-border-light);position:sticky;top:0;z-index:var(--z-sticky)}
+.brand{display:flex;align-items:center;gap:var(--space-2);text-decoration:none;color:var(--color-near-black);flex-shrink:0}
+.brand-mark{width:28px;height:30px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.brand-name{font-size:var(--text-sm);font-weight:var(--weight-semibold);line-height:1.1}
+.brand-name small{display:block;font-size:11px;font-weight:var(--weight-regular);color:var(--color-muted)}
+.topbar-search{flex:1;display:flex;justify-content:center}
+.search{display:flex;align-items:center;gap:var(--space-2);max-width:480px;width:100%;height:34px;padding:0 var(--space-3);background:var(--color-bg);border:1px solid var(--color-border-light);border-radius:var(--radius-lg);color:var(--color-muted)}
+.search:focus-within{border-color:var(--color-primary);box-shadow:0 0 0 3px var(--color-primary-subtle)}
+.search input{border:none;outline:none;background:none;font:inherit;font-size:var(--text-sm);color:var(--color-text-primary);width:100%}
+.search input::placeholder{color:var(--color-muted)}
+.topbar-right{display:flex;align-items:center;gap:var(--space-2);flex-shrink:0}
+.icon-btn{position:relative;width:32px;height:32px;display:flex;align-items:center;justify-content:center;border:none;border-radius:var(--radius-md);background:none;color:var(--color-text-secondary);cursor:pointer}
+.icon-btn:hover{background:var(--color-hover);color:var(--color-text-primary)}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--color-primary);color:#fff;display:flex;align-items:center;justify-content:center;font-size:var(--text-xs);font-weight:var(--weight-semibold);flex-shrink:0}
+.user{display:flex;align-items:center;gap:var(--space-1);height:40px;padding:0 var(--space-2) 0 6px;border:1px solid transparent;border-radius:var(--radius-full);background:none;font:inherit;font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--color-text-primary);cursor:pointer}
+.user:hover{background:var(--color-hover)}
+.user[aria-expanded="true"]{background:var(--color-elevated);border-color:var(--color-border)}
+.user .avatar{width:28px;height:28px}
+.user-chev{color:var(--color-muted)}
+.app-body{display:flex;flex:1;min-height:0}
+.sidenav{width:220px;flex-shrink:0;background:var(--color-surface);border-right:1px solid var(--color-border-light);padding:var(--space-3);display:flex;flex-direction:column;gap:2px}
+.sidenav-label{padding:var(--space-2) var(--space-3) var(--space-1);font-size:var(--text-xs);font-weight:var(--weight-semibold);color:var(--color-muted);text-transform:uppercase;letter-spacing:var(--tracking-wider)}
+.nav-item{display:flex;align-items:center;gap:var(--space-2);width:100%;padding:var(--space-2) var(--space-3);border:none;border-radius:var(--radius-md);background:none;color:var(--color-text-secondary);font:inherit;font-size:var(--text-sm);font-weight:var(--weight-medium);text-align:left;cursor:pointer;white-space:nowrap}
+.nav-item svg{flex-shrink:0}
+.nav-item:hover{background:var(--color-hover);color:var(--color-text-primary)}
+.nav-item.active{background:var(--color-primary-subtle);color:var(--color-primary);font-weight:var(--weight-semibold)}
+.nav-count{margin-left:auto;min-width:18px;height:18px;padding:0 6px;border-radius:9px;background:var(--color-border-light);color:var(--color-text-secondary);font-size:10px;font-weight:var(--weight-semibold);display:flex;align-items:center;justify-content:center}
+.main{flex:1;min-width:0}
+.page{padding:var(--space-6);max-width:1280px}
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap;margin-bottom:var(--space-6)}
+.page-title{font-size:var(--text-2xl);font-weight:var(--weight-semibold);color:var(--color-near-black);margin:0;line-height:var(--leading-tight)}
+.page-desc{font-size:var(--text-sm);color:var(--color-muted);margin:var(--space-1) 0 0}
+.freshness{font-size:var(--text-xs);color:var(--color-muted);display:flex;align-items:center;gap:var(--space-2)}
+.freshness::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--color-success)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--space-4);margin-bottom:var(--space-6)}
+.stat-card{padding:var(--space-5);border-radius:var(--radius-lg);border:1px solid var(--color-border-light);background:var(--color-elevated);display:flex;flex-direction:column;gap:var(--space-2);text-align:left;font:inherit;color:inherit;cursor:pointer;transition:border-color var(--transition-fast)}
+.stat-card:hover{border-color:var(--color-primary-border)}
+.stat-label{font-size:var(--text-xs);font-weight:var(--weight-medium);color:var(--color-muted);text-transform:uppercase;letter-spacing:.05em}
+.stat-value{font-size:var(--text-3xl);font-weight:var(--weight-semibold);color:var(--color-near-black);line-height:1;font-variant-numeric:tabular-nums}
+.stat-desc{font-size:var(--text-xs);color:var(--color-text-secondary)}
+.stat-card.is-attention{border-color:var(--color-warning-border);background:var(--color-warning-subtle)}
+.section{margin-bottom:var(--space-6)}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--space-4);flex-wrap:wrap}
+.section-head h2{font-size:var(--text-lg);font-weight:var(--weight-semibold);color:var(--color-near-black);margin:0}
+.section-head p{font-size:var(--text-sm);color:var(--color-text-secondary);margin:2px 0 0}
+.content-card{background:var(--color-elevated);border:1px solid var(--color-border-light);border-radius:var(--radius-lg)}
+.content-card .progress-list{border:none;margin:0;padding:var(--space-2) var(--space-5)}
+.grid-main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:var(--space-5);align-items:start}
+.facts{padding:var(--space-4) var(--space-5);display:grid;gap:var(--space-3)}
+.facts .kv-row{grid-template-columns:1fr;gap:2px}
+.facts dd{display:flex;gap:var(--space-2);align-items:flex-start}
+.card-title{padding:var(--space-4) var(--space-5);border-bottom:1px solid var(--color-border-light);font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--color-near-black);display:flex;justify-content:space-between;align-items:center}
+.ledger{list-style:none;margin:0;padding:0}
+.ledger li{display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:var(--space-3);padding:var(--space-4) var(--space-5);border-bottom:1px solid var(--color-border-light);align-items:start}
+.ledger li:last-child{border-bottom:none}
+.ledger-icon{width:32px;height:32px;border-radius:var(--radius-sm);background:var(--color-primary-subtle);color:var(--color-primary-text);box-shadow:inset 0 0 0 1px var(--color-primary-border);display:flex;align-items:center;justify-content:center}
+.ledger-who{font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--color-near-black)}
+.ledger-what{font-size:var(--text-sm);color:var(--color-text-primary);margin-top:2px}
+.ledger-meta{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin-top:var(--space-2);font-size:var(--text-xs);color:var(--color-muted)}
+.op{font-family:var(--font-mono);font-size:11px;padding:1px var(--space-2);border-radius:var(--radius-sm);background:var(--color-primary-subtle);color:var(--color-primary-text)}
+.ledger-time{font-size:var(--text-xs);color:var(--color-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.empty{padding:var(--space-9) var(--space-5);text-align:center}
+.empty-disc{width:64px;height:64px;border-radius:50%;background:var(--color-primary-subtle);color:var(--color-primary);display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-4)}
+.empty h3{font-size:var(--text-base);font-weight:var(--weight-semibold);color:var(--color-near-black);margin:0 0 var(--space-1)}
+.empty p{font-size:var(--text-sm);color:var(--color-text-secondary);margin:0 auto;max-width:420px}
+.view[hidden]{display:none}
+@media (max-width:1024px){.grid-main{grid-template-columns:1fr}}
+@media (max-width:900px){.sidenav{width:56px;padding:var(--space-2)}.sidenav .nav-text,.sidenav .nav-count,.sidenav-label{display:none}.nav-item{justify-content:center;padding:var(--space-2)}.topbar-search{visibility:hidden}.user .user-name{display:none}}
+@media (max-width:640px){.page{padding:var(--space-4)}.stats{grid-template-columns:1fr 1fr}.ledger li{grid-template-columns:32px minmax(0,1fr)}.ledger-time{grid-column:2}.brand-name small{display:none}}
+
+/* ---------- account menu ---------- */
+.umenu{position:relative}
+.menu{position:absolute;right:0;top:calc(100% + 8px);width:300px;max-width:calc(100vw - 32px);background:var(--color-elevated);border:1px solid var(--color-border-light);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:var(--space-2);z-index:var(--z-dropdown)}
+.menu-who{display:flex;gap:var(--space-3);align-items:flex-start;padding:var(--space-2) var(--space-2) var(--space-3)}
+.avatar-md{width:36px;height:36px;font-size:var(--text-sm)}
+.menu-who-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.menu-who-text b{font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--color-near-black)}
+.menu-who-text small{font-size:var(--text-xs);color:var(--color-muted);overflow-wrap:anywhere}
+.menu-who-text .badge{align-self:flex-start;margin-top:var(--space-1)}
+.menu-sep{height:1px;background:var(--color-border-light);margin:var(--space-1) 0}
+.menu-it{display:flex;align-items:center;gap:var(--space-3);width:100%;height:40px;padding:0 var(--space-3);border:none;background:none;border-radius:var(--radius-sm);font:inherit;font-size:var(--text-sm);color:var(--color-text-primary);cursor:pointer;text-align:left}
+.menu-it svg{color:var(--color-text-secondary)}
+.menu-it:hover,.menu-it:focus-visible{background:var(--color-surface)}
+.menu-it.red,.menu-it.red svg{color:var(--color-error)}
+.menu-it.red:hover,.menu-it.red:focus-visible{background:var(--color-error-subtle)}
+/* ---------- illustrated empty state ---------- */
+.empty-ill{display:flex;flex-direction:column;align-items:center;text-align:center;gap:var(--space-2);padding:var(--space-8) var(--space-5)}
+.empty-art{width:150px;height:120px;border-radius:var(--radius-xl);background:var(--color-primary-subtle);border:1px solid var(--color-primary-border);overflow:hidden;margin-bottom:var(--space-2);display:flex}
+.empty-art svg{width:100%;height:100%}
+.empty-ill h3{margin:0;font-size:var(--text-base);font-weight:var(--weight-semibold);color:var(--color-near-black)}
+.empty-ill p{margin:0;font-size:var(--text-sm);line-height:1.45;color:var(--color-text-secondary);max-width:340px}
+.empty-act{margin-top:var(--space-3);display:flex;justify-content:center}
+.t-empty td .empty-ill{padding:var(--space-6) var(--space-4)}
+/* ---------- sidebar ---------- */
+.sidenav{position:sticky;top:52px;height:calc(100vh - 52px)}
+
+/* ---------- trust chain explorer ---------- */
+.explorer{display:flex;flex-direction:column;height:calc(100vh - 52px)}
+.explorer-head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--space-4);flex-wrap:wrap;padding:var(--space-5) var(--space-6);border-bottom:1px solid var(--color-border-light);background:var(--color-elevated)}
+.legend{display:flex;gap:var(--space-4);font-size:var(--text-xs);color:var(--color-text-secondary)}
+.legend span{display:flex;align-items:center;gap:var(--space-1)}
+.lg{width:10px;height:10px;border-radius:3px;display:inline-block}
+.lg-root{background:var(--color-gold)}.lg-tao{background:var(--color-primary)}.lg-ti{background:var(--color-primary-border)}
+.canvas{position:relative;flex:1;overflow:hidden;background-color:var(--color-surface);background-image:radial-gradient(circle,#C9D3E3 1px,transparent 1.2px);background-size:24px 24px;cursor:grab;outline:none}
+.canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--color-primary)}
+.canvas.dragging{cursor:grabbing}.canvas.locked{cursor:default}
+.layer{position:absolute;left:0;top:0;transform-origin:0 0}
+.edges{position:absolute;left:0;top:0;overflow:visible}
+.edges path{fill:none;stroke:var(--color-primary-border);stroke-width:2}
+.node{position:absolute;width:280px;padding:var(--space-4) var(--space-5);background:var(--color-elevated);border:1px solid var(--color-border);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:var(--space-2)}
+.node:hover{border-color:var(--color-primary-border);box-shadow:var(--shadow-md)}
+.node.selected{border-color:var(--color-primary);box-shadow:0 0 0 3px var(--color-primary-subtle),var(--shadow-sm)}
+.node-root{border-top:4px solid var(--color-gold)}
+.node-pending{border-style:dashed;border-color:var(--color-primary-border);background:var(--color-bg)}
+.node-pending .node-did{font-family:inherit;color:var(--color-muted)}
+.node-kind{display:flex;align-items:center;justify-content:space-between;font-size:11px;font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-muted)}
+.node-name{font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--color-near-black)}
+.node-did{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-secondary)}
+.node .port{position:absolute;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--color-elevated);border:2px solid var(--color-primary-border)}
+.node .port-b{bottom:-5px}.node .port-t{top:-5px}
+.canvas-hint{position:absolute;left:50%;bottom:var(--space-6);transform:translateX(-50%);max-width:calc(100% - 32px);padding:var(--space-2) var(--space-4);background:var(--color-elevated);border:1px solid var(--color-border-light);border-radius:var(--radius-full);font-size:var(--text-xs);color:var(--color-text-secondary);box-shadow:var(--shadow-xs);text-align:center}
+.zoom{position:absolute;left:var(--space-4);bottom:var(--space-4);display:flex;flex-direction:column;background:var(--color-elevated);border:1px solid var(--color-border);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);overflow:hidden}
+.zoom button{width:32px;height:32px;border:none;background:none;color:var(--color-text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.zoom button+button{border-top:1px solid var(--color-border-light)}
+.zoom button:hover{background:var(--color-surface);color:var(--color-text-primary)}
+.zoom button[aria-pressed="true"]{color:var(--color-primary);background:var(--color-primary-subtle)}
+.minimap{position:absolute;right:var(--space-4);top:var(--space-4);width:180px;height:110px;background:var(--color-elevated);border:1px solid var(--color-border);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);overflow:hidden}
+.mm-node{position:absolute;border-radius:2px;background:var(--color-primary-border)}
+.mm-node.root{background:var(--color-gold)}
+.mm-view{position:absolute;border:1.5px solid var(--color-primary);background:rgba(37,99,235,.06);border-radius:2px}
+.node-panel{position:absolute;top:138px;right:var(--space-4);width:320px;max-width:calc(100% - 32px);max-height:calc(100% - 154px);overflow:auto;background:var(--color-elevated);border:1px solid var(--color-border-light);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);padding:var(--space-4) var(--space-5) var(--space-5)}
+.np-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:var(--space-1)}
+.np-kind{font-size:11px;font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-muted)}
+.np-title{font-size:var(--text-base);font-weight:var(--weight-semibold);color:var(--color-near-black);margin:0 0 var(--space-2)}
+@media (max-width:640px){.minimap{display:none}.explorer-head{padding:var(--space-4)}.legend{display:none}.node-panel{top:auto;bottom:var(--space-4);right:var(--space-4);left:var(--space-4);width:auto;max-height:55%}}
+@media (prefers-reduced-motion:no-preference){.layer.anim{transition:transform var(--transition-base)}}
+.node-kind .badge{text-transform:none;letter-spacing:0;font-weight:var(--weight-medium)}
+
+/* ---------- TAO accreditations ---------- */
+.btn-auto{width:auto;margin-top:0;font-size:var(--text-sm);height:40px;padding:0 var(--space-4)}
+.btn-sm{width:auto;margin:0;height:32px;padding:0 var(--space-3);font-size:var(--text-sm)}
+.btn-danger{background:var(--color-error);border-color:var(--color-error);color:#fff}
+.btn-danger:hover:not(:disabled){background:var(--color-error-hover);border-color:var(--color-error-hover)}
+.card-h{font-size:var(--text-base);font-weight:var(--weight-semibold);color:var(--color-near-black);margin:0}
+.scope-row{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-4) var(--space-5);flex-wrap:wrap}
+.scope-list{border-top:1px solid var(--color-border-light)}
+.row-actions{display:flex;gap:var(--space-2)}
+.opt{font-weight:var(--weight-regular);color:var(--color-muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.table-wrap{overflow-x:auto;border:1px solid var(--color-border-light);border-radius:var(--radius-lg);background:var(--color-elevated)}
+.table{width:100%;border-collapse:collapse;font-size:var(--text-sm)}
+.table th{height:40px;padding:0 var(--space-4);text-align:left;font-size:var(--text-xs);font-weight:var(--weight-semibold);color:var(--color-muted);text-transform:uppercase;letter-spacing:.05em;background:var(--color-bg);border-bottom:1px solid var(--color-border-light);white-space:nowrap}
+.table td{height:52px;padding:var(--space-3) var(--space-4);border-bottom:1px solid var(--color-border-light);color:var(--color-text-primary);vertical-align:middle}
+.table tr:last-child td{border-bottom:none}
+.table tbody tr:hover td{background:var(--color-bg)}
+.table tr.is-new td:first-child{box-shadow:inset 3px 0 0 var(--color-primary)}
+.t-name{font-weight:var(--weight-medium)}
+.t-sub{font-size:var(--text-xs);color:var(--color-muted)}
+.t-actions{text-align:right;white-space:nowrap}
+.t-empty td{height:auto;padding:var(--space-9) var(--space-4);text-align:center;color:var(--color-text-secondary)}
+.t-empty strong{display:block;color:var(--color-near-black);font-weight:var(--weight-semibold);margin-bottom:var(--space-1)}
+.badge-info{background:var(--color-info-subtle);color:var(--color-info)}
+.badge-error{background:var(--color-error-subtle);color:var(--color-error)}
+.modal-overlay{position:fixed;inset:0;background:var(--color-overlay);display:flex;align-items:center;justify-content:center;z-index:var(--z-modal);padding:var(--space-4)}
+.modal-overlay[hidden]{display:none}
+.modal{background:var(--color-elevated);border-radius:var(--radius-xl);box-shadow:var(--shadow-2xl);width:100%;max-width:520px;max-height:min(85vh,860px);display:flex;flex-direction:column;overflow:hidden}
+.modal>form{display:flex;flex-direction:column;min-height:0;flex:1}
+.modal-header,.modal-footer{flex-shrink:0}
+.modal-body{overflow-y:auto;min-height:0;flex:1;overscroll-behavior:contain}
+.modal-sm{max-width:400px}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:var(--space-5) var(--space-6);border-bottom:1px solid var(--color-border-light)}
+.modal-header h2{font-size:var(--text-lg);font-weight:var(--weight-semibold);color:var(--color-near-black);margin:0}
+.modal-body{padding:var(--space-6)}
+.modal-footer{display:flex;justify-content:flex-end;gap:var(--space-3);padding:var(--space-4) var(--space-6);border-top:1px solid var(--color-border-light)}
+.code-done{display:flex;gap:var(--space-3);align-items:flex-start;margin-bottom:var(--space-5)}
+.code-done h3{font-size:var(--text-base);font-weight:var(--weight-semibold);color:var(--color-near-black);margin:0 0 var(--space-1)}
+.code-check{width:40px;height:40px;border-radius:50%;background:var(--color-success-subtle);color:var(--color-success);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.code-box{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-4) var(--space-5);background:var(--color-bg);border:1px dashed var(--color-primary-border);border-radius:var(--radius-md)}
+.code-box code{font-size:var(--text-xl);letter-spacing:.08em;color:var(--color-near-black);font-weight:600}
+.code-box + .hint{margin-top:var(--space-2)}
+@media (max-width:640px){.page-header .btn-auto{width:100%}.modal-footer .btn-auto{flex:1}}
+.table-wrap{position:relative}
+
+/* ---------- scope catalogue ---------- */
+.sc-head{position:sticky;top:52px;z-index:5;background:var(--color-bg);padding-block:var(--space-4);margin:calc(-1 * var(--space-4)) 0 var(--space-4)}
+.sc-offer{padding:var(--space-4) var(--space-5);border:1px solid var(--color-border-light);border-radius:var(--radius-md);background:var(--color-elevated);font-size:var(--text-sm);margin-bottom:var(--space-5)}
+.sc-offer strong{font-weight:var(--weight-semibold);color:var(--color-near-black)}
+.sc-card{padding:var(--space-5);display:flex;flex-direction:column;gap:var(--space-4)}
+.sc-top{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5)}
+.sc-ro{display:flex;align-items:center;background:var(--color-surface);color:var(--color-near-black);cursor:default}
+.schema{background:var(--color-bg);border:1px solid var(--color-border-light);border-radius:var(--radius-md);padding:var(--space-4);display:flex;flex-direction:column;gap:var(--space-3)}
+.schema + .schema{margin-top:var(--space-3)}
+.sch-row{display:grid;grid-template-columns:1fr 1fr auto;gap:var(--space-3);align-items:end}
+.sch-label{font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--color-text-secondary);margin-bottom:6px;display:block}
+.mono-in{font-family:var(--font-mono);font-size:var(--text-sm)}
+.cred-head,.cred{display:grid;grid-template-columns:1fr 1fr 32px;gap:var(--space-2);align-items:center}
+.cred-head{font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--color-text-secondary)}
+.cred-list{display:flex;flex-direction:column;gap:var(--space-2)}
+.x-btn{width:32px;height:32px;border:none;background:none;border-radius:var(--radius-sm);color:var(--color-muted);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.x-btn:hover{background:var(--color-error-subtle);color:var(--color-error)}
+.rm-schema{color:var(--color-muted);height:40px}
+.rm-schema:hover{color:var(--color-error);background:var(--color-error-subtle)}
+.sch-count{font-size:var(--text-xs);color:var(--color-muted)}
+.input.is-bad{border-color:var(--color-error)}
+.sc-err{font-size:var(--text-xs);color:var(--color-error)}
+.scope-chips{padding:var(--space-4) var(--space-5);display:flex;flex-direction:column;gap:var(--space-3)}
+.scope-chips h4{margin:0 0 var(--space-1);font-size:var(--text-sm);font-weight:var(--weight-semibold);color:var(--color-near-black)}
+.chips{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.chip{font-size:var(--text-xs);padding:2px var(--space-2);border-radius:var(--radius-full);background:var(--color-surface);border:1px solid var(--color-border-light);color:var(--color-text-secondary)}
+@media (max-width:900px){.sc-top{grid-template-columns:1fr}.sch-row{grid-template-columns:1fr}.sc-head{position:static;margin:0 0 var(--space-4);padding:0}}
+@media (max-width:640px){.cred-head{display:none}.cred{grid-template-columns:1fr 32px}.cred .mono-in{grid-column:1}.cred .x-btn{grid-row:1/3;grid-column:2}}
+.row-actions{flex-wrap:wrap}
+@media (max-width:640px){.sc-head .row-actions{width:100%}.sc-head .row-actions .btn{flex:1}}
+
+/* ---------- settings / security / staff ---------- */
+.narrow{max-width:720px}
+.form-card{padding:var(--space-6);display:flex;flex-direction:column;gap:var(--space-4)}
+.form-card .field{margin:0}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-4)}
+.form-actions{display:flex;align-items:center;justify-content:flex-end;gap:var(--space-4);flex-wrap:wrap;margin-top:var(--space-2)}
+.fixed-box{background:var(--color-surface);border:1px solid var(--color-border-light);border-radius:var(--radius-md);padding:var(--space-4) var(--space-5)}
+.fixed-title{display:flex;align-items:center;gap:var(--space-2);font-size:var(--text-xs);font-weight:var(--weight-semibold);color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:var(--space-3)}
+.fixed-box .kv-row{grid-template-columns:160px 1fr}
+.fixed-box dd{font-weight:var(--weight-regular)}
+.tfa-head{display:flex;align-items:center;gap:var(--space-3)}
+.tfa-steps{margin:0;padding-left:var(--space-5);display:flex;flex-direction:column;gap:var(--space-5);font-size:var(--text-sm)}
+.tfa-qr{display:flex;gap:var(--space-4);align-items:center;margin-top:var(--space-3);flex-wrap:wrap}
+.tfa-qr canvas{border:1px solid var(--color-border-light);border-radius:var(--radius-md);background:#fff;padding:8px}
+.tfa-qr code{font-size:var(--text-sm);letter-spacing:.06em}
+.role-pill{font-size:var(--text-xs);font-weight:var(--weight-medium);color:var(--color-text-secondary)}
+@media (max-width:640px){.grid-2{grid-template-columns:1fr}.fixed-box .kv-row{grid-template-columns:1fr}}
+@media (max-width:900px){.t-empty td{padding:0!important}.t-empty .empty-ill{position:sticky;left:0;width:calc(100vw - 92px)}}
+.page-header>.row-actions,.page-header>.btn{margin-left:auto}
+.sc-foot{display:flex;justify-content:flex-end;margin-top:var(--space-4)}
+.sc-foot .btn{margin:0}
+.sec-stack{display:flex;flex-direction:column;gap:var(--space-5)}
+.sec-stack>.content-card{margin:0}
+.pw-gen{display:flex;gap:var(--space-2);align-items:center}
+.pw-gen .input{flex:1;min-width:0}
+.pw-refresh{width:40px;height:40px;flex:none;border:1px solid var(--color-border);border-radius:var(--radius-md,12px);background:var(--color-bg);color:var(--color-text-secondary)}
+.pw-refresh:hover{color:var(--color-primary);border-color:var(--color-primary)}
+.pw-refresh.spin svg{animation:pwspin .45s ease}
+@keyframes pwspin{to{transform:rotate(360deg)}}
+.btn:disabled,.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+.brand-mark .vtx-mark{width:100%;height:100%;display:block}
+/* ---------- invitation created card (Check DS card: header / body / footer) ---------- */
+.inv-card{padding:0;overflow:hidden;box-shadow:var(--shadow-sm)}
+.inv-card-head{display:flex;align-items:center;gap:var(--space-3);padding:var(--space-4) var(--space-6);border-bottom:1px solid var(--color-border-light)}
+.inv-card-icon{width:32px;height:32px;border-radius:var(--radius-md);background:var(--color-success-subtle);color:var(--color-success);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.inv-card-titles{flex:1;min-width:0}
+.inv-card-titles .page-desc{margin:2px 0 0}
+.inv-card-body{display:flex;align-items:center;gap:var(--space-4);flex-wrap:wrap;padding:var(--space-4) var(--space-6)}
+.inv-card-body .label{flex-basis:100%;margin:0 0 calc(-1 * var(--space-2))}
+.inv-card-body .inv-code{flex:1 1 420px;min-width:0}
+.inv-card-body .hint{margin:0}
+.inv-code{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);height:44px;padding:0 var(--space-4);background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md)}
+.inv-code code{font-size:var(--text-base);font-weight:var(--weight-medium);letter-spacing:.1em;color:var(--color-near-black);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inv-card-foot{display:flex;justify-content:flex-end;gap:var(--space-3);padding:var(--space-3) var(--space-6);border-top:1px solid var(--color-border-light);background:var(--color-bg)}
+@media (max-width:640px){.inv-card-head,.inv-card-body,.inv-card-foot{padding-left:var(--space-4);padding-right:var(--space-4)}.inv-card-foot{flex-direction:column-reverse}.inv-card-foot .btn{width:100%}.inv-code{height:auto;padding:var(--space-3) var(--space-4);flex-wrap:wrap}.inv-code code{white-space:normal;word-break:break-all}}
+.inv-note{display:flex;gap:var(--space-2);align-items:flex-start;margin:0;font-size:var(--text-xs);line-height:1.5;color:var(--color-text-secondary)}
+.inv-note svg{flex-shrink:0;margin-top:2px;color:var(--color-muted)}
+/* ---------- clickable invitation rows ---------- */
+.t-click{cursor:pointer}
+.t-click:hover td{background:var(--color-bg)}
+.t-open{background:none;border:none;padding:0;font:inherit;font-weight:var(--weight-medium);color:var(--color-near-black);text-align:left;cursor:pointer}
+.t-open:hover{color:var(--color-primary)}
+.t-view{display:inline-flex;align-items:center;gap:2px;font-size:var(--text-sm);font-weight:var(--weight-medium);color:var(--color-primary)}
+/* ---------- invitation detail ---------- */
+.dt-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-3);margin-bottom:var(--space-4);padding-bottom:var(--space-4);border-bottom:1px solid var(--color-border-light)}
+.dt-name{font-size:var(--text-base);font-weight:var(--weight-semibold);color:var(--color-near-black)}
+.dt-facts .kv-row{grid-template-columns:140px 1fr}
+@media (max-width:640px){.dt-facts .kv-row{grid-template-columns:1fr}}
+/* ---------- invitation letter ---------- */
+.modal-lg{max-width:800px}
+.letter-wrap{background:var(--color-surface)}
+.letter{background:#fff;border:1px solid var(--color-border-light);border-radius:var(--radius-md);padding:48px 56px;font-size:14px;line-height:1.6;color:var(--color-text-primary)}
+.letter p{margin:0 0 var(--space-3)}
+.lt-head{display:flex;justify-content:space-between;gap:var(--space-5);padding-bottom:var(--space-5);border-bottom:2px solid var(--color-primary);margin-bottom:var(--space-6);flex-wrap:wrap}
+.lt-org{display:flex;gap:var(--space-3);align-items:flex-start}
+.lt-mark{width:40px;height:43px;flex-shrink:0}
+.lt-mark svg{width:100%;height:100%;display:block}
+.lt-gov{font-size:var(--text-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-primary-text)}
+.lt-dept{font-size:var(--text-lg);font-weight:var(--weight-semibold);color:var(--color-near-black);line-height:1.3}
+.lt-min{font-size:var(--text-sm);color:var(--color-text-secondary)}
+.lt-meta{margin:0;display:grid;gap:var(--space-1);font-size:var(--text-sm);text-align:right}
+.lt-meta div{display:flex;gap:var(--space-2);justify-content:flex-end}
+.lt-meta dt{color:var(--color-muted)}.lt-meta dd{margin:0;font-weight:var(--weight-medium)}
+.lt-label{font-size:var(--text-xs);font-weight:var(--weight-semibold);letter-spacing:var(--tracking-wider);text-transform:uppercase;color:var(--color-muted);margin-bottom:var(--space-1)}
+.lt-to{margin-bottom:var(--space-6)}
+.lt-strong{font-weight:var(--weight-semibold);color:var(--color-near-black)}
+.lt-title{font-size:var(--text-xl);margin:0 0 var(--space-4)}
+.lt-code{margin:var(--space-5) 0;padding:var(--space-5);border:1.5px dashed var(--color-primary-border);border-radius:var(--radius-md);background:var(--color-primary-subtle);text-align:center}
+.lt-code-val{font-family:var(--font-mono);font-size:22px;font-weight:600;letter-spacing:.14em;color:var(--color-near-black);word-break:break-all}
+.lt-code-meta{font-size:var(--text-sm);color:var(--color-text-secondary);margin-top:var(--space-1)}
+.lt-h2{font-size:var(--text-base);font-weight:var(--weight-semibold);color:var(--color-near-black);margin:var(--space-5) 0 var(--space-2)}
+.lt-steps{margin:0 0 var(--space-5);padding-left:20px}.lt-steps li{margin-bottom:var(--space-1)}
+.lt-facts{margin:0 0 var(--space-7);display:grid;gap:var(--space-2);font-size:var(--text-sm);padding:var(--space-4);background:var(--color-bg);border:1px solid var(--color-border-light);border-radius:var(--radius-md)}
+.lt-facts div{display:grid;grid-template-columns:140px 1fr;gap:var(--space-3)}
+.lt-facts dt{color:var(--color-muted)}.lt-facts dd{margin:0;word-break:break-all}
+.lt-sign{font-size:var(--text-sm);margin-bottom:var(--space-6)}
+.lt-sign-line{width:200px;height:48px;border-bottom:1px solid var(--color-text-secondary);margin-bottom:var(--space-2)}
+.lt-foot{font-size:var(--text-xs);color:var(--color-muted);padding-top:var(--space-3);border-top:1px solid var(--color-border-light)}
+@media (max-width:640px){.letter{padding:24px 20px}.lt-meta{text-align:left}.lt-meta div{justify-content:flex-start}.lt-facts div{grid-template-columns:1fr;gap:0}}
+@media print{
+ body.printing-letter *{visibility:hidden!important}
+ body.printing-letter #letter,body.printing-letter #letter *{visibility:visible!important}
+ body.printing-letter #letter{position:absolute;left:0;top:0;width:100%;border:none;padding:0}
+ body.printing-letter .modal-overlay{background:none!important;position:static}
+}
+/* ---------- scrollbars (thin, DS neutrals) ---------- */
+:root{color-scheme:light}
+html{background:var(--color-bg)}
+@media (min-width:900px){html{scrollbar-gutter:stable}}
+*{scrollbar-width:thin;scrollbar-color:#CBD3E1 transparent}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:#CBD3E1;border-radius:999px;border:3px solid transparent;background-clip:padding-box}
+*::-webkit-scrollbar-thumb:hover{background:var(--color-muted);background-clip:padding-box;border:3px solid transparent}
+*::-webkit-scrollbar-corner{background:transparent}
+.node-panel,.menu,.table-wrap,.scope-list{overscroll-behavior:contain}
+.btn-outline{background:var(--color-elevated);color:var(--color-primary);border-color:var(--color-primary)}
+.btn-outline:hover:not(:disabled){background:var(--color-primary-subtle);border-color:var(--color-primary);color:var(--color-primary-hover)}
+.btn-outline:active:not(:disabled){background:var(--color-primary-subtle)}
+.sch-foot{display:flex;justify-content:flex-end;margin-top:var(--space-1)}
+.sch-foot .btn{margin:0;gap:var(--space-1)}
+
+.t-nowrap{white-space:nowrap}
+
+/* Verifier portal screens. Screen-specific classes use the vf- prefix; shared styles come from tokens/portal/app.css (copied from the RTAO portal). */
+
+/* numbered form sections inside the New verification modal */
+.vf-sec{display:grid;grid-template-columns:28px minmax(0,1fr);gap:var(--space-3);padding:var(--space-5) 0;border-top:1px solid var(--color-border-light)}
+.vf-sec:first-child{border-top:0;padding-top:0}
+.vf-num{width:28px;height:28px;border-radius:var(--radius-full);background:var(--color-primary-subtle);color:var(--color-primary-text);font-size:var(--text-xs);font-weight:600;display:flex;align-items:center;justify-content:center}
+.vf-sec h3{margin:3px 0 0;font-size:var(--text-base);font-weight:600;color:var(--color-near-black);line-height:var(--leading-snug)}
+.vf-sec .vf-sub{margin:2px 0 var(--space-4);font-size:var(--text-sm);color:var(--color-muted)}
+.vf-sec .field:last-child,.vf-sec .grid-2 .field,.vf-sec .vf-grid-3 .field{margin-bottom:0}
+.vf-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:var(--space-4)}
+.vf-sec .inv-note{margin:var(--space-3) 0 0}
+
+/* verification mode: radio options (Check DS .radio) */
+.vf-modes{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)}
+.vf-mode{display:flex;gap:var(--space-3);align-items:flex-start;padding:var(--space-3) var(--space-4);border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-elevated);cursor:pointer;transition:border-color var(--transition-fast),background var(--transition-fast)}
+.vf-mode:hover{border-color:var(--color-text-secondary)}
+.vf-mode:has(input:checked){border-color:var(--color-primary);background:var(--color-primary-subtle)}
+.vf-mode input{margin-top:2px}
+.vf-mode b{display:block;font-size:var(--text-sm);font-weight:500;color:var(--color-near-black)}
+.vf-mode small{display:block;font-size:var(--text-xs);color:var(--color-text-secondary);line-height:1.45;margin-top:2px}
+
+/* QR result inside the modal */
+.vf-qr-wrap{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--space-6);align-items:start}
+.vf-qr{width:200px;height:200px;padding:12px;border:1px solid var(--color-border-light);border-radius:var(--radius-lg);background:#fff;position:relative}
+.vf-qr canvas{width:100%;height:100%;display:block;image-rendering:pixelated}
+.vf-qr.is-done canvas{opacity:.12}
+.vf-qr-done{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-2);color:var(--color-success);font-size:var(--text-sm);font-weight:500}
+.vf-qr-done span{width:48px;height:48px;border-radius:var(--radius-full);background:var(--color-success-subtle);display:flex;align-items:center;justify-content:center}
+.vf-res-head{display:flex;align-items:center;gap:var(--space-2);flex-wrap:wrap;margin-bottom:var(--space-1)}
+.vf-res-head h3{margin:0;font-size:var(--text-base);font-weight:600;color:var(--color-near-black)}
+.vf-res-lead{margin:0 0 var(--space-4);font-size:var(--text-sm);color:var(--color-text-secondary)}
+.vf-res .kv-row{grid-template-columns:130px minmax(0,1fr)}
+.vf-link{display:flex;align-items:center;gap:var(--space-2);margin-top:var(--space-4);height:40px;padding:0 var(--space-2) 0 var(--space-3);border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface)}
+.vf-link code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--text-xs);background:none;padding:0}
+.vf-waiting{display:inline-flex;align-items:center;gap:var(--space-2);font-size:var(--text-xs);color:var(--color-muted);margin-top:var(--space-3)}
+.vf-waiting .spinner{width:12px;height:12px;border-width:2px;border-color:var(--color-border);border-top-color:var(--color-primary)}
+
+/* condition shown in tables and detail */
+.vf-cond{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-secondary)}
+.vf-did{font-family:var(--font-mono);font-size:var(--text-xs)}
+.vf-url{font-family:var(--font-mono);font-size:var(--text-xs);color:var(--color-text-secondary);max-width:340px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+
+#sc-body .chips{flex-wrap:nowrap}
+#sc-body .chip{white-space:nowrap}
+
+/* list / card view switch (Check DS segmented control, icon only) */
+.vf-toolbar{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--space-3)}
+.vf-count{font-size:var(--text-sm);color:var(--color-text-secondary)}
+.vf-seg{display:inline-flex;background:var(--color-surface);border:1px solid var(--color-border-light);border-radius:10px;padding:3px;gap:2px}
+.vf-seg-btn{width:34px;height:30px;border:0;border-radius:7px;background:none;color:var(--color-text-secondary);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background var(--transition-fast),color var(--transition-fast)}
+.vf-seg-btn:hover{color:var(--color-text-primary)}
+.vf-seg-btn.on{background:var(--color-elevated);color:var(--color-primary);box-shadow:0 1px 2px rgba(11,21,43,.1),0 0 0 1px var(--color-border-light)}
+
+/* schema cards */
+.vf-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:var(--space-4)}
+.vf-card{display:flex;flex-direction:column;gap:var(--space-3);text-align:left;width:100%;padding:var(--space-5);background:var(--color-elevated);border:1px solid var(--color-border-light);border-radius:var(--radius-lg);font:inherit;color:var(--color-text-primary);cursor:pointer;transition:border-color var(--transition-fast)}
+.vf-card:hover{border-color:var(--color-primary-border)}
+.vf-card.is-new{box-shadow:inset 3px 0 0 var(--color-primary)}
+.vf-card-head{display:flex;align-items:flex-start;gap:var(--space-3)}
+.vf-card-icon{width:36px;height:36px;flex-shrink:0;border-radius:var(--radius-md);background:var(--color-primary-subtle);color:var(--color-primary);display:flex;align-items:center;justify-content:center}
+.vf-card-titles{flex:1;min-width:0}
+.vf-card-titles b{display:block;font-size:var(--text-base);font-weight:600;color:var(--color-near-black);line-height:var(--leading-snug)}
+.vf-card-titles span{display:block;font-size:var(--text-xs);color:var(--color-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vf-card .vf-url{max-width:none}
+.vf-card-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:var(--space-3);border-top:1px solid var(--color-border-light);font-size:var(--text-xs);color:var(--color-muted)}
+.vf-cards .content-card{grid-column:1/-1}
+
+/* schema detail */
+.vf-fields{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+.vf-fields .chip code{background:none;padding:0;font-size:inherit}
+
+/* import progress */
+.btn .spinner{width:14px;height:14px;border-width:2px;border-color:rgba(255,255,255,.45);border-top-color:#fff}
+
+/* schema empty inside the New verification modal */
+.vf-noschema .empty-ill{padding:var(--space-4) 0}
+
+@media (max-width:900px){.t-empty .empty-ill{width:calc(100vw - 92px)}}
+@media (max-width:640px){
+  .vf-grid-3,.vf-modes{grid-template-columns:1fr}
+  .vf-qr-wrap{grid-template-columns:minmax(0,1fr);gap:var(--space-4)}
+  .vf-qr{margin:0 auto}
+  .vf-res{width:100%}
+  .vf-res .kv-row{grid-template-columns:1fr}
+  .vf-sec{grid-template-columns:1fr}
+  .vf-num{display:none}
+  .vf-cards{grid-template-columns:minmax(0,1fr)}
+  .t-empty .empty-ill{width:calc(100vw - 88px)}
+}
+
+/* Verifier onboarding. The split layout, stepper, fields, review cards and progress list come from portal.css (RTAO). */
+
+/* Check DS checkbox */
+.checkbox{display:inline-flex;align-items:center;gap:var(--space-2);cursor:pointer;font-size:var(--text-sm);color:var(--color-text-primary)}
+.checkbox input{appearance:none;width:18px;height:18px;border:1.5px solid var(--color-border);border-radius:var(--radius-sm);cursor:pointer;transition:all var(--transition-fast);flex-shrink:0;margin:0;background:var(--color-elevated)}
+.checkbox input:hover{border-color:var(--color-text-secondary)}
+.checkbox input:checked{background:var(--color-primary);border-color:var(--color-primary);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");background-repeat:no-repeat;background-position:center;background-size:12px}
+.checkbox input:focus-visible{box-shadow:0 0 0 3px var(--color-primary-subtle)}
+
+.vf-ob-fs{border:0;padding:0;margin-inline:0;min-width:0}
+.vf-ob-fs legend{padding:0;margin-bottom:var(--space-2)}
+.vf-ob-checks{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2) var(--space-4)}
+.vf-ob-checks .checkbox{min-height:40px;padding:0 var(--space-3);border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-elevated)}
+.vf-ob-checks .checkbox:has(input:checked){border-color:var(--color-primary-border);background:var(--color-primary-subtle)}
+.vf-ob-fs.has-error .vf-ob-checks .checkbox{border-color:var(--color-error)}
+.actions .hint{margin:0 auto 0 0}
+#ob-plist .pl-title .badge:empty{display:none}
+
+@media (max-width:640px){
+  .vf-ob-checks{grid-template-columns:1fr}
+  .vf-ob-checks .checkbox{min-height:44px}
+  .actions{flex-wrap:wrap}
+  .actions .hint{flex-basis:100%;text-align:right}
+}
+
+</style>
+<div id="ob-wrap">
+
+<main class="wrap" id="ob">
+ <aside class="ob-side">
+  <div class="ob-brand"><span class="ob-mark"><svg class="vtx-mark" aria-hidden="true" focusable="false" viewBox="0 0 197 212" fill="none"><path d="M51.2467 35.0721C35.6061 41.6291 10.1866 48.4865 3.72624 50.1883C2.82345 50.4262 2.21435 51.234 2.25359 52.1668C2.6521 61.6417 5.44224 111.49 20.8171 139.606C38.7751 172.446 89.326 203.843 97.0353 208.501C97.6667 208.883 98.3828 208.876 99.0074 208.483C106.573 203.728 155.825 171.953 173.873 139.606C189.506 111.588 193.552 61.9497 194.207 52.2555C194.273 51.2796 193.626 50.4356 192.673 50.2163C185.8 48.6355 158.898 42.2218 142.543 35.0721C125.401 27.5778 104.865 8.164 99.4115 2.83438C98.6301 2.07081 97.4061 2.05309 96.6039 2.79471C90.897 8.07026 69.1109 27.583 51.2467 35.0721Z" stroke="#1456FF" stroke-width="4.5"/><path d="M98.2539 193.908C97.4002 195.838 96.5333 197.762 95.6592 199.681C92.3251 197.625 85.787 193.474 77.9033 187.85C84.7827 171.166 91.5901 154.453 98.2539 137.683V193.908ZM98.2539 104.547C94.7177 104.495 92.79 107.558 91.6807 111.327C84.8728 134.594 76.5585 157.388 66.7979 179.565C61.471 175.403 55.9495 170.793 50.6572 165.879C58.8525 146.822 65.9538 127.268 71.9082 107.31C73.0939 102.872 75.0286 98.6674 77.6279 94.8774C81.4374 89.7829 86.9336 86.203 93.1387 84.7759C94.8288 84.3872 96.5419 84.1655 98.2539 84.1069V104.547ZM98.2539 69.728C79.5014 70.0105 64.0508 82.3529 58.3291 101.93C53.0878 119.883 46.8605 137.524 39.6797 154.777C34.4632 148.961 29.8984 142.9 26.5547 136.786C26.2798 136.283 26.0094 135.773 25.7432 135.255C30.8395 122.111 35.385 108.747 39.3613 95.1978C47.6984 67.1411 71.6546 49.755 98.2539 49.5649V69.728ZM98.2539 9.0835V35.3062C64.1345 35.6014 35.3295 57.5092 25.4521 91.2622C23.1439 99.1498 20.649 106.929 17.9775 114.604C10.1972 86.658 9.3125 54.3618 9.3125 54.3618C9.3631 54.3488 38.0517 46.9878 54.7305 39.9956C73.9057 31.9568 97.9611 8.95669 98.0449 8.87646C98.0475 8.87907 98.1197 8.94929 98.2539 9.0835Z" fill="#003ACF"/><path d="M98.2539 84.1069C102.828 83.9505 107.397 84.9616 111.514 87.0845C123.505 93.1957 129.05 106.469 125.055 120.247C117.69 145.643 108.743 170.19 98.2539 193.908V137.683C98.6208 136.76 98.9904 135.837 99.3564 134.914C102.274 127.55 104.121 119.762 106.972 110.501C104.829 108.662 102.718 105.506 99.9707 104.792C99.3599 104.633 98.7885 104.555 98.2539 104.547V84.1069ZM98.2539 49.5649C105.164 49.5156 112.252 50.6263 119.291 53.0122C151.033 63.7714 167.888 96.8147 158.315 130.043C154.93 141.694 151.205 153.237 147.15 164.662C136.604 174.629 124.989 183.412 115.75 189.861C124.809 168.326 132.589 146.25 139.036 123.746C146.874 96.3846 127.642 70.2813 99.7832 69.731C99.2711 69.7208 98.7613 69.7204 98.2539 69.728V49.5649ZM98.4629 8.87646C98.5468 8.95669 122.602 31.9568 141.777 39.9956C158.456 46.9878 187.145 54.3488 187.195 54.3618C187.195 54.3618 185.918 100.985 172.937 130.667C172.961 130.574 172.987 130.481 173.012 130.388C185.823 82.0409 149.258 35.4156 99.1338 35.3032C98.8401 35.3026 98.5468 35.3036 98.2539 35.3062V9.0835C98.3881 8.94929 98.4603 8.87907 98.4629 8.87646Z" fill="#1456FF"/></svg></span><span class="ob-name">VeriTrustX<small>Verifier portal</small></span></div>
+  <div class="ob-art">
+   <svg data-s="1" viewBox="0 0 400 340" role="img" aria-label="An administrator account protected by a password">
+    <circle cx="200" cy="170" r="132" fill="#DCE7FE" opacity=".6"/>
+    <rect x="96" y="70" width="208" height="200" rx="20" fill="#fff" stroke="#C7D8FE" stroke-width="1.5"/>
+    <circle cx="200" cy="128" r="30" fill="#2563EB"/>
+    <circle cx="200" cy="119" r="10" fill="#fff"/><path d="M182 143a18 18 0 0 1 36 0" fill="#fff"/>
+    <rect x="148" y="174" width="104" height="10" rx="5" fill="#93B4F8"/>
+    <rect x="166" y="192" width="68" height="7" rx="3.5" fill="#C7D8FE"/>
+    <rect x="124" y="214" width="152" height="32" rx="10" fill="#F5F7FB" stroke="#E2E8F2" stroke-width="1.5"/>
+    <g fill="#93B4F8"><circle cx="142" cy="230" r="4"/><circle cx="156" cy="230" r="4"/><circle cx="170" cy="230" r="4"/><circle cx="184" cy="230" r="4"/><circle cx="198" cy="230" r="4"/><circle cx="212" cy="230" r="4"/></g>
+    <circle cx="300" cy="84" r="30" fill="#2563EB"/>
+    <rect x="288" y="82" width="24" height="18" rx="4" fill="#fff"/>
+    <path d="M293 82v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#fff" stroke-width="3"/>
+    <g transform="translate(66 228)"><rect width="76" height="34" rx="17" fill="#fff" stroke="#C7D8FE" stroke-width="1.5"/><circle cx="20" cy="17" r="8" fill="none" stroke="#2563EB" stroke-width="3"/><path d="M28 17h30M50 17v7M42 17v5" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/></g>
+    <circle cx="84" cy="96" r="5" fill="#93B4F8"/><circle cx="330" cy="250" r="4" fill="#93B4F8"/>
+   </svg>
+   <svg data-s="2" hidden viewBox="0 0 400 340" role="img" aria-label="An organisation building with a verified badge">
+    <circle cx="200" cy="170" r="132" fill="#DCE7FE" opacity=".6"/>
+    <rect x="120" y="84" width="160" height="196" rx="16" fill="#fff" stroke="#C7D8FE" stroke-width="1.5"/>
+    <rect x="164" y="56" width="72" height="40" rx="10" fill="#2563EB"/>
+    <rect x="182" y="70" width="36" height="8" rx="4" fill="#C7D8FE"/>
+    <g fill="#DCE7FE"><rect x="144" y="116" width="30" height="26" rx="6"/><rect x="185" y="116" width="30" height="26" rx="6"/><rect x="226" y="116" width="30" height="26" rx="6"/><rect x="144" y="156" width="30" height="26" rx="6"/><rect x="226" y="156" width="30" height="26" rx="6"/><rect x="144" y="196" width="30" height="26" rx="6"/><rect x="226" y="196" width="30" height="26" rx="6"/></g>
+    <rect x="185" y="156" width="30" height="26" rx="6" fill="#93B4F8"/>
+    <rect x="182" y="226" width="36" height="54" rx="8" fill="#2563EB"/>
+    <circle cx="290" cy="236" r="34" fill="#fff" stroke="#C7D8FE" stroke-width="1.5"/>
+    <circle cx="290" cy="236" r="22" fill="#16A34A"/>
+    <polyline points="280 236 287 243 300 229" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="86" cy="118" r="6" fill="#B9975B"/><circle cx="322" cy="96" r="4" fill="#93B4F8"/><circle cx="92" cy="246" r="4" fill="#93B4F8"/>
+   </svg>
+   <svg data-s="3" hidden viewBox="0 0 400 340" role="img" aria-label="A checklist being reviewed with a magnifying glass">
+    <circle cx="200" cy="170" r="132" fill="#DCE7FE" opacity=".6"/>
+    <rect x="98" y="58" width="190" height="226" rx="18" fill="#fff" stroke="#C7D8FE" stroke-width="1.5"/>
+    <rect x="156" y="46" width="74" height="26" rx="10" fill="#2563EB"/>
+    <g>
+     <circle cx="132" cy="114" r="12" fill="#16A34A"/><polyline points="126 114 130 118 138 110" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+     <rect x="156" y="104" width="96" height="8" rx="4" fill="#93B4F8"/><rect x="156" y="118" width="64" height="6" rx="3" fill="#C7D8FE"/>
+     <circle cx="132" cy="166" r="12" fill="#16A34A"/><polyline points="126 166 130 170 138 162" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+     <rect x="156" y="156" width="84" height="8" rx="4" fill="#93B4F8"/><rect x="156" y="170" width="72" height="6" rx="3" fill="#C7D8FE"/>
+     <circle cx="132" cy="218" r="12" fill="#fff" stroke="#C7D8FE" stroke-width="2"/>
+     <rect x="156" y="208" width="92" height="8" rx="4" fill="#E2E8F2"/><rect x="156" y="222" width="56" height="6" rx="3" fill="#E2E8F2"/>
+    </g>
+    <circle cx="282" cy="214" r="40" fill="#EEF4FF" fill-opacity=".85" stroke="#2563EB" stroke-width="8"/>
+    <path d="M311 243l30 30" stroke="#2563EB" stroke-width="12" stroke-linecap="round"/>
+    <circle cx="82" cy="236" r="5" fill="#93B4F8"/><circle cx="318" cy="80" r="4" fill="#93B4F8"/>
+   </svg>
+   <svg data-s="4" hidden viewBox="0 0 400 340" role="img" aria-label="A phone scanning a request code and a verified check">
+    <circle cx="200" cy="170" r="132" fill="#DCE7FE" opacity=".6"/>
+    <rect x="92" y="78" width="140" height="170" rx="18" fill="#fff" stroke="#C7D8FE" stroke-width="1.5"/>
+    <g fill="#0A1735"><rect x="112" y="98" width="34" height="34" rx="4"/><rect x="178" y="98" width="34" height="34" rx="4"/><rect x="112" y="164" width="34" height="34" rx="4"/></g>
+    <g fill="#fff"><rect x="119" y="105" width="20" height="20" rx="2"/><rect x="185" y="105" width="20" height="20" rx="2"/><rect x="119" y="171" width="20" height="20" rx="2"/></g>
+    <g fill="#0A1735"><rect x="125" y="111" width="8" height="8" rx="1"/><rect x="191" y="111" width="8" height="8" rx="1"/><rect x="125" y="177" width="8" height="8" rx="1"/><rect x="156" y="100" width="10" height="10" rx="2"/><rect x="156" y="120" width="10" height="10" rx="2"/><rect x="178" y="142" width="10" height="10" rx="2"/><rect x="198" y="164" width="10" height="10" rx="2"/><rect x="178" y="184" width="10" height="10" rx="2"/><rect x="156" y="164" width="10" height="10" rx="2"/><rect x="112" y="142" width="10" height="10" rx="2"/><rect x="134" y="142" width="10" height="10" rx="2"/></g>
+    <rect x="112" y="214" width="100" height="10" rx="5" fill="#C7D8FE"/>
+    <g transform="translate(232 124)"><rect width="84" height="150" rx="16" fill="#fff" stroke="#2563EB" stroke-width="2"/><rect x="30" y="10" width="24" height="5" rx="2.5" fill="#C7D8FE"/><circle cx="42" cy="74" r="24" fill="#16A34A"/><polyline points="31 74 39 82 54 66" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="18" y="112" width="48" height="8" rx="4" fill="#C7D8FE"/><rect x="26" y="126" width="32" height="6" rx="3" fill="#E2E8F2"/></g>
+    <path d="M232 150c-14 0-20-8-20-8" fill="none" stroke="#93B4F8" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
+    <circle cx="80" cy="110" r="6" fill="#B9975B"/><circle cx="330" cy="92" r="4" fill="#93B4F8"/>
+   </svg>
+  </div>
+  <div class="ob-copy" id="side-copy">
+   <h2 data-s="1">Check credentials in seconds</h2><p data-s="1">Ask holders to prove one fact, like a degree or a CGPA, without seeing their documents.</p>
+   <h2 data-s="2" hidden>Holders see who is asking</h2><p data-s="2" hidden>Your organisation's name appears in their wallet when they scan your request.</p>
+   <h2 data-s="3" hidden>Check before you finish</h2><p data-s="3" hidden>Your organisation name goes into your verifier ID and can't be changed later.</p>
+   <h2 data-s="4" hidden>Registered with the trust registry</h2><p data-s="4" hidden>Wallets can confirm your requests come from you.</p>
+  </div>
+ </aside>
+ <div class="ob-main"><div class="ob-inner">
+  <ol class="stepper" id="stepper" aria-label="Setup progress" style="list-style:none;margin-top:0;padding-left:0">
+   <li class="stepper-step" data-i="1"><span class="stepper-circle">1</span>Account</li>
+   <li class="stepper-line" data-l="1" aria-hidden="true"></li>
+   <li class="stepper-step" data-i="2"><span class="stepper-circle">2</span>Organisation</li>
+   <li class="stepper-line" data-l="2" aria-hidden="true"></li>
+   <li class="stepper-step" data-i="3"><span class="stepper-circle">3</span>Review</li>
+   <li class="stepper-line" data-l="3" aria-hidden="true"></li>
+   <li class="stepper-step" data-i="4"><span class="stepper-circle">4</span>Verifier ID</li>
+  </ol>
+
+  <section class="panel" data-step="1">
+   <h1>Create your account</h1>
+   <p class="lead">You'll be the administrator for your organisation on this portal.</p>
+   <form id="ob-form-1" novalidate>
+    <div class="field" id="f-ob-name">
+     <label class="label" for="ob-name">Your name</label>
+     <input class="input" id="ob-name" autocomplete="name" placeholder="e.g. Anita Rao" required>
+     <div class="err" role="alert">Enter your name.</div>
+    </div>
+    <div class="field" id="f-ob-email">
+     <label class="label" for="ob-email">Work email</label>
+     <input class="input" id="ob-email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="name@yourcompany.com" required>
+     <div class="hint">Use your organisation's email. You'll sign in with it.</div>
+     <div class="err" role="alert">Enter a full email address, like name@yourcompany.com.</div>
+    </div>
+    <div class="row">
+     <div class="field" id="f-ob-pw">
+      <label class="label" for="ob-pw">Password</label>
+      <div class="pw"><input class="input" id="ob-pw" type="password" autocomplete="new-password" required><button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false" data-t="ob-pw"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+      <div class="hint">At least 12 characters.</div>
+      <div class="err" role="alert">Use at least 12 characters.</div>
+     </div>
+     <div class="field" id="f-ob-pw2">
+      <label class="label" for="ob-pw2">Confirm password</label>
+      <div class="pw"><input class="input" id="ob-pw2" type="password" autocomplete="new-password" required><button type="button" class="pw-toggle" aria-label="Show password" aria-pressed="false" data-t="ob-pw2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+      <div class="err" role="alert">Passwords don't match. Try again.</div>
+     </div>
+    </div>
+    <div class="actions"><button class="btn btn-primary" type="submit">Continue <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+   </form>
+  </section>
+
+  <section class="panel" data-step="2" hidden>
+   <h1>Your organisation</h1>
+   <p class="lead">Holders see this name when they scan your verification requests.</p>
+   <form id="ob-form-2" novalidate>
+    <div class="field" id="f-ob-org">
+     <label class="label" for="ob-org">Organisation name</label>
+     <input class="input" id="ob-org" autocomplete="organization" placeholder="As registered, e.g. Northwind Talent Pvt Ltd" required>
+     <div class="err" role="alert">Enter your organisation's registered name.</div>
+    </div>
+    <div class="row">
+     <div class="field" id="f-ob-type">
+      <label class="label" for="ob-type">Organisation type</label>
+      <select class="select" id="ob-type" required><option value="" disabled selected>Select the type</option><option>Employer</option><option>University or college</option><option>Bank or financial institution</option><option>Background verification agency</option><option>Government department</option><option value="__other">Other (type the exact name)</option></select>
+      <input class="input other" id="ob-type-other" placeholder="Type the organisation type" hidden aria-label="Organisation type, other">
+      <div class="err" role="alert">Choose one, or pick Other and type it.</div>
+     </div>
+     <div class="field" id="f-ob-reg">
+      <label class="label" for="ob-reg">Registration number <span class="opt">(optional)</span></label>
+      <input class="input mono" id="ob-reg" autocapitalize="characters" spellcheck="false" placeholder="CIN, GSTIN or AISHE code">
+     </div>
+    </div>
+    <div class="row">
+     <div class="field" id="f-ob-domain">
+      <label class="label" for="ob-domain">Official website</label>
+      <input class="input" id="ob-domain" autocapitalize="none" spellcheck="false" placeholder="e.g. northwind-talent.com" required>
+      <div class="hint">Domain only, without https://.</div>
+      <div class="err" role="alert">Enter a domain like yourcompany.com.</div>
+     </div>
+     <div class="field" id="f-ob-phone">
+      <label class="label" for="ob-phone">Contact phone <span class="opt">(optional)</span></label>
+      <input class="input" id="ob-phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210">
+      <div class="err" role="alert">Enter a 10-digit mobile number, like +91 98765 43210.</div>
+     </div>
+    </div>
+    <fieldset class="field vf-ob-fs" id="f-ob-use">
+     <legend class="label">What will you verify?</legend>
+     <div class="vf-ob-checks">
+      <label class="checkbox"><input type="checkbox" value="Degrees and marksheets" checked>Degrees and marksheets</label>
+      <label class="checkbox"><input type="checkbox" value="Employment records">Employment records</label>
+      <label class="checkbox"><input type="checkbox" value="Professional licences">Professional licences</label>
+      <label class="checkbox"><input type="checkbox" value="Identity and age">Identity and age</label>
+     </div>
+     <div class="hint">This only suggests schemas to import. You can verify anything later.</div>
+     <div class="err" role="alert">Choose at least one.</div>
+    </fieldset>
+    <div class="actions">
+     <button class="btn btn-secondary" type="button" data-back><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button>
+     <button class="btn btn-primary" type="submit">Review <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+   </form>
+  </section>
+
+  <section class="panel" data-step="3" hidden>
+   <h1>Review your details</h1>
+   <p class="lead">Check everything before we create your verifier ID. Use Edit to change a section.</p>
+   <div class="rcard"><div class="rcard-head"><h2>Administrator</h2><button type="button" class="btn-link" data-edit="1" aria-label="Edit administrator">Edit</button></div><dl class="kv"><div class="kv-row"><dt>Name</dt><dd data-v="name"></dd></div><div class="kv-row"><dt>Work email</dt><dd data-v="email"></dd></div></dl></div>
+   <div class="rcard"><div class="rcard-head"><h2>Organisation</h2><button type="button" class="btn-link" data-edit="2" aria-label="Edit organisation">Edit</button></div><dl class="kv"><div class="kv-row"><dt>Name</dt><dd data-v="org"></dd></div><div class="kv-row"><dt>Type</dt><dd data-v="type"></dd></div><div class="kv-row"><dt>Registration number</dt><dd data-v="reg"></dd></div><div class="kv-row"><dt>Official website</dt><dd data-v="domain"></dd></div><div class="kv-row"><dt>Contact phone</dt><dd data-v="phone"></dd></div><div class="kv-row"><dt>Will verify</dt><dd data-v="use"></dd></div></dl></div>
+   <div class="alert alert-warning" role="note"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></svg><div><div class="alert-title">The organisation name can't be changed later</div>It goes into your verifier ID, which wallets use to check your requests.</div></div>
+   <div class="actions">
+    <button class="btn btn-secondary" type="button" data-back><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button>
+    <button class="btn btn-primary" type="button" id="ob-create">Create verifier ID <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+   </div>
+  </section>
+
+  <section class="panel" data-step="4" hidden>
+   <h1>Your verifier ID</h1>
+   <p class="lead">Wallets use it to confirm that requests really come from you.</p>
+   <ol class="progress-list" id="ob-plist">
+    <li data-p="1"><span class="pl-num">1</span><div class="pl-body"><div class="pl-title">Account created <span class="badge"></span></div></div></li>
+    <li data-p="2"><span class="pl-num">2</span><div class="pl-body"><div class="pl-title">Verifier ID created <span class="badge"></span></div></div></li>
+    <li data-p="3"><span class="pl-num">3</span><div class="pl-body"><div class="pl-title">Registered with the trust registry <span class="badge"></span></div></div></li>
+   </ol>
+   <div class="rcard">
+    <div class="rcard-head"><h2 id="ob-org-title">Organisation</h2><span class="badge badge-default" id="ob-id-badge">Not set up</span></div>
+    <dl class="kv">
+     <div class="kv-row"><dt>Administrator</dt><dd id="ob-admin"></dd></div>
+     <div class="kv-row"><dt>Official website</dt><dd id="ob-site"></dd></div>
+    </dl>
+    <details class="more"><summary>Show all details</summary><dl class="kv gdetails" id="ob-details"></dl><p class="hint" style="margin-top:var(--space-3)">Keep a copy: it identifies your organisation and holds no secrets.</p></details>
+   </div>
+   <div class="actions"><span class="hint" id="ob-open-hint">Available once you're registered.</span><button class="btn btn-primary" type="button" id="ob-open" disabled>Open the portal <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+  </section>
+ </div></div>
+</main>
+</div>
+<div id="app-wrap" hidden>
+
+<div class="app" id="app">
+ <header class="topbar">
+  <a class="brand" href="#verifications" data-nav="verifications"><span class="brand-mark"><svg class="vtx-mark" aria-hidden="true" focusable="false" viewBox="0 0 197 212" fill="none"><path d="M51.2467 35.0721C35.6061 41.6291 10.1866 48.4865 3.72624 50.1883C2.82345 50.4262 2.21435 51.234 2.25359 52.1668C2.6521 61.6417 5.44224 111.49 20.8171 139.606C38.7751 172.446 89.326 203.843 97.0353 208.501C97.6667 208.883 98.3828 208.876 99.0074 208.483C106.573 203.728 155.825 171.953 173.873 139.606C189.506 111.588 193.552 61.9497 194.207 52.2555C194.273 51.2796 193.626 50.4356 192.673 50.2163C185.8 48.6355 158.898 42.2218 142.543 35.0721C125.401 27.5778 104.865 8.164 99.4115 2.83438C98.6301 2.07081 97.4061 2.05309 96.6039 2.79471C90.897 8.07026 69.1109 27.583 51.2467 35.0721Z" stroke="#1456FF" stroke-width="4.5"/><path d="M98.2539 193.908C97.4002 195.838 96.5333 197.762 95.6592 199.681C92.3251 197.625 85.787 193.474 77.9033 187.85C84.7827 171.166 91.5901 154.453 98.2539 137.683V193.908ZM98.2539 104.547C94.7177 104.495 92.79 107.558 91.6807 111.327C84.8728 134.594 76.5585 157.388 66.7979 179.565C61.471 175.403 55.9495 170.793 50.6572 165.879C58.8525 146.822 65.9538 127.268 71.9082 107.31C73.0939 102.872 75.0286 98.6674 77.6279 94.8774C81.4374 89.7829 86.9336 86.203 93.1387 84.7759C94.8288 84.3872 96.5419 84.1655 98.2539 84.1069V104.547ZM98.2539 69.728C79.5014 70.0105 64.0508 82.3529 58.3291 101.93C53.0878 119.883 46.8605 137.524 39.6797 154.777C34.4632 148.961 29.8984 142.9 26.5547 136.786C26.2798 136.283 26.0094 135.773 25.7432 135.255C30.8395 122.111 35.385 108.747 39.3613 95.1978C47.6984 67.1411 71.6546 49.755 98.2539 49.5649V69.728ZM98.2539 9.0835V35.3062C64.1345 35.6014 35.3295 57.5092 25.4521 91.2622C23.1439 99.1498 20.649 106.929 17.9775 114.604C10.1972 86.658 9.3125 54.3618 9.3125 54.3618C9.3631 54.3488 38.0517 46.9878 54.7305 39.9956C73.9057 31.9568 97.9611 8.95669 98.0449 8.87646C98.0475 8.87907 98.1197 8.94929 98.2539 9.0835Z" fill="#003ACF"/><path d="M98.2539 84.1069C102.828 83.9505 107.397 84.9616 111.514 87.0845C123.505 93.1957 129.05 106.469 125.055 120.247C117.69 145.643 108.743 170.19 98.2539 193.908V137.683C98.6208 136.76 98.9904 135.837 99.3564 134.914C102.274 127.55 104.121 119.762 106.972 110.501C104.829 108.662 102.718 105.506 99.9707 104.792C99.3599 104.633 98.7885 104.555 98.2539 104.547V84.1069ZM98.2539 49.5649C105.164 49.5156 112.252 50.6263 119.291 53.0122C151.033 63.7714 167.888 96.8147 158.315 130.043C154.93 141.694 151.205 153.237 147.15 164.662C136.604 174.629 124.989 183.412 115.75 189.861C124.809 168.326 132.589 146.25 139.036 123.746C146.874 96.3846 127.642 70.2813 99.7832 69.731C99.2711 69.7208 98.7613 69.7204 98.2539 69.728V49.5649ZM98.4629 8.87646C98.5468 8.95669 122.602 31.9568 141.777 39.9956C158.456 46.9878 187.145 54.3488 187.195 54.3618C187.195 54.3618 185.918 100.985 172.937 130.667C172.961 130.574 172.987 130.481 173.012 130.388C185.823 82.0409 149.258 35.4156 99.1338 35.3032C98.8401 35.3026 98.5468 35.3036 98.2539 35.3062V9.0835C98.3881 8.94929 98.4603 8.87907 98.4629 8.87646Z" fill="#1456FF"/></svg></span><span class="brand-name">VeriTrustX<small>Verifier portal</small></span></a>
+  <div class="topbar-search"><label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search verifications and schemas" aria-label="Search"></label></div>
+  <div class="topbar-right">
+   <button type="button" class="icon-btn" aria-label="Notifications"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></button>
+   <div class="umenu"><button type="button" class="user" id="u-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="u-menu" aria-label="Account menu"><span class="avatar" id="u-initials">AR</span><svg class="user-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="menu" id="u-menu" role="menu" aria-label="Account" hidden><div class="menu-who"><span class="avatar avatar-md" id="um-ini">AR</span><div class="menu-who-text"><b id="u-name">Anita Rao</b><small id="u-email">verify@northwind-talent.example</small><small id="u-org">Northwind Talent Pvt Ltd</small><span class="badge badge-info">Verifier</span></div></div><div class="menu-sep"></div><button type="button" role="menuitem" class="menu-it" data-soon="Settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button><button type="button" role="menuitem" class="menu-it" data-soon="Security"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6z"/></svg>Security</button><div class="menu-sep"></div><button type="button" role="menuitem" class="menu-it red" data-soon="Sign out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/></svg>Sign out</button></div></div>
+  </div>
+ </header>
+ <div class="app-body">
+  <nav class="sidenav" aria-label="Main">
+   <button type="button" class="nav-item active" data-nav="verifications" aria-current="page"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg><span class="nav-text">Verifications</span></button>
+   <button type="button" class="nav-item" data-nav="schemas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v6.5c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5V5.5"/><path d="M4.5 12v6.5c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5V12"/></svg><span class="nav-text">Schemas</span></button>
+  </nav>
+  <main class="main">
+   <section class="view page" data-view="verifications">
+    <div class="page-header">
+     <div><h1 class="page-title">Verifications</h1><p class="page-desc">Ask a holder to prove one fact from their credential.</p></div>
+     <button type="button" class="btn btn-primary btn-auto" id="vr-new"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New verification</button>
+    </div>
+    <div class="table-wrap">
+     <table class="table" aria-label="Verification requests">
+      <thead><tr><th>Request</th><th>Schema</th><th>Mode</th><th>Holder</th><th>Created</th><th>Status</th></tr></thead>
+      <tbody id="vr-body"></tbody>
+     </table>
+    </div>
+   </section>
+   <section class="view page" data-view="schemas" hidden>
+    <div class="page-header">
+     <div><h1 class="page-title">Schemas</h1><p class="page-desc">The credentials you can ask holders to prove.</p></div>
+     <button type="button" class="btn btn-primary btn-auto" id="sc-new"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Import schema</button>
+    </div>
+    <div class="vf-toolbar">
+     <span class="vf-count" id="sc-count"></span>
+     <div class="vf-seg" role="group" aria-label="View">
+      <button type="button" class="vf-seg-btn on" data-view-mode="list" aria-pressed="true" aria-label="List view" title="List view"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></button>
+      <button type="button" class="vf-seg-btn" data-view-mode="card" aria-pressed="false" aria-label="Card view" title="Card view"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></button>
+     </div>
+    </div>
+    <div class="vf-cards" id="sc-grid" hidden></div>
+    <div class="table-wrap" id="sc-table">
+     <table class="table" aria-label="Imported schemas">
+      <thead><tr><th>Credential type</th><th>Schema</th><th>Fields</th><th>Imported</th><th>Status</th></tr></thead>
+      <tbody id="sc-body"></tbody>
+     </table>
+    </div>
+   </section>
+  </main>
+ </div>
+</div>
+
+<!-- New verification -->
+<div class="modal-overlay" id="vr-modal" hidden>
+ <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="vr-title">
+  <div class="modal-header"><h2 id="vr-title">New verification</h2><button type="button" class="icon-btn" data-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <form id="vr-form" novalidate>
+   <div class="modal-body" id="vr-step-form">
+    <div class="vf-noschema" id="vr-noschema" hidden></div>
+    <div id="vr-fields">
+    <div class="vf-sec">
+     <span class="vf-num" aria-hidden="true">1</span>
+     <div><h3>Credential</h3><p class="vf-sub">The schema and credential type the holder must have.</p>
+      <div class="grid-2">
+       <div class="field" id="f-vr-schema"><label class="label" for="vr-schema">Schema</label><select class="select" id="vr-schema"></select></div>
+       <div class="field" id="f-vr-type"><label class="label" for="vr-type">Credential type</label><select class="select" id="vr-type"></select></div>
+      </div>
+     </div>
+    </div>
+    <div class="vf-sec">
+     <span class="vf-num" aria-hidden="true">2</span>
+     <div><h3>Verification mode</h3><p class="vf-sub">Where the proof is checked.</p>
+      <div class="vf-modes" role="radiogroup" aria-label="Verification mode">
+       <label class="vf-mode radio"><input type="radio" name="vr-mode" value="off" checked><span><b>Instant (off-chain)</b><small>Checked right away by you. Nothing is written to the ledger.</small></span></label>
+       <label class="vf-mode radio"><input type="radio" name="vr-mode" value="on"><span><b>Recorded (on-chain)</b><small>Checked on the ledger, so anyone can confirm the result later.</small></span></label>
+      </div>
+     </div>
+    </div>
+    <div class="vf-sec">
+     <span class="vf-num" aria-hidden="true">3</span>
+     <div><h3>Condition</h3><p class="vf-sub">The one fact the holder proves, without showing the credential.</p>
+      <div class="vf-grid-3">
+       <div class="field" id="f-vr-field"><label class="label" for="vr-field">Field</label><select class="select" id="vr-field"></select></div>
+       <div class="field" id="f-vr-op"><label class="label" for="vr-op">Rule</label><select class="select" id="vr-op"></select></div>
+       <div class="field" id="f-vr-val"><label class="label" for="vr-val">Value</label><input class="input" id="vr-val" autocomplete="off" placeholder="e.g. 7.20"><div class="hint" id="vr-val-hint"></div><div class="err" role="alert" id="vr-val-err">Enter a value.</div></div>
+      </div>
+     </div>
+    </div>
+    <div class="vf-sec">
+     <span class="vf-num" aria-hidden="true">4</span>
+     <div><h3>Holder <span class="opt">(optional)</span></h3><p class="vf-sub">Lock the request to one wallet, or leave it open to anyone.</p>
+      <div class="field" id="f-vr-did"><label class="label" for="vr-did">Holder DID <span class="opt">(optional)</span></label><input class="input mono" id="vr-did" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="did:iden3:fabric:test:2B…"><div class="hint">Leave empty so any holder with a matching credential can answer.</div><div class="err" role="alert">Enter a full DID that starts with did:, or leave it empty.</div></div>
+     </div>
+    </div>
+    <div class="vf-sec">
+     <span class="vf-num" aria-hidden="true">5</span>
+     <div><h3>Trusted issuers</h3><p class="vf-sub">Who may have issued the credential.</p>
+      <p class="inv-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg><span>The trust registry checks that the issuer is accredited for this schema and credential type. Proofs from issuers it doesn't know are not accepted.</span></p>
+     </div>
+    </div>
+    </div>
+   </div>
+   <div class="modal-body" id="vr-step-qr" hidden>
+    <div class="vf-qr-wrap">
+     <div class="vf-qr" id="vr-qr-box"><canvas id="vr-qr" width="290" height="290" aria-label="Request code for the holder to scan"></canvas><div class="vf-qr-done" id="vr-qr-done" hidden><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg></span>Proof checked</div></div>
+     <div class="vf-res">
+      <div class="vf-res-head"><h3 id="vr-res-title">Ready to scan</h3><span class="badge badge-info" id="vr-res-badge">Waiting</span></div>
+      <p class="vf-res-lead" id="vr-res-lead">Ask the holder to scan this code with their wallet.</p>
+      <dl class="kv" id="vr-res-facts"></dl>
+      <div class="vf-link"><code id="vr-link"></code><button type="button" class="btn-chip" id="vr-link-copy">Copy link</button></div>
+      <div class="vf-waiting" id="vr-waiting"><span class="spinner" aria-hidden="true"></span>Waiting for the holder</div>
+     </div>
+    </div>
+   </div>
+   <div class="modal-footer" id="vr-foot-form">
+    <button type="button" class="btn btn-secondary btn-auto" data-close>Cancel</button>
+    <button type="submit" class="btn btn-primary btn-auto" id="vr-submit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>Generate QR request</button>
+   </div>
+   <div class="modal-footer" id="vr-foot-qr" hidden>
+    <button type="button" class="btn btn-primary btn-auto" data-close>Done</button>
+   </div>
+  </form>
+ </div>
+</div>
+
+<!-- Verification detail -->
+<div class="modal-overlay" id="vd-modal" hidden>
+ <div class="modal" role="dialog" aria-modal="true" aria-labelledby="vd-title">
+  <div class="modal-header"><h2 id="vd-title">Verification</h2><button type="button" class="icon-btn" data-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="modal-body">
+   <div class="dt-head"><div><div class="dt-name" id="vd-name"></div><div class="t-sub" id="vd-sub"></div></div><span class="badge" id="vd-badge"></span></div>
+   <dl class="kv dt-facts" id="vd-facts"></dl>
+  </div>
+  <div class="modal-footer"><button type="button" class="btn btn-secondary btn-auto" data-close>Close</button><button type="button" class="btn btn-primary btn-auto" id="vd-qr" hidden>Show QR code</button></div>
+ </div>
+</div>
+
+<!-- Import schema -->
+<div class="modal-overlay" id="si-modal" hidden>
+ <div class="modal" role="dialog" aria-modal="true" aria-labelledby="si-title">
+  <div class="modal-header"><h2 id="si-title">Import schema</h2><button type="button" class="icon-btn" data-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <form id="si-form" novalidate>
+   <div class="modal-body">
+    <div class="field" id="f-si-url"><label class="label" for="si-url">Schema address</label><input class="input mono" id="si-url" type="url" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="https://schemas.example.org/…/1"><div class="hint">Paste the link the issuer published for this credential.</div><div class="err" role="alert" id="si-url-err">Enter a full address that starts with https://.</div></div>
+    <p class="inv-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg><span>We read the credential type and its fields from the address. You can then use it in a verification.</span></p>
+   </div>
+   <div class="modal-footer">
+    <button type="button" class="btn btn-secondary btn-auto" data-close>Cancel</button>
+    <button type="submit" class="btn btn-primary btn-auto" id="si-submit">Import schema</button>
+   </div>
+  </form>
+ </div>
+</div>
+
+<!-- Schema detail -->
+<div class="modal-overlay" id="sd-modal" hidden>
+ <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sd-title">
+  <div class="modal-header"><h2 id="sd-title">Schema</h2><button type="button" class="icon-btn" data-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="modal-body">
+   <div class="dt-head"><div><div class="dt-name" id="sd-name"></div><div class="t-sub" id="sd-sub"></div></div><span class="badge badge-success">Active</span></div>
+   <dl class="kv dt-facts" id="sd-facts"></dl>
+   <div class="alert alert-warning" role="note" style="margin:var(--space-5) 0 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/></svg><div><div class="alert-title">Removing it can't be undone</div><span id="sd-warn">You can't start new verifications with it. Requests still waiting stop working.</span></div></div>
+  </div>
+  <div class="modal-footer"><button type="button" class="btn btn-secondary btn-auto" data-close>Close</button><button type="button" class="btn btn-danger btn-auto" id="sd-remove">Remove schema</button></div>
+ </div>
+</div>
+
+<div class="toast" id="d-toast" role="status" hidden></div>
+</div>
+<script>
+/* Verifier onboarding: Account -> Organisation -> Review -> Verifier ID.
+   Front end only, following the RTAO setup wizard. Entries stay in memory (passwords are never stored).
+   Step 4 is mocked: the DID, public key and registry transaction are generated in the browser. */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$('ob')) return;
+  var current = 1, returnTo = null, created = false, profile = null;
+  var CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  var EYE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var EYE_OFF = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function fmtDate(d) { return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+  function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  /* ---------- navigation ---------- */
+  function go(n) {
+    if (created && n < 4) return;
+    if (n === 3) { fillReview(); returnTo = null; }
+    current = n;
+    document.querySelectorAll('#ob .panel').forEach(function (p) { p.hidden = +p.dataset.step !== n; });
+    document.querySelectorAll('#stepper .stepper-step').forEach(function (s) {
+      var i = +s.dataset.i, c = s.querySelector('.stepper-circle');
+      s.classList.toggle('active', i === n); s.classList.toggle('completed', i < n);
+      if (i === n) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current');
+      c.innerHTML = i < n ? CHECK : String(i); c.setAttribute('aria-label', i < n ? 'Done' : 'Step ' + i);
+    });
+    document.querySelectorAll('#stepper .stepper-line').forEach(function (l) { l.classList.toggle('completed', +l.dataset.l < n); });
+    document.querySelectorAll('#side-copy [data-s], #ob .ob-art [data-s]').forEach(function (e) { e.toggleAttribute('hidden', +e.dataset.s !== n); });
+    window.scrollTo(0, 0);
+    var h = document.querySelector('#ob .panel[data-step="' + n + '"] h1');
+    if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  }
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('#ob [data-back]')) { e.preventDefault(); go(Math.max(1, current - 1)); return; }
+    var b = e.target.closest('#ob [data-edit]'); if (b) { returnTo = 3; go(+b.dataset.edit); }
+  });
+
+  /* ---------- field helpers ---------- */
+  function setErr(id, bad) {
+    $('f-' + id).classList.toggle('has-error', bad);
+    [$(id), $(id + '-other')].forEach(function (el) { if (el) { el.classList.toggle('input-error', bad); el.setAttribute('aria-invalid', bad); } });
+  }
+  function wire(rules) {
+    Object.keys(rules).forEach(function (id) {
+      var el = $(id); if (!el) return;
+      var recheck = function () { if ($('f-' + id).classList.contains('has-error')) setErr(id, !rules[id]()); };
+      el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', recheck);
+      if ($(id + '-other')) $(id + '-other').addEventListener('input', recheck);
+    });
+  }
+  function validate(rules) {
+    var first = null;
+    Object.keys(rules).forEach(function (id) { var ok = rules[id](); setErr(id, !ok); if (!ok && !first) first = id; });
+    if (first) { var o = $(first + '-other'); var t = o && !o.hidden ? o : ($(first).tagName === 'FIELDSET' ? $(first).querySelector('input') : $(first)); t.focus(); }
+    return !first;
+  }
+  document.querySelectorAll('#ob .pw-toggle').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var i = $(b.dataset.t), show = i.type === 'password'; i.type = show ? 'text' : 'password';
+      b.setAttribute('aria-label', show ? 'Hide password' : 'Show password'); b.setAttribute('aria-pressed', show);
+      b.innerHTML = show ? EYE : EYE_OFF;
+    });
+  });
+
+  /* ---------- step 1: account ---------- */
+  var r1 = {
+    'ob-name': function () { return $('ob-name').value.trim().length > 1; },
+    'ob-email': function () { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('ob-email').value.trim()); },
+    'ob-pw': function () { return $('ob-pw').value.length >= 12; },
+    'ob-pw2': function () { return $('ob-pw2').value.length > 0 && $('ob-pw2').value === $('ob-pw').value; }
+  };
+  wire(r1);
+  $('ob-form-1').addEventListener('submit', function (e) { e.preventDefault(); if (validate(r1)) go(returnTo || 2); });
+
+  /* ---------- step 2: organisation ---------- */
+  $('ob-type').addEventListener('change', function () { var o = $('ob-type-other'); o.hidden = this.value !== '__other'; if (!o.hidden) o.focus(); });
+  $('ob-domain').addEventListener('blur', function () { this.value = this.value.trim().replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/.*$/, '').toLowerCase(); });
+  $('ob-phone').addEventListener('blur', function () { var d = this.value.replace(/\D/g, ''); if (d.length === 12 && d.indexOf('91') === 0) d = d.slice(2); if (d.length === 10) this.value = '+91 ' + d.slice(0, 5) + ' ' + d.slice(5); });
+  function uses() { return [].slice.call(document.querySelectorAll('#f-ob-use input:checked')).map(function (i) { return i.value; }); }
+  var r2 = {
+    'ob-org': function () { return $('ob-org').value.trim().length > 1; },
+    'ob-type': function () { var v = $('ob-type').value; return !!v && (v !== '__other' || $('ob-type-other').value.trim().length > 1); },
+    'ob-domain': function () { return /^(?!-)[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test($('ob-domain').value.trim().replace(/^https?:\/\//i, '').replace(/\/.*$/, '')); },
+    'ob-phone': function () { var d = $('ob-phone').value.replace(/\D/g, ''); return !d || d.length === 10 || (d.length === 12 && d.indexOf('91') === 0); },
+    'ob-use': function () { return uses().length > 0; }
+  };
+  wire(r2);
+  document.querySelectorAll('#f-ob-use input').forEach(function (i) { i.addEventListener('change', function () { if ($('f-ob-use').classList.contains('has-error')) setErr('ob-use', !r2['ob-use']()); }); });
+  $('ob-form-2').addEventListener('submit', function (e) { e.preventDefault(); $('ob-domain').dispatchEvent(new Event('blur')); $('ob-phone').dispatchEvent(new Event('blur')); if (validate(r2)) go(3); });
+
+  /* ---------- step 3: review ---------- */
+  function values() {
+    var t = $('ob-type');
+    return {
+      name: $('ob-name').value.trim(), email: $('ob-email').value.trim().toLowerCase(),
+      org: $('ob-org').value.trim(), type: t.value === '__other' ? $('ob-type-other').value.trim() : t.value,
+      reg: $('ob-reg').value.trim().toUpperCase(), domain: $('ob-domain').value.trim(), phone: $('ob-phone').value.trim(), use: uses()
+    };
+  }
+  function fillReview() {
+    var v = values();
+    document.querySelectorAll('#ob [data-v]').forEach(function (dd) {
+      var k = dd.dataset.v, x = k === 'use' ? v.use.join(', ') : v[k];
+      dd.textContent = x || 'Not given';
+      dd.style.color = x ? '' : 'var(--color-muted)';
+    });
+  }
+
+  /* ---------- step 4: verifier ID (mocked) ---------- */
+  function rnd(chars, n) { var a = new Uint8Array(n), out = ''; crypto.getRandomValues(a); for (var i = 0; i < n; i++) out += chars[a[i] % chars.length]; return out; }
+  var B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz', HEX = '0123456789abcdef';
+  function setStep(i, state) {
+    var li = document.querySelector('#ob-plist [data-p="' + i + '"]'), badge = li.querySelector('.badge');
+    li.classList.toggle('is-done', state === 'done'); li.classList.toggle('is-wait', state === 'wait');
+    li.querySelector('.pl-num').innerHTML = state === 'done' ? CHECK.replace('width="14" height="14"', 'width="12" height="12"') : String(i);
+    badge.className = 'badge ' + (state === 'done' ? 'badge-success' : state === 'wait' ? 'badge-warning' : 'badge-default');
+    badge.textContent = state === 'done' ? 'Done' : state === 'wait' ? 'In progress' : 'Not started';
+  }
+  function details() {
+    var rows = [['Verifier DID', '<code>' + esc(profile.did) + '</code> <button type="button" class="btn-chip" data-ob-copy="' + esc(profile.did) + '">Copy</button>'], ['Public key', '<code>' + profile.publicKey.slice(0, 24) + '…</code>'], ['Organisation type', esc(profile.type)], ['Registration number', esc(profile.reg || 'Not given')], ['Created', fmtDate(profile.created)]];
+    if (profile.tx) rows.push(['Registry transaction', '<code>' + profile.tx.slice(0, 20) + '…</code> <button type="button" class="btn-chip" data-ob-copy="' + profile.tx + '">Copy</button>']);
+    $('ob-details').innerHTML = rows.map(function (r) { return '<div class="kv-row"><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('');
+  }
+  $('ob-create').addEventListener('click', function () {
+    var btn = this; btn.disabled = true; btn.innerHTML = '<span class="spinner" aria-hidden="true"></span>Creating verifier ID';
+    document.querySelector('#ob .panel[data-step="3"] [data-back]').disabled = true;
+    setTimeout(function () {
+      var v = values();
+      profile = { name: v.name, email: v.email, org: v.org, type: v.type, reg: v.reg, domain: v.domain, phone: v.phone, use: v.use, created: new Date(), did: 'did:iden3:fabric:test:' + rnd(B58, 42), publicKey: rnd(HEX, 64) };
+      $('ob-org-title').textContent = v.org; $('ob-admin').textContent = v.name + ' · ' + v.email; $('ob-site').textContent = v.domain;
+      details();
+      created = true;
+      setStep(1, 'done'); setStep(2, 'wait'); setStep(3, 'idle');
+      $('ob-id-badge').className = 'badge badge-warning'; $('ob-id-badge').textContent = 'In progress';
+      go(4);
+      setTimeout(function () {
+        setStep(2, 'done'); setStep(3, 'wait');
+        setTimeout(function () {
+          profile.tx = rnd(HEX, 64); details();
+          setStep(3, 'done');
+          $('ob-id-badge').className = 'badge badge-success'; $('ob-id-badge').textContent = 'Registered';
+          $('ob-open').disabled = false; $('ob-open-hint').hidden = true;
+        }, 2500);
+      }, 1200);
+    }, 900);
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ob-copy]'); if (!b) return;
+    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1200); };
+    try { navigator.clipboard.writeText(b.dataset.obCopy).then(done, done); } catch (x) { done(); }
+  });
+  $('ob-open').addEventListener('click', function () {
+    try { sessionStorage.setItem('vf.profile', JSON.stringify(profile)); } catch (x) {}
+    if (window.VF_OPEN_PORTAL) window.VF_OPEN_PORTAL(profile); else location.href = 'index.html#verifications';
+  });
+
+  window.VFOnboarding = {
+    go: go, current: function () { return current; },
+    fill: function () {
+      $('ob-name').value = 'Anita Rao'; $('ob-email').value = 'verify@northwind-talent.example'; $('ob-pw').value = $('ob-pw2').value = 'Sample-Passw0rd-2026';
+      $('ob-org').value = 'Northwind Talent Pvt Ltd'; $('ob-type').value = 'Employer'; $('ob-domain').value = 'northwind-talent.example';
+    }
+  };
+  go(1);
+})();
+
+</script>
+<script>
+/* Verifier portal front end. Backend is mocked in memory: schemas, verification requests,
+   the QR payload and the holder's answer are all placeholders generated in the browser. */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function fmtDate(d) { return d.getDate() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getFullYear(); }
+  function fmtTime(d) { var h = d.getHours(), m = ('0' + d.getMinutes()).slice(-2); return (h % 12 || 12) + ':' + m + ' ' + (h < 12 ? 'AM' : 'PM'); }
+  function when(d) { return fmtDate(d) + ', ' + fmtTime(d); }
+  function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function hex(n) { var a = new Uint8Array(n), s = ''; crypto.getRandomValues(a); for (var i = 0; i < n; i++) s += ('0' + a[i].toString(16)).slice(-2); return s; }
+  function shortDid(d) { return d.length > 28 ? d.slice(0, 18) + '…' + d.slice(-6) : d; }
+  function ago(min) { return new Date(Date.now() - min * 60000); }
+  var PLUS = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  var UPLOAD = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>';
+
+  /* ---------- mocked data ---------- */
+  /* Field labels and scaling are a guess: the schema stores cgpa_x100, the old UI asked for "7.20". */
+  var DEGREE_FIELDS = [
+    { key: 'cgpa_x100', label: 'CGPA', kind: 'num', scale: 100, dp: 2, hint: 'Out of 10, like 7.20' },
+    { key: 'name', label: 'Name', kind: 'text' },
+    { key: 'rool_number', label: 'Roll number', kind: 'text' },
+    { key: 'yearOfPassing', label: 'Year of passing', kind: 'num', scale: 1, dp: 0, hint: 'Four digits, like 2024' }
+  ];
+  var schemas = [{
+    id: 's1', name: 'university-degree-credential', version: '1', type: 'BA',
+    url: 'https://schemas.localtest.me/schemas/university-degree-credential/1',
+    fields: DEGREE_FIELDS, imported: new Date(2026, 10, 3, 10, 42)
+  }];
+  var OPS = {
+    eq: ['Equals (=)', '='], ne: ['Not equal to (≠)', '≠'], gt: ['Greater than (>)', '>'], lt: ['Less than (<)', '<'],
+    in: ['Is one of', 'is one of'], nin: ['Is not one of', 'is not one of']
+  };
+  var NUM_OPS = ['eq', 'ne', 'gt', 'lt', 'in', 'nin'], TEXT_OPS = ['eq', 'ne', 'in', 'nin'];
+  var STATUS = { Waiting: 'badge-info', Verified: 'badge-success', 'Not verified': 'badge-error', Expired: 'badge-error' };
+  var seq = 3;
+  var requests = [
+    { id: 'r3', schema: 's1', type: 'BA', field: 'cgpa_x100', op: 'gt', value: '7.00', mode: 'off', did: '', created: ago(115), status: 'Verified', checked: ago(112), ref: 'VR-' + hex(4).toUpperCase() },
+    { id: 'r2', schema: 's1', type: 'BA', field: 'yearOfPassing', op: 'eq', value: '2025', mode: 'on', did: 'did:iden3:fabric:test:2BcV7nQ4k1xPz9eTm3aRf8LwYh6s', created: new Date(2026, 10, 7, 16, 5), status: 'Not verified', checked: new Date(2026, 10, 7, 16, 9), ref: 'VR-' + hex(4).toUpperCase() },
+    { id: 'r1', schema: 's1', type: 'BA', field: 'cgpa_x100', op: 'gt', value: '6.50', mode: 'off', did: '', created: new Date(2026, 10, 5, 11, 30), status: 'Expired', ref: 'VR-' + hex(4).toUpperCase() }
+  ];
+  function schemaById(id) { return schemas.filter(function (s) { return s.id === id; })[0]; }
+  function fieldOf(r) { var s = schemaById(r.schema); var f = s && s.fields.filter(function (x) { return x.key === r.field; })[0]; return f || { key: r.field, label: r.field, kind: 'text' }; }
+  function condText(r) { var f = fieldOf(r); var o = OPS[r.op]; return f.label + ' ' + o[1] + ' ' + (r.op === 'in' || r.op === 'nin' ? r.value.split(',').map(function (v) { return v.trim(); }).join(', ') : r.value); }
+  function schemaLabel(s) { return s.name + ' (v' + s.version + ')'; }
+
+  /* ---------- views ---------- */
+  function show(view) {
+    if (view !== 'schemas') view = 'verifications';
+    document.querySelectorAll('#app .view').forEach(function (v) { v.hidden = v.dataset.view !== view; });
+    document.querySelectorAll('#app .nav-item').forEach(function (n) { var on = n.dataset.nav === view; n.classList.toggle('active', on); if (on) n.setAttribute('aria-current', 'page'); else n.removeAttribute('aria-current'); });
+  }
+  document.addEventListener('click', function (e) {
+    var n = e.target.closest('[data-nav]'); if (!n) return;
+    e.preventDefault(); show(n.dataset.nav); try { history.replaceState(null, '', '#' + n.dataset.nav); } catch (x) {}
+  });
+  show((location.hash || '').slice(1));
+
+  function toast(msg) { var t = $('d-toast'); t.textContent = msg; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(function () { t.hidden = true; }, 3200); }
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-soon]'); if (b) toast(b.dataset.soon + ' is not part of this prototype.'); });
+
+  /* ---------- empty states (light spot art in DS blues) ---------- */
+  var ART = {
+    verify: '<svg viewBox="0 0 400 320" aria-hidden="true"><ellipse cx="200" cy="292" rx="140" ry="13" fill="#2563EB" opacity=".08"/><circle cx="200" cy="160" r="110" fill="#DCE7FE"/><rect x="120" y="70" width="160" height="190" rx="22" fill="#fff"/><g fill="#2563EB"><rect x="146" y="96" width="38" height="38" rx="6"/><rect x="216" y="96" width="38" height="38" rx="6"/><rect x="146" y="166" width="38" height="38" rx="6"/></g><g fill="#fff"><rect x="155" y="105" width="20" height="20" rx="3"/><rect x="225" y="105" width="20" height="20" rx="3"/><rect x="155" y="175" width="20" height="20" rx="3"/></g><g fill="#C7D8FE"><rect x="196" y="100" width="10" height="10" rx="2"/><rect x="196" y="122" width="10" height="10" rx="2"/><rect x="216" y="146" width="10" height="10" rx="2"/><rect x="236" y="166" width="10" height="10" rx="2"/><rect x="216" y="186" width="10" height="10" rx="2"/><rect x="196" y="166" width="10" height="10" rx="2"/><rect x="146" y="146" width="10" height="10" rx="2"/></g><rect x="146" y="224" width="108" height="10" rx="5" fill="#C7D8FE"/><circle cx="276" cy="208" r="34" fill="#16A34A"/><path d="m262 208 10 10 18-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="110" cy="96" r="9" fill="#B9975B"/><circle cx="314" cy="104" r="6" fill="#93B4FA"/></svg>',
+    schema: '<svg viewBox="0 0 400 320" aria-hidden="true"><ellipse cx="200" cy="292" rx="140" ry="13" fill="#2563EB" opacity=".08"/><circle cx="200" cy="160" r="110" fill="#DCE7FE"/><rect x="140" y="58" width="150" height="196" rx="18" fill="#fff" stroke="#C7D8FE" stroke-width="2" transform="rotate(6 215 156)"/><rect x="112" y="70" width="160" height="196" rx="18" fill="#fff"/><rect x="134" y="92" width="40" height="40" rx="11" fill="#2563EB"/><path d="M148 104c-3 0-4 2-4 4v3c0 2-1 3-3 3 2 0 3 1 3 3v3c0 2 1 4 4 4M160 104c3 0 4 2 4 4v3c0 2 1 3 3 3-2 0-3 1-3 3v3c0 2-1 4-4 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><rect x="186" y="98" width="66" height="10" rx="5" fill="#2563EB"/><rect x="186" y="116" width="44" height="8" rx="4" fill="#C7D8FE"/><g fill="#EEF4FF" stroke="#C7D8FE" stroke-width="2"><rect x="134" y="152" width="62" height="24" rx="12"/><rect x="204" y="152" width="48" height="24" rx="12"/><rect x="134" y="186" width="82" height="24" rx="12"/><rect x="134" y="220" width="54" height="24" rx="12"/></g><circle cx="282" cy="236" r="30" fill="#B9975B"/><path d="M282 222v28M268 236h28" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="104" cy="226" r="7" fill="#93B4FA"/></svg>'
+  };
+  function emptyState(art, title, desc, action) {
+    return '<div class="empty-ill"><span class="empty-art">' + ART[art] + '</span><h3>' + title + '</h3><p>' + desc + '</p>' + (action ? '<div class="empty-act">' + action + '</div>' : '') + '</div>';
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-empty]'); if (b) { var t = $(b.dataset.empty); if (t) t.click(); } });
+
+  /* ---------- search ---------- */
+  var query = '';
+  $('q').addEventListener('input', function () { query = this.value.trim().toLowerCase(); drawRequests(); drawSchemas(); });
+  function match(text) { return !query || text.toLowerCase().indexOf(query) !== -1; }
+
+  /* ---------- verifications table ---------- */
+  function drawRequests() {
+    var list = requests.filter(function (r) { var s = schemaById(r.schema); return match([condText(r), r.type, s ? schemaLabel(s) : '', r.status, r.ref].join(' ')); });
+    if (!requests.length) { $('vr-body').innerHTML = '<tr class="t-empty"><td colspan="6">' + emptyState('verify', 'No verifications yet', 'Create a request and show the QR code to the holder.', '<button type="button" class="btn btn-secondary btn-auto" data-empty="vr-new">' + PLUS + 'New verification</button>') + '</td></tr>'; return; }
+    if (!list.length) { $('vr-body').innerHTML = '<tr class="t-empty"><td colspan="6"><div class="empty-ill"><h3>No matches</h3><p>No verification matches “' + esc(query) + '”. Try another word.</p></div></td></tr>'; return; }
+    $('vr-body').innerHTML = list.map(function (r) {
+      var s = schemaById(r.schema);
+      return '<tr class="t-click' + (r.fresh ? ' is-new' : '') + '" data-req="' + r.id + '"><td><button type="button" class="t-name t-open" data-req="' + r.id + '">' + esc(condText(r)) + '</button></td>' +
+        '<td>' + esc(r.type) + ' <span class="t-sub">· ' + esc(s ? schemaLabel(s) : 'Removed schema') + '</span></td>' +
+        '<td class="t-nowrap">' + (r.mode === 'on' ? 'Recorded' : 'Instant') + '</td>' +
+        '<td class="t-nowrap">' + (r.did ? '<span class="vf-did" title="' + esc(r.did) + '">' + esc(shortDid(r.did)) + '</span>' : 'Any holder') + '</td>' +
+        '<td class="t-nowrap">' + when(r.created) + '</td>' +
+        '<td><span class="badge ' + STATUS[r.status] + '">' + r.status + '</span></td></tr>';
+    }).join('');
+  }
+
+  /* ---------- schemas table ---------- */
+  var DOC = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M10 12.5c-1 0-1.5.5-1.5 1.2v.6c0 .5-.3.8-.8.8.5 0 .8.3.8.8v.6c0 .7.5 1.2 1.5 1.2M14 12.5c1 0 1.5.5 1.5 1.2v.6c0 .5.3.8.8.8-.5 0-.8.3-.8.8v.6c0 .7-.5 1.2-1.5 1.2"/></svg>';
+  var scView = 'list';
+  try { if (localStorage.getItem('vf-schema-view') === 'card') scView = 'card'; } catch (x) {}
+  function setView(v) {
+    scView = v; try { localStorage.setItem('vf-schema-view', v); } catch (x) {}
+    document.querySelectorAll('[data-view-mode]').forEach(function (b) { var on = b.dataset.viewMode === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    drawSchemas();
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-view-mode]'); if (b) setView(b.dataset.viewMode); });
+  function drawSchemas() {
+    $('sc-table').hidden = scView === 'card'; $('sc-grid').hidden = scView !== 'card';
+    var n = schemas.length; $('sc-count').textContent = n + (n === 1 ? ' schema' : ' schemas');
+    if (scView === 'card') { drawCards(); return; }
+    var list = schemas.filter(function (s) { return match([s.type, schemaLabel(s), s.url, s.fields.map(function (f) { return f.key; }).join(' ')].join(' ')); });
+    if (!schemas.length) { $('sc-body').innerHTML = '<tr class="t-empty"><td colspan="5">' + emptyState('schema', 'No schemas yet', 'Import a schema to choose what holders can prove.', '<button type="button" class="btn btn-secondary btn-auto" data-empty="sc-new">' + UPLOAD + 'Import schema</button>') + '</td></tr>'; return; }
+    if (!list.length) { $('sc-body').innerHTML = '<tr class="t-empty"><td colspan="5"><div class="empty-ill"><h3>No matches</h3><p>No schema matches “' + esc(query) + '”. Try another word.</p></div></td></tr>'; return; }
+    $('sc-body').innerHTML = list.map(function (s) {
+      var shown = s.fields.slice(0, 3), more = s.fields.length - shown.length;
+      return '<tr class="t-click' + (s.fresh ? ' is-new' : '') + '" data-sch="' + s.id + '"><td><button type="button" class="t-name t-open" data-sch="' + s.id + '">' + esc(s.type) + '</button></td>' +
+        '<td><span class="t-nowrap">' + esc(schemaLabel(s)) + '</span><span class="vf-url" title="' + esc(s.url) + '">' + esc(s.url) + '</span></td>' +
+        '<td><div class="chips">' + shown.map(function (f) { return '<span class="chip">' + esc(f.label) + '</span>'; }).join('') + (more > 0 ? '<span class="chip">+' + more + ' more</span>' : '') + '</div></td>' +
+        '<td class="t-nowrap">' + fmtDate(s.imported) + '</td><td><span class="badge badge-success">Active</span></td></tr>';
+    }).join('');
+  }
+
+  function drawCards() {
+    var list = schemas.filter(function (s) { return match([s.type, schemaLabel(s), s.url, s.fields.map(function (f) { return f.key; }).join(' ')].join(' ')); });
+    if (!schemas.length) { $('sc-grid').innerHTML = '<div class="content-card">' + emptyState('schema', 'No schemas yet', 'Import a schema to choose what holders can prove.', '<button type="button" class="btn btn-secondary btn-auto" data-empty="sc-new">' + UPLOAD + 'Import schema</button>') + '</div>'; return; }
+    if (!list.length) { $('sc-grid').innerHTML = '<div class="content-card"><div class="empty-ill"><h3>No matches</h3><p>No schema matches “' + esc(query) + '”. Try another word.</p></div></div>'; return; }
+    $('sc-grid').innerHTML = list.map(function (s) {
+      var shown = s.fields.slice(0, 4), more = s.fields.length - shown.length;
+      return '<button type="button" class="vf-card' + (s.fresh ? ' is-new' : '') + '" data-sch="' + s.id + '">' +
+        '<span class="vf-card-head"><span class="vf-card-icon">' + DOC + '</span><span class="vf-card-titles"><b>' + esc(s.type) + '</b><span>' + esc(schemaLabel(s)) + '</span></span><span class="badge badge-success">Active</span></span>' +
+        '<span class="vf-url" title="' + esc(s.url) + '">' + esc(s.url) + '</span>' +
+        '<span class="chips">' + shown.map(function (f) { return '<span class="chip">' + esc(f.label) + '</span>'; }).join('') + (more > 0 ? '<span class="chip">+' + more + ' more</span>' : '') + '</span>' +
+        '<span class="vf-card-foot"><span>' + s.fields.length + ' fields</span><span>Imported ' + fmtDate(s.imported) + '</span></span></button>';
+    }).join('');
+  }
+
+  /* ---------- modals ---------- */
+  var lastFocus = null;
+  function openModal(id, focusSel) { if (!document.querySelector('.modal-overlay:not([hidden])')) lastFocus = document.activeElement; $(id).hidden = false; var f = $(id).querySelector(focusSel || 'input:not([type=radio]),select,button:not([data-close])'); if (f) f.focus(); }
+  function closeModal(id) { $(id).hidden = true; if (id === 'vr-modal') stopWait(); if (lastFocus && document.contains(lastFocus)) lastFocus.focus(); }
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-close]'); if (c) { closeModal(c.closest('.modal-overlay').id); return; }
+    if (e.target.classList && e.target.classList.contains('modal-overlay')) closeModal(e.target.id);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key !== 'Escape') return; var o = document.querySelector('.modal-overlay:not([hidden])'); if (o) closeModal(o.id); });
+  function setErr(id, on, msg) { var f = $('f-' + id); f.classList.toggle('has-error', on); $(id).classList.toggle('input-error', on); $(id).setAttribute('aria-invalid', on ? 'true' : 'false'); if (msg) f.querySelector('.err').textContent = msg; }
+
+  /* ---------- new verification ---------- */
+  function fillSchemas() {
+    $('vr-schema').innerHTML = schemas.map(function (s) { return '<option value="' + s.id + '">' + esc(schemaLabel(s)) + '</option>'; }).join('');
+    fillSchemaDeps();
+  }
+  function fillSchemaDeps() {
+    var s = schemaById($('vr-schema').value); if (!s) return;
+    $('vr-type').innerHTML = '<option>' + esc(s.type) + '</option>';
+    $('vr-field').innerHTML = s.fields.map(function (f) { return '<option value="' + esc(f.key) + '">' + esc(f.label) + '</option>'; }).join('');
+    fillOps();
+  }
+  function curField() { var s = schemaById($('vr-schema').value); return s.fields.filter(function (f) { return f.key === $('vr-field').value; })[0]; }
+  function fillOps() {
+    var f = curField(), prev = $('vr-op').value, ops = f.kind === 'num' ? NUM_OPS : TEXT_OPS;
+    $('vr-op').innerHTML = ops.map(function (o) { return '<option value="' + o + '">' + OPS[o][0] + '</option>'; }).join('');
+    if (ops.indexOf(prev) !== -1) $('vr-op').value = prev;
+    valHint();
+  }
+  function valHint() {
+    var f = curField(), list = $('vr-op').value === 'in' || $('vr-op').value === 'nin';
+    $('vr-val').placeholder = f.kind === 'num' ? (f.dp ? (list ? 'e.g. 7.00, 8.00' : 'e.g. 7.20') : (list ? 'e.g. 2024, 2025' : 'e.g. 2024')) : (list ? 'Separate values with commas' : 'Exact value');
+    $('vr-val').inputMode = f.kind === 'num' ? 'decimal' : 'text';
+    $('vr-val-hint').textContent = list ? 'Separate values with commas.' : (f.hint || 'Must match the credential exactly.');
+    setErr('vr-val', false);
+  }
+  $('vr-schema').addEventListener('change', fillSchemaDeps);
+  $('vr-field').addEventListener('change', fillOps);
+  $('vr-op').addEventListener('change', valHint);
+  $('vr-val').addEventListener('input', function () { setErr('vr-val', false); });
+  $('vr-did').addEventListener('input', function () { setErr('vr-did', false); });
+
+  function showStep(qr) {
+    $('vr-step-form').hidden = qr; $('vr-foot-form').hidden = qr;
+    $('vr-step-qr').hidden = !qr; $('vr-foot-qr').hidden = !qr;
+    $('vr-title').textContent = qr ? 'Verification request' : 'New verification';
+  }
+  $('vr-new').addEventListener('click', function () {
+    showStep(false);
+    var none = !schemas.length;
+    $('vr-fields').hidden = none; $('vr-noschema').hidden = !none; $('vr-submit').hidden = none;
+    if (none) {
+      $('vr-noschema').innerHTML = emptyState('schema', 'Import a schema first', 'A verification asks about a field in a schema you imported.', '<button type="button" class="btn btn-secondary btn-auto" id="vr-goimport">' + UPLOAD + 'Import schema</button>');
+      openModal('vr-modal', '#vr-goimport'); return;
+    }
+    fillSchemas();
+    $('vr-val').value = ''; $('vr-did').value = '';
+    document.querySelector('input[name="vr-mode"][value="off"]').checked = true;
+    setErr('vr-val', false); setErr('vr-did', false);
+    openModal('vr-modal', '#vr-schema');
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('#vr-goimport')) return;
+    $('vr-modal').hidden = true; show('schemas'); try { history.replaceState(null, '', '#schemas'); } catch (x) {}
+    lastFocus = $('sc-new'); $('sc-new').click();
+  });
+
+  function validValue(f, op, raw) {
+    var v = raw.trim(); if (!v) return 'Enter a value to compare with.';
+    var parts = (op === 'in' || op === 'nin') ? v.split(',').map(function (x) { return x.trim(); }).filter(Boolean) : [v];
+    if ((op === 'in' || op === 'nin') && parts.length < 2) return 'Enter at least two values, separated by commas.';
+    if (f.kind === 'num') {
+      for (var i = 0; i < parts.length; i++) {
+        var n = Number(parts[i]);
+        if (!/^\d+(\.\d+)?$/.test(parts[i]) || isNaN(n)) return f.dp ? 'Enter a number, like 7.20.' : 'Enter a whole number, like 2024.';
+        if (!f.dp && parts[i].indexOf('.') !== -1) return 'Enter a whole number, like 2024.';
+        if (f.key === 'cgpa_x100' && n > 10) return 'CGPA is out of 10. Enter a number from 0 to 10.';
+        if (f.dp && (parts[i].split('.')[1] || '').length > f.dp) return 'Use at most ' + f.dp + ' decimal places.';
+      }
+    }
+    return '';
+  }
+  $('vr-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!$('vr-step-qr').hidden) return;
+    var f = curField(), op = $('vr-op').value, vErr = validValue(f, op, $('vr-val').value);
+    var did = $('vr-did').value.trim(), dErr = did && !/^did:[a-z0-9]+:[A-Za-z0-9.:_-]{6,}$/.test(did);
+    setErr('vr-val', !!vErr, vErr || null); setErr('vr-did', !!dErr);
+    if (vErr) { $('vr-val').focus(); return; }
+    if (dErr) { $('vr-did').focus(); return; }
+    var val = $('vr-val').value.trim();
+    if (f.kind === 'num' && f.dp) val = val.split(',').map(function (x) { return Number(x.trim()).toFixed(f.dp); }).join(', ');
+    requests.forEach(function (r) { r.fresh = false; });
+    var r = { id: 'r' + (++seq), schema: $('vr-schema').value, type: $('vr-type').value, field: f.key, op: op, value: val, mode: document.querySelector('input[name="vr-mode"]:checked').value, did: did, created: new Date(), status: 'Waiting', fresh: true, ref: 'VR-' + hex(4).toUpperCase() };
+    r.expires = new Date(r.created.getTime() + 15 * 60000);
+    requests.unshift(r); drawRequests();
+    showQr(r);
+    simulateAnswer(r);
+  });
+
+  /* ---------- QR step ---------- */
+  var current = null, waitT = null;
+  function qr(seed) { /* placeholder pattern; the real code encodes the request link from the server */
+    var c = $('vr-qr'), x = c.getContext('2d'), n = 29, s = Math.floor(c.width / n), a = new Uint8Array(n * n), h = 0;
+    for (var k = 0; k < seed.length; k++) h = (h * 31 + seed.charCodeAt(k)) >>> 0;
+    for (var i = 0; i < a.length; i++) { h = (h * 1103515245 + 12345) >>> 0; a[i] = h >>> 16; }
+    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#0A1735';
+    for (i = 0; i < n; i++) for (var j = 0; j < n; j++) if (a[i * n + j] & 1) x.fillRect(i * s, j * s, s, s);
+    [[0, 0], [n - 7, 0], [0, n - 7]].forEach(function (p) { x.fillStyle = '#fff'; x.fillRect(p[0] * s - (p[0] ? s : 0), p[1] * s - (p[1] ? s : 0), 8 * s, 8 * s); x.fillStyle = '#0A1735'; x.fillRect(p[0] * s, p[1] * s, 7 * s, 7 * s); x.fillStyle = '#fff'; x.fillRect((p[0] + 1) * s, (p[1] + 1) * s, 5 * s, 5 * s); x.fillStyle = '#0A1735'; x.fillRect((p[0] + 2) * s, (p[1] + 2) * s, 3 * s, 3 * s); });
+  }
+  function link(r) { return 'https://verify.veritrustx.example/r/' + r.ref.toLowerCase(); }
+  function showQr(r) {
+    current = r; showStep(true); qr(r.ref);
+    var s = schemaById(r.schema);
+    $('vr-res-facts').innerHTML = [['Proves', esc(condText(r))], ['Credential', esc(r.type) + ' · ' + esc(s ? schemaLabel(s) : 'Removed schema')], ['Mode', r.mode === 'on' ? 'Recorded (on-chain)' : 'Instant (off-chain)'], ['Holder', r.did ? '<span class="vf-did">' + esc(shortDid(r.did)) + '</span>' : 'Any holder'], ['Code expires', when(r.expires || new Date(r.created.getTime() + 15 * 60000))]].map(function (x) { return '<div class="kv-row"><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('');
+    $('vr-link').textContent = link(r);
+    syncQr();
+    if ($('vr-modal').hidden) openModal('vr-modal', '#vr-foot-qr .btn'); else $('vr-foot-qr').querySelector('.btn').focus();
+  }
+  function syncQr() {
+    var r = current; if (!r) return;
+    var done = r.status !== 'Waiting';
+    $('vr-qr-box').classList.toggle('is-done', done); $('vr-qr-done').hidden = r.status !== 'Verified';
+    $('vr-waiting').hidden = done;
+    $('vr-res-badge').className = 'badge ' + STATUS[r.status]; $('vr-res-badge').textContent = r.status;
+    $('vr-res-title').textContent = r.status === 'Verified' ? 'Proof accepted' : r.status === 'Waiting' ? 'Ready to scan' : 'Proof not accepted';
+    $('vr-res-lead').textContent = r.status === 'Verified' ? 'The holder proved the condition. Their credential stays private.' : r.status === 'Waiting' ? 'Ask the holder to scan this code with their wallet.' : 'The proof did not meet the condition, or the issuer is not trusted.';
+  }
+  /* Mock: the holder answers about 6 seconds after the code is shown. */
+  function simulateAnswer(r) {
+    clearTimeout(waitT);
+    waitT = setTimeout(function () {
+      if (r.status !== 'Waiting') return;
+      r.status = 'Verified'; r.checked = new Date(); drawRequests();
+      if (current === r && !$('vr-modal').hidden) syncQr(); else toast('A holder answered your request: proof accepted.');
+    }, 6000);
+  }
+  function stopWait() { current = null; }
+  $('vr-link-copy').addEventListener('click', function () {
+    var b = this, done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy link'; }, 1200); };
+    try { navigator.clipboard.writeText($('vr-link').textContent).then(done, done); } catch (x) { done(); }
+  });
+
+  /* ---------- verification detail ---------- */
+  var detail = null;
+  function openRequest(id) {
+    var r = requests.filter(function (x) { return x.id === id; })[0]; if (!r) return; detail = r;
+    var s = schemaById(r.schema);
+    $('vd-name').textContent = condText(r);
+    $('vd-sub').textContent = r.type + ' · ' + (s ? schemaLabel(s) : 'Removed schema');
+    $('vd-badge').className = 'badge ' + STATUS[r.status]; $('vd-badge').textContent = r.status;
+    var rows = [['Mode', r.mode === 'on' ? 'Recorded (on-chain)' : 'Instant (off-chain)'], ['Holder', r.did ? '<code>' + esc(r.did) + '</code>' : 'Any holder'], ['Created', when(r.created)]];
+    if (r.checked) rows.push([r.status === 'Verified' ? 'Accepted' : 'Checked', when(r.checked)]);
+    if (r.status === 'Not verified') rows.push(['Reason', 'The proof did not meet the condition.']);
+    if (r.status === 'Expired') rows.push(['Result', 'No holder answered before the code expired.']);
+    rows.push(['Reference', '<code>' + esc(r.ref) + '</code>']);
+    $('vd-facts').innerHTML = rows.map(function (x) { return '<div class="kv-row"><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('');
+    $('vd-qr').hidden = r.status !== 'Waiting';
+    openModal('vd-modal', '#vd-modal [data-close].btn');
+  }
+  $('vd-qr').addEventListener('click', function () { $('vd-modal').hidden = true; showQr(detail); });
+
+  /* ---------- import schema ---------- */
+  $('sc-new').addEventListener('click', function () { $('si-url').value = ''; setErr('si-url', false); resetImportBtn(); openModal('si-modal', '#si-url'); });
+  $('si-url').addEventListener('input', function () { setErr('si-url', false); });
+  function resetImportBtn() { var b = $('si-submit'); b.disabled = false; b.textContent = 'Import schema'; }
+  function words(slug) { return slug.split(/[-_]+/).filter(Boolean); }
+  $('si-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var raw = $('si-url').value.trim(), u = null;
+    try { u = new URL(raw); } catch (x) {}
+    if (!u || u.protocol !== 'https:' || !u.hostname || u.hostname.indexOf('.') === -1 || u.pathname.length < 2) { setErr('si-url', true, 'Enter a full address that starts with https://, like https://schemas.example.org/degree/1.'); $('si-url').focus(); return; }
+    var clean = u.href.replace(/\/+$/, '');
+    if (schemas.some(function (s) { return s.url.replace(/\/+$/, '') === clean; })) { setErr('si-url', true, 'This schema is already imported. You can find it in the list.'); $('si-url').focus(); return; }
+    var b = $('si-submit'); b.disabled = true; b.innerHTML = '<span class="spinner" aria-hidden="true"></span>Importing…';
+    setTimeout(function () {
+      resetImportBtn();
+      if (/notfound|404/i.test(clean)) { setErr('si-url', true, 'We couldn\'t read a schema at this address. Check the link with the issuer and try again.'); $('si-url').focus(); return; }
+      /* Mock: the real import reads the type and fields from the schema document. */
+      var segs = u.pathname.split('/').filter(Boolean), ver = /^v?\d+$/.test(segs[segs.length - 1]) ? segs.pop().replace(/^v/, '') : '1';
+      var name = segs[segs.length - 1] || 'credential';
+      var type = words(name).filter(function (w) { return !/^(credential|schema)$/i.test(w); }).map(function (w) { return w[0].toUpperCase() + w.slice(1); }).join('') || 'Credential';
+      schemas.forEach(function (s) { s.fresh = false; });
+      schemas.unshift({ id: 's' + Date.now(), name: name, version: ver, type: type, url: clean, fresh: true, imported: new Date(),
+        fields: [{ key: 'holderName', label: 'Holder name', kind: 'text' }, { key: 'issuedYear', label: 'Year issued', kind: 'num', scale: 1, dp: 0, hint: 'Four digits, like 2024' }, { key: 'score_x100', label: 'Score', kind: 'num', scale: 100, dp: 2, hint: 'Like 82.50' }, { key: 'registrationNumber', label: 'Registration number', kind: 'text' }, { key: 'status', label: 'Status', kind: 'text' }] });
+      drawSchemas(); closeModal('si-modal'); toast('Schema imported. You can use it in a new verification.');
+    }, 900);
+  });
+
+  /* ---------- schema detail / remove ---------- */
+  var openSch = null;
+  function openSchema(id) {
+    var s = schemaById(id); if (!s) return; openSch = s;
+    $('sd-name').textContent = s.type; $('sd-sub').textContent = schemaLabel(s);
+    var waiting = requests.filter(function (r) { return r.schema === s.id && r.status === 'Waiting'; }).length;
+    $('sd-facts').innerHTML = [['Address', '<code>' + esc(s.url) + '</code> <button type="button" class="btn-chip" data-copy="' + esc(s.url) + '">Copy</button>'], ['Fields', '<div class="vf-fields">' + s.fields.map(function (f) { return '<span class="chip" title="' + esc(f.key) + '">' + esc(f.label) + '</span>'; }).join('') + '</div>'], ['Imported', when(s.imported)], ['Used in', requests.filter(function (r) { return r.schema === s.id; }).length + ' verifications']].map(function (x) { return '<div class="kv-row"><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('');
+    $('sd-warn').textContent = waiting ? 'You can\'t start new verifications with it, and ' + waiting + ' waiting request' + (waiting === 1 ? '' : 's') + ' will stop working.' : 'You can\'t start new verifications with it. Past results stay in the list.';
+    openModal('sd-modal', '#sd-modal [data-close].btn');
+  }
+  $('sd-remove').addEventListener('click', function () {
+    if (!openSch) return;
+    var id = openSch.id;
+    requests.forEach(function (r) { if (r.schema === id && r.status === 'Waiting') r.status = 'Expired'; });
+    schemas = schemas.filter(function (s) { return s.id !== id; });
+    drawSchemas(); drawRequests(); lastFocus = $('sc-new'); closeModal('sd-modal'); toast('Schema removed.');
+  });
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-copy]'); if (c) { var done = function () { c.textContent = 'Copied'; setTimeout(function () { c.textContent = 'Copy'; }, 1200); }; try { navigator.clipboard.writeText(c.dataset.copy).then(done, done); } catch (x) { done(); } return; }
+    var rq = e.target.closest('[data-req]'); if (rq && rq.closest('#vr-body')) { openRequest(rq.dataset.req); return; }
+    var sc = e.target.closest('[data-sch]'); if (sc && (sc.closest('#sc-body') || sc.closest('#sc-grid'))) openSchema(sc.dataset.sch);
+  });
+
+  /* ---------- account menu (Check DS profile menu, from the RTAO portal) ---------- */
+  (function () {
+    var trig = $('u-trigger'), menu = $('u-menu');
+    function items() { return [].slice.call(menu.querySelectorAll('[role="menuitem"]')); }
+    function open() { menu.hidden = false; trig.setAttribute('aria-expanded', 'true'); items()[0].focus(); }
+    function close(back) { if (menu.hidden) return; menu.hidden = true; trig.setAttribute('aria-expanded', 'false'); if (back) trig.focus(); }
+    trig.addEventListener('click', function () { menu.hidden ? open() : close(true); });
+    document.addEventListener('click', function (e) { if (!menu.hidden && !e.target.closest('.umenu')) close(false); else if (e.target.closest('#u-menu [role="menuitem"]')) close(false); });
+    menu.addEventListener('keydown', function (e) {
+      var l = items(), i = l.indexOf(document.activeElement);
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); l[(i + 1) % l.length].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); l[(i - 1 + l.length) % l.length].focus(); }
+      else if (e.key === 'Tab') close(false);
+    });
+  })();
+
+  /* signed-in user, from onboarding when it ran in this tab */
+  function setUser(p) {
+    if (!p || !p.name) return;
+    var ini = p.name.split(/\s+/).filter(Boolean).map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
+    $('u-initials').textContent = ini; $('um-ini').textContent = ini;
+    $('u-name').textContent = p.name; $('u-email').textContent = p.email; $('u-org').textContent = p.org || '';
+  }
+  try { setUser(JSON.parse(sessionStorage.getItem('vf.profile') || 'null')); } catch (x) {}
+
+  drawRequests(); setView(scView);
+  window.VF = { requests: function () { return requests; }, schemas: function () { return schemas; }, setUser: setUser, show: show };
+})();
+
+</script>
+<script>
+/* prototype: onboarding first; "Open the portal" swaps to the app. Open with #portal to skip onboarding. */
+(function () {
+  var skip = /^#(portal|verifications|schemas)$/.test(location.hash);
+  document.getElementById('ob-wrap').hidden = skip; document.getElementById('app-wrap').hidden = !skip;
+  window.VF_OPEN_PORTAL = function (p) {
+    document.getElementById('ob-wrap').hidden = true; document.getElementById('app-wrap').hidden = false;
+    if (window.VF) { VF.setUser(p); VF.show('verifications'); }
+    window.scrollTo(0, 0); var h = document.querySelector('[data-view="verifications"] .page-title'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  };
+})();
+</script>
+<script>
+(function(){
+  var m = location.search.match(/demo=([\w-]+)/); if(!m) return; var d = m[1];
+  function q(s){ return document.querySelector(s); }
+  function val(id, v){ var e = document.getElementById(id); if(!e) return; e.value = v;
+    ['input','change','blur'].forEach(function(n){ e.dispatchEvent(new Event(n, {bubbles:true})); }); }
+  function click(s){ var e = q(s); if(e) e.click(); }
+  var acct = function(){ val('ob-name','Anita Rao'); val('ob-email','verify@northwind-talent.example'); val('ob-pw','Sample-Passw0rd-2026'); val('ob-pw2','Sample-Passw0rd-2026'); };
+  var org = function(){ val('ob-org','Northwind Talent Pvt Ltd'); val('ob-type','Employer'); val('ob-reg','U74999KA2019PTC123456'); val('ob-domain','northwind-talent.example'); val('ob-phone','9876543210'); };
+  var sub1 = function(){ click('#ob-form-1 button[type=submit]'); };
+  var sub2 = function(){ click('#ob-form-2 button[type=submit]'); };
+  var newv = function(){ click('#vr-new'); };
+  var fill = function(){ val('vr-op','gt'); val('vr-val','7.2'); };
+  var schemas = function(){ click('.nav-item[data-nav="schemas"]'); };
+  var R = {
+    'ob': [acct],
+    'ob-org': [acct, sub1, org],
+    'ob-review': [acct, sub1, org, sub2],
+    'ob-id': [acct, sub1, org, sub2, function(){ click('#ob-create'); }],
+    'verifications': [],
+    'new': [newv, fill],
+    'new-error': [newv, function(){ val('vr-val','12'); click('#vr-submit'); }],
+    'qr': [newv, fill, function(){ click('#vr-submit'); }],
+    'detail': [function(){ click('#vr-body tr:nth-child(1) .t-open'); }],
+    'schemas': [schemas, function(){ click('[data-view-mode="list"]'); }],
+    'cards': [schemas, function(){ click('[data-view-mode="card"]'); }],
+    'import': [schemas, function(){ click('[data-view-mode="list"]'); }, function(){ click('#sc-new'); }, function(){ val('si-url','https://schemas.example.org/schemas/employment-record/2'); }],
+    'schema': [schemas, function(){ click('[data-view-mode="list"]'); }, function(){ click('#sc-body tr:nth-child(1) .t-open'); }]
+  };
+  var steps = R[d] || [], i = 0;
+  (function next(){ if(i >= steps.length) return; steps[i++](); setTimeout(next, 350); })();
+})();
+</script>
